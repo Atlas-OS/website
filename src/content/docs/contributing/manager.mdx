@@ -2,16 +2,13 @@
 title: "Contributing to Atlas Manager"
 metaDescription: "Contribute to Atlas Manager development, interface copy, accessibility and translations. Find the source, build instructions and review guidance."
 description: Improve the app and its translations.
-order: 42
+order: 43
 sidebar:
   label: "Manager and translations"
 ---
 
-This guide is for contributors who work on Atlas Manager's code, interface copy or translations.
-Read the [contribution guide](/docs/contributing/) first, then choose the part you want to improve.
-
-Atlas Manager lives in the [Atlas repository's app directory](https://github.com/Atlas-OS/Atlas/tree/main/app).
-It's a Rust app built with GPUI.
+Atlas Manager is a Rust app built with GPUI, in the [`app` folder of the Atlas repository](https://github.com/Atlas-OS/Atlas/tree/main/app).
+Read the [contribution guide](/docs/contributing/) first.
 
 ## App development
 
@@ -23,7 +20,7 @@ The Atlas package's PowerShell modules apply the changes to Windows.
 If your change alters installation behaviour, read [Contributing to the Atlas package](/docs/contributing/atlas-package/) as well.
 
 Keep each pull request focused.
-Explain the problem people see, how the app behaves after your change, and how you checked it.
+Explain the problem people see, how the app behaves after your change and how you checked it.
 
 For interface changes, include screenshots, and test keyboard navigation, focus, scrolling and long translated text.
 For installation changes, follow the [testing guide](/docs/contributing/testing/) and record the Windows build and Atlas package you tested.
@@ -43,7 +40,8 @@ Translate the meaning, including distinctions such as restarting the PC versus r
 
 Check the wording against Windows in the target language, and review it in the app.
 Look for clipped buttons, awkward line breaks, plural forms and unclear recovery steps.
-Automated catalog checks can't establish translation quality, so preview translations need review by a native speaker.
+Automated catalog checks can't establish translation quality.
+A translation stays marked **Preview** in the app until a native speaker reviews it.
 
-In your pull request, name the locale, list the screens you reviewed, and note any terminology you couldn't verify.
+In your pull request, name the locale, list the screens you reviewed and note any terminology you couldn't verify.
 If you find a translation problem but don't have a fix, [report it](/docs/contributing/reporting/) with the language, screen, current wording and suggested correction.

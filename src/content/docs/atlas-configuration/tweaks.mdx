@@ -1,26 +1,18 @@
 ---
-title: "Optional tweaks"
+title: "Interface tweaks"
 metaDescription: "Atlas interface tweaks: context menus, File Explorer, keyboard language shortcuts, lock screen, flyouts, shortcut arrows, Start menu alternatives and visual effects."
 description: Personalise the Windows interface.
-order: 23
+order: 22
 ---
 
-import AtlasFolderRestoreLink from '@/components/docs/AtlasFolderRestoreLink.astro';
 import Callout from '@/components/docs/Callout.astro';
 import CodeInline from '@/components/docs/CodeInline.astro';
 import IconArrow from '@/components/ui/IconArrow.astro';
 
-This page lists the interface tweaks in <CodeInline text="4. Interface Tweaks" /> in the Atlas folder, at <CodeInline text="%windir%\AtlasDesktop" />.
-They're optional preferences; you don't need any of them to finish setting up Atlas.
-If the Atlas folder is missing, follow <AtlasFolderRestoreLink />.
-
-A file name ending in <CodeInline text="(default)" /> marks what Atlas applies on a first installation, not what's active on your PC; see [Before you start](/docs/atlas-configuration/settings/#before-you-start).
-
-<Callout type="info" title="Restarts">
-  Some tweaks restart File Explorer, ask you to sign out, or recommend a restart. Each file tells
-  you which, so save your work first. <CodeInline text="Restart Explorer.cmd" /> in
-  <CodeInline text="4. Interface Tweaks" /> restarts File Explorer whenever you need it.
-</Callout>
+The files in <CodeInline text="4. Interface Tweaks" /> in the Atlas folder (<CodeInline text="%windir%\AtlasDesktop" />) change context menus, File Explorer, the Start menu and other parts of the Windows interface.
+You don't need any of them to finish setting up Atlas.
+[How the files work](/docs/atlas-configuration/atlas-folder/#how-the-files-work) explains restarts and what <CodeInline text="(default)" /> means.
+To restart File Explorer at any time, run <CodeInline text="Restart Explorer.cmd" /> in <CodeInline text="4. Interface Tweaks" />.
 
 ## Context menus
 
@@ -63,6 +55,11 @@ Take ownership of system files only when you know why you need to.
 - <CodeInline text="Add Terminals.cmd" /> adds the menu with Windows Terminal.
 - <CodeInline text="Add Terminals (no Windows Terminal).cmd" /> adds it without Windows Terminal.
 - <CodeInline text="Remove Terminals Context Menu (default).cmd" /> removes it.
+
+## Edge swipe
+
+On touch screens, swiping in from an edge of the screen opens Windows panels.
+In <CodeInline text="Edge Swipe" />, <CodeInline text="Disallow Edge Swipe.cmd" /> turns these gestures off, and <CodeInline text="Allow Edge Swipe (default).cmd" /> turns them back on.
 
 ## File Explorer
 
@@ -148,12 +145,7 @@ ExplorerPatcher and StartAllBack are third-party tools that Atlas doesn't instal
 Check that they support your Windows release before installing them.
 On Arm64 PCs, Atlas removes the Open-Shell files from this folder.
 
-## Touch screen edge swipes
-
-On touch screens, swiping in from an edge of the screen opens Windows panels.
-In <CodeInline text="Edge Swipe" />, <CodeInline text="Disallow Edge Swipe.cmd" /> turns these gestures off, and <CodeInline text="Allow Edge Swipe (default).cmd" /> turns them back on.
-
-## Recent items
+## Unlock recent items
 
 Atlas turns off recent items and the tracking of apps and documents you open.
 In <CodeInline text="Unlock Recent Items" />:
@@ -171,7 +163,8 @@ Both restart File Explorer.
 ## Visual effects
 
 Windows animates menus, tooltips and windows.
-Atlas applies a reduced set of visual effects.
+Atlas applies fewer visual effects.
+It turns off window and taskbar animations and Peek, and keeps thumbnails, smooth screen fonts and window contents while dragging.
 
 In <CodeInline text="Visual Effects (Animations)" />:
 
@@ -179,9 +172,9 @@ In <CodeInline text="Visual Effects (Animations)" />:
 - <CodeInline text="Atlas Visual Effects (default).cmd" /> applies Atlas's reduced set.
 - <CodeInline text="Visual Effect Settings.lnk" /> opens Windows' **Performance Options**, where you can choose individual effects.
 
-Both files offer to sign you out, which applies the change.
+Both <CodeInline text=".cmd" /> files offer to sign you out, which applies the change.
 
 ## Related pages
 
-- [Basic settings](/docs/atlas-configuration/settings/): Windows updates, drivers, power and privacy settings.
+- [General configuration](/docs/atlas-configuration/settings/): Windows updates, drivers, power and privacy settings.
 - [Windows settings](/docs/atlas-configuration/windows/): shortcuts to Windows Settings pages.

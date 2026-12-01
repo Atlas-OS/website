@@ -1,6 +1,6 @@
 ---
 title: "Contributing to the Atlas package"
-metaDescription: "How the Atlas package is organised, how to build a local test package, and how to test it with Atlas Manager."
+metaDescription: "How the Atlas package is organised, how to build a local test package and how to test it with Atlas Manager."
 description: Build and test changes to the Atlas package.
 order: 41
 sidebar:
@@ -9,10 +9,9 @@ sidebar:
 
 import Callout from '@/components/docs/Callout.astro';
 
-This guide is for contributors who change what Atlas does to Windows.
+Changes to what Atlas does to Windows go in the Atlas package, under `package/` in the [Atlas repository](https://github.com/Atlas-OS/Atlas).
+The repository also holds Atlas Manager and the build and test tools.
 Read the [contribution guide](/docs/contributing/) first.
-
-The [Atlas repository](https://github.com/Atlas-OS/Atlas) holds the Atlas package, Atlas Manager, and their build and test tools.
 
 ## How the Atlas package works
 
@@ -67,7 +66,7 @@ On a Unix shell:
 ```
 
 Both write `package/Atlas Test.atlaspkg` with the local test profile.
-That profile leaves out `supportedBuilds`, so it suits quick structure checks.
+That profile empties `supportedBuilds`, so it suits quick structure checks.
 Atlas Manager and the front door refuse to install it.
 
 To build a package you can install, run a full build from PowerShell 7:
@@ -102,12 +101,11 @@ Check these for every change:
 
 - The changed behaviour, its failures and a retry after a failure.
 - Restarts during the **Get ready** page and after installation.
-- Updates with **Keep my choices** and with **Choose again**, and a reinstall of the same version.
-- The recorded choices, and **9. Troubleshooting → Check Atlas Health.cmd** after the restart.
-- The installing account, another existing account and a new account.
+- The recorded choices, and `9. Troubleshooting\Check Atlas Health.cmd` after the restart.
+- Updates, reinstalls and user accounts, as the [testing guide](/docs/contributing/testing/) describes.
 
 For ISO changes, boot the created media and finish setup on the destination PC.
 A successful ISO build alone doesn't prove the media works.
 
-Follow the [testing guide](/docs/contributing/testing/) and the repository's [testing reference](https://github.com/Atlas-OS/Atlas/blob/main/docs/testing.md), which covers the automated checks and lab VM runs.
+The repository's [testing reference](https://github.com/Atlas-OS/Atlas/blob/main/docs/testing.md), which covers the automated checks and lab VM runs.
 Test on real hardware as well as VMs before treating a change as verified, and [report issues](/docs/contributing/reporting/) with diagnostics and exact versions.

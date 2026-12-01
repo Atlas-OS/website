@@ -1,35 +1,18 @@
 ---
-title: "Basic settings"
+title: "General configuration"
 metaDescription: "Change Atlas's general settings after installation: Windows updates, drivers, AI features, power, privacy, search, file sharing, Bluetooth and printing."
 description: Change Windows features and Atlas's general settings.
 order: 21
 ---
 
-import AtlasFolderRestoreLink from '@/components/docs/AtlasFolderRestoreLink.astro';
 import Callout from '@/components/docs/Callout.astro';
 import CodeInline from '@/components/docs/CodeInline.astro';
 import IconArrow from '@/components/ui/IconArrow.astro';
 
-This page lists the general settings you can change after installing Atlas.
-It's a reference: find the setting you want, then run the file it names.
-
-Most of these files are in <CodeInline text="3. General Configuration" /> in the Atlas folder.
-Driver settings are in <CodeInline text="2. Drivers" />, and services such as Bluetooth and printing are in <CodeInline text="6. Advanced Configuration" /><IconArrow /><CodeInline text="Services" />.
-Open the Atlas folder from your desktop or the Start menu, or go to <CodeInline text="%windir%\AtlasDesktop" />.
-If it's missing, follow <AtlasFolderRestoreLink />.
-
-## Before you start
-
-- A file name ending in <CodeInline text="(default)" /> marks the setting Atlas applies on a first installation. It doesn't tell you which setting is active on your PC.
-- Your installation choices, and any changes you've made since, decide what's active.
-- Each file asks for administrator permission, applies the change and records your choice. When you update or reinstall Atlas, it applies your recorded choices again.
-- Change one setting at a time. Follow the file's prompt to restart, sign out or restart File Explorer, then check the result.
-- [Check Atlas health](/docs/atlas-configuration/troubleshooting/#check-atlas-health) lists recorded choices that have changed since.
-
-<Callout type="info" title="Restarts">
-  Each file tells you when a change needs a restart or a sign-out. Save your work before you
-  accept.
-</Callout>
+Find the setting below, then run the file it names in the Atlas folder (<CodeInline text="%windir%\AtlasDesktop" />).
+Most files are in <CodeInline text="3. General Configuration" />; driver files are in <CodeInline text="2. Drivers" />, and Bluetooth, printing and network services are in <CodeInline text="6. Advanced Configuration" /><IconArrow /><CodeInline text="Services" />.
+Run one file at a time, and check the result before the next.
+[How the files work](/docs/atlas-configuration/atlas-folder/#how-the-files-work) explains restarts, recorded choices and what <CodeInline text="(default)" /> means.
 
 ## Windows Update
 
@@ -38,7 +21,8 @@ If it's missing, follow <AtlasFolderRestoreLink />.
 ### Automatic Windows updates
 
 During installation, Atlas Manager asks **How should Windows install updates?**, with the answers **Install updates myself** and **Install updates automatically**.
-Either way, Atlas keeps Windows on its current version, which gets security fixes until Microsoft ends support for it.
+Either way, Atlas keeps Windows on its installed release, which gets security fixes until Microsoft ends support for it.
+Atlas Manager can [move Windows to a newer release](/docs/upgrade/windows-release/) when it installs or updates Atlas.
 Atlas also turns off automatic updates for Microsoft Store apps, so update them in Microsoft Store from **Library**<IconArrow />**Get updates**.
 
 To change your choice, open <CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="Automatic Updates" />:
@@ -53,11 +37,11 @@ Security fixes only reach your PC when you install them.
 
 <CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="Pause Updates" /> holds two files:
 
-- <CodeInline text="Pause Windows Updates.cmd" /> pauses Windows updates. While they're paused, security and driver updates don't install.
+- <CodeInline text="Pause Windows Updates.cmd" /> pauses Windows updates until you run <CodeInline text="Unpause Windows Updates.cmd" />. The pause doesn't expire, so security and driver updates don't install until you unpause.
 - <CodeInline text="Unpause Windows Updates.cmd" /> resumes them.
 
-Pausing is the safe way to hold updates for a while.
-[Toggle Windows Updates](/docs/atlas-configuration/advanced/#toggle-windows-updates) turns Windows Update off completely and can break Microsoft Store.
+While updates are paused, Microsoft Store and the Xbox app keep working.
+[Toggle Windows Updates](/docs/atlas-configuration/advanced/#toggle-windows-updates) turns Windows Update off completely, with more side effects.
 
 ### Update notifications
 
@@ -76,7 +60,7 @@ Windows still downloads updates from Microsoft.
 
 In <CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="Delivery Optimization" />:
 
-- <CodeInline text="Disable Delivery Optimization (default).cmd" /> applies Atlas's download-mode policy.
+- <CodeInline text="Disable Delivery Optimization (default).cmd" /> sets the download mode to HTTP only.
 - <CodeInline text="Enable Delivery Optimization.cmd" /> removes that policy. Then choose whether to allow sharing, and with which PCs, in **Settings**<IconArrow />**Windows Update**<IconArrow />**Advanced options**<IconArrow />**Delivery Optimization**.
 
 Microsoft's [download mode reference](https://learn.microsoft.com/windows/win32/delivery_optimization/downloadmode) explains each mode.
@@ -85,7 +69,8 @@ Microsoft's [download mode reference](https://learn.microsoft.com/windows/win32/
 
 ### Driver updates
 
-During installation, the **Get ready** page shows how drivers are installed, with **Change** for the answers **Get drivers through Windows Update** and **Install drivers myself**.
+During installation, the **Get ready** page shows how Windows gets drivers.
+**Change** offers **Get drivers through Windows Update** and **Install drivers myself**.
 Neither answer removes drivers that are already installed.
 
 To switch later, open <CodeInline text="2. Drivers" /><IconArrow /><CodeInline text="Drivers from Windows Update" />, run one of these files, then restart:
@@ -98,8 +83,8 @@ The [drivers guide](/docs/essential-setup/drivers/) explains how to find drivers
 
 ## AI features
 
-<CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="AI Features" /> holds the Windows AI features.
-Atlas turns each one off.
+Atlas turns off Microsoft Copilot, Recall and Click To Do.
+The files that turn them back on are in <CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="AI Features" />.
 
 ### Microsoft Copilot
 
@@ -125,27 +110,31 @@ Restart after either change.
 ### Power saving
 
 During installation, **Turn off power saving** switches your PC to the Atlas Power Scheme and stops Windows turning off devices to save power.
-The check box starts ticked.
+The check box starts ticked, so a default installation applies <CodeInline text="Disable Power-saving.cmd" />, not <CodeInline text="Default Power-saving (default).cmd" />.
 If you clear it, Atlas uses Balanced and leaves your devices' power settings as they are.
+
+Turning off power saving can raise power use and heat, and shorten battery life.
+On a laptop that runs on battery, keep power saving on.
 
 The Atlas Power Scheme is a copy of your PC's Balanced plan with three plugged-in settings changed, including never turning off the display.
 Battery settings stay as Balanced has them, and so do the processor settings that drivers tune for your processor.
 
-Turning off power saving also clears **Allow the computer to turn off this device to save power** on every device in Device Manager that has it, such as USB controllers and network adapters.
+Turning off power saving also clears **Allow the computer to turn off this device to save power** on every device in Device Manager that has it.
+These include USB controllers and network adapters.
 A device you connect later, or whose driver is reinstalled or updated, keeps its own setting until you run <CodeInline text="Disable Power-saving.cmd" /> again or update Atlas.
 
 To change it, open <CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="Power-saving" />:
 
-- <CodeInline text="Disable Power-saving.cmd" /> applies the Atlas Power Scheme and stops Windows turning off devices to save power. It matches **Turn off power saving**.
+- <CodeInline text="Disable Power-saving.cmd" /> turns power saving off, as **Turn off power saving** does.
 - <CodeInline text="Default Power-saving (default).cmd" /> goes back to your previous power plan, or to Balanced if there isn't one, and deletes the Atlas plan. It also ticks **Allow the computer to turn off this device to save power** on every device that has it.
 
-Turning off power saving can raise power use and heat, and shorten battery life.
 The [power-saving policy](https://github.com/Atlas-OS/Atlas/blob/main/docs/power-saving-policy.md) lists each setting it changes.
 
 ### Hibernation
 
-During installation, **Turn off hibernation** frees the disk space Windows uses to save your session.
-Hibernate and Fast Startup are then unavailable.
+During installation, **Turn off hibernation** starts clear, so a default installation keeps hibernation on, despite the <CodeInline text="(default)" /> on <CodeInline text="Disable Hibernation (default).cmd" />.
+Ticking it frees the disk space Windows uses to save your session, and Hibernate is then unavailable.
+Atlas turns off Fast Startup on every first installation.
 
 In <CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="Hibernation" />:
 
@@ -169,7 +158,8 @@ In <CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="
 - <CodeInline text="Enable Idle (default).cmd" /> keeps idle states on.
 - <CodeInline text="Disable Idle.cmd" /> turns them off. Atlas refuses on processors with Hyper-Threading or SMT turned on, because it would slow them down. Change C-states in your firmware settings instead.
 
-The <CodeInline text="Desktop Context Menu" /> subfolder adds both actions to the desktop's right-click menu with <CodeInline text="Add Idle Toggle in Desktop Context Menu.cmd" />, or removes them with <CodeInline text="Remove Idle Toggle in Desktop Context Menu (default).cmd" />.
+In the <CodeInline text="Desktop Context Menu" /> subfolder, <CodeInline text="Add Idle Toggle in Desktop Context Menu.cmd" /> adds both actions to the desktop's right-click menu.
+<CodeInline text="Remove Idle Toggle in Desktop Context Menu (default).cmd" /> removes them.
 
 ### Timer resolution
 
@@ -205,8 +195,8 @@ In <CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="
 
 In <CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="Location" />:
 
-- <CodeInline text="Disable Location (default).cmd" /> turns off location services and Find My Device.
-- <CodeInline text="Enable Location.cmd" /> turns location services back on and asks whether to allow Find My Device. It then opens **Settings**<IconArrow />**Privacy & security**<IconArrow />**Location**, where you choose which apps may use your location.
+- <CodeInline text="Disable Location (default).cmd" /> turns off location services and Find my device.
+- <CodeInline text="Enable Location.cmd" /> turns location services back on and asks whether to allow Find my device. It then opens **Settings**<IconArrow />**Privacy & security**<IconArrow />**Location**, where you choose which apps may use your location.
 
 ### Mobile devices (Phone Link)
 
@@ -252,7 +242,8 @@ In <CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="
 
 ### Workplace
 
-<CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="Workplace" /> controls the **Access work or school** page in Settings:
+Atlas hides the **Access work or school** page in Settings on a first installation.
+To connect this PC to a work or school account, show the page again from <CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="Workplace" />:
 
 - <CodeInline text="Disable Workplace.cmd" /> hides the page. While it's hidden, you can't connect this PC to a work or school account from Settings.
 - <CodeInline text="Enable Workplace.cmd" /> shows it again.
@@ -353,6 +344,11 @@ Restart afterwards.
 
 System Restore uses restore points to roll back some system changes.
 
+<Callout type="warning" title="Before you turn off System Restore">
+  Without System Restore, you can't roll Windows back to a restore point. Turn it off only if you
+  have another way to recover.
+</Callout>
+
 In <CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="System Restore" />:
 
 - <CodeInline text="Enable System Restore (default).cmd" /> turns on protection for the Windows drive. It doesn't create a restore point or protect other drives.
@@ -361,13 +357,8 @@ In <CodeInline text="3. General Configuration" /><IconArrow /><CodeInline text="
 Check protection and your restore points in **System Properties**<IconArrow />**System Protection** before you rely on them.
 A restore point doesn't replace a backup of your files.
 
-<Callout type="warning" title="Before you turn off System Restore">
-  Without System Restore, you can't roll Windows back to a restore point. Turn it off only if you
-  have another way to recover.
-</Callout>
-
 ## Related pages
 
-- [Optional tweaks](/docs/atlas-configuration/tweaks/): File Explorer, context menus, keyboard languages and visual effects.
+- [Interface tweaks](/docs/atlas-configuration/tweaks/): File Explorer, context menus, keyboard languages and visual effects.
 - [Security settings](/docs/atlas-configuration/security/): Microsoft Defender, processor protections and VBS.
 - [Advanced configuration](/docs/atlas-configuration/advanced/): boot settings, services and driver tools.

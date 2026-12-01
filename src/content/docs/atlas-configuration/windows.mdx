@@ -2,19 +2,14 @@
 title: "Windows settings"
 metaDescription: "Atlas shortcuts to Windows Settings: activation, colours, date and time, default apps, graphics (HAGS), desktop icons, language, privacy, region and taskbar."
 description: Shortcuts to Windows Settings pages.
-order: 25
+order: 23
 ---
 
-import AtlasFolderRestoreLink from '@/components/docs/AtlasFolderRestoreLink.astro';
-import Callout from '@/components/docs/Callout.astro';
 import CodeInline from '@/components/docs/CodeInline.astro';
 import IconArrow from '@/components/ui/IconArrow.astro';
 
-The <CodeInline text="5. Windows Settings" /> folder in the Atlas folder holds shortcuts to Windows settings you might want after installing Atlas.
+The <CodeInline text="5. Windows Settings" /> folder in the Atlas folder (<CodeInline text="%windir%\AtlasDesktop" />) holds shortcuts to Windows Settings pages.
 Each shortcut opens a page in Windows; it doesn't change anything by itself.
-
-Open the Atlas folder from your desktop or the Start menu, or go to <CodeInline text="%windir%\AtlasDesktop" />.
-If it's missing, follow <AtlasFolderRestoreLink />.
 
 ## Shortcut reference
 
@@ -33,17 +28,12 @@ If it's missing, follow <AtlasFolderRestoreLink />.
 
 ## Activation
 
-Atlas doesn't activate Windows and doesn't change your activation.
-Activate Windows with a valid licence for the edition you installed.
+Atlas doesn't activate Windows, doesn't change your activation and doesn't include a Windows licence.
+Activate Windows with a genuine licence for the edition you installed, bought from a trustworthy seller.
 Some personalisation settings stay locked until Windows is activated.
 
 Atlas Manager's **Windows activation** check only informs you.
 It doesn't stop installation when Windows isn't activated.
-
-<Callout type="warning" title="Atlas isn't pre-activated Windows">
-  Atlas changes your own Windows installation and doesn't include a Windows licence. When you buy
-  a licence, make sure the seller is trustworthy and the licence is genuine.
-</Callout>
 
 ## Hardware-accelerated GPU scheduling
 
@@ -57,6 +47,7 @@ To try it:
 2. Open <CodeInline text="Default Graphics Settings (HAGS)" />, then turn on **Hardware-accelerated GPU scheduling** if Windows offers it.
 3. Restart your PC.
 4. Compare the apps and games you use before and after.
+5. If they run worse, turn it off again and restart.
 
 ## Keyboard languages
 

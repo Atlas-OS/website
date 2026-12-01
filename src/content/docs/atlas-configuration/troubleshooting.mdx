@@ -11,13 +11,12 @@ import Callout from '@/components/docs/Callout.astro';
 import CodeInline from '@/components/docs/CodeInline.astro';
 import IconArrow from '@/components/ui/IconArrow.astro';
 
-This page explains the tools in <CodeInline text="9. Troubleshooting" /> in the Atlas folder, at <CodeInline text="%windir%\AtlasDesktop" />.
-Start with the health check, then use the tool that matches your problem.
+Start with <CodeInline text="Check Atlas Health.cmd" /> in <CodeInline text="9. Troubleshooting" /> in the Atlas folder (<CodeInline text="%windir%\AtlasDesktop" />), then use the tool below that matches your problem.
 
 ## Check Atlas health
 
 <CodeInline text="9. Troubleshooting" /><IconArrow /><CodeInline text="Check Atlas Health.cmd" /> reports what Atlas installed on your PC.
-It also lists the recorded toggle choices and install tweaks that have changed since.
+It also lists the recorded toggle choices and install tweaks that have changed since Atlas applied them.
 It doesn't change anything.
 
 The check covers machine-wide settings and the settings of the account you run it from.
@@ -27,13 +26,12 @@ A reported difference isn't always a fault.
 It may be a change you made yourself, in Windows or with another tool.
 Read the report before you change anything:
 
-- To apply a toggle choice again, run its file in the Atlas folder. The report names each one.
-- Review changed install tweaks one at a time, and decide whether you want them back.
-- Reinstalling Atlas doesn't run one-time tweaks again.
+- To apply a toggle choice again, run its file in the Atlas folder. The report names each toggle, such as `Bluetooth`, and its recorded state, such as `Disable`. The [toggle catalog](https://github.com/Atlas-OS/Atlas/blob/main/docs/catalog/toggles.md) lists each toggle's files.
+- To apply changed install tweaks again, reinstall Atlas in Atlas Manager with **Keep my choices**. Reinstalling doesn't run one-time tweaks again, so review those one at a time.
 
 If Atlas isn't installed, or the check can't run, the report says so.
 
-### Example: a Bluetooth service changed
+### Fix a changed Bluetooth service
 
 Suppose you ran <CodeInline text="Disable Bluetooth.cmd" />, and a driver installer later set the Bluetooth Support Service to start manually.
 Below the list of recorded toggles, the report shows:
@@ -44,6 +42,7 @@ Warning: 1 recorded toggle state(s) no longer hold:
 ```
 
 The line names the toggle, your recorded choice, the service that changed and how it changed.
+`Machine` marks a PC-wide setting; `User` marks one for your account.
 The numbers are Windows service startup types: 2 is automatic, 3 is manual and 4 is disabled.
 
 Run the file for the choice you want, in <CodeInline text="6. Advanced Configuration" /><IconArrow /><CodeInline text="Services" /><IconArrow /><CodeInline text="Bluetooth" />:
@@ -52,17 +51,18 @@ Run the file for the choice you want, in <CodeInline text="6. Advanced Configura
 - To use Bluetooth, run <CodeInline text="Enable Bluetooth (default).cmd" />. Atlas records this as your new choice.
 
 Run the check again.
-When every recorded choice holds, the report says **No drift: every recorded toggle state and applicable tweak still holds.**
+The Bluetooth line is gone.
+If nothing else has changed, the report ends with **No drift: every recorded toggle state and applicable tweak still holds.**
 
 ## Network
 
-<CodeInline text="9. Troubleshooting" /><IconArrow /><CodeInline text="Network" /> resets your network adapters:
+<CodeInline text="9. Troubleshooting" /><IconArrow /><CodeInline text="Network" /> resets your network adapters.
+Before you reset to the Windows defaults, note any static IP address or custom DNS servers you use; the reset clears them.
 
-- <CodeInline text="Reset Network to Atlas Default.cmd" /> applies Atlas's network adapter settings again.
-- <CodeInline text="Reset Network to Windows Default.cmd" /> resets the network stack and adapters to the Windows defaults. This can take a minute.
+- <CodeInline text="Reset Network to Windows Default.cmd" /> resets the network stack and adapters to the Windows defaults. Try it when your network connection stops working. It can take a minute.
+- <CodeInline text="Reset Network to Atlas Default.cmd" /> applies Atlas's network adapter settings again, which turn off adapter power-saving features such as Green Ethernet.
 
 Restart afterwards.
-The Windows reset also clears IP settings, so note any static IP address or custom DNS servers you use first.
 
 ## Repair Windows Components
 
@@ -90,7 +90,8 @@ It removes a search setting that older Atlas releases left behind, then restarts
 
 ## Safe Mode
 
-<CodeInline text="9. Troubleshooting" /><IconArrow /><CodeInline text="Safe Mode" /> sets how Windows starts next time:
+<CodeInline text="9. Troubleshooting" /><IconArrow /><CodeInline text="Safe Mode" /> sets how Windows starts next time.
+Windows keeps starting in Safe Mode until you run <CodeInline text="Exit Safe Mode.cmd" />, so run it from Safe Mode when you've finished.
 
 - <CodeInline text="Safe Mode.cmd" /> starts Windows with only essential drivers and services.
 - <CodeInline text="Safe Mode with Networking.cmd" /> adds network access.
@@ -98,17 +99,17 @@ It removes a search setting that older Atlas releases left behind, then restarts
 - <CodeInline text="Exit Safe Mode.cmd" /> returns to a normal start.
 
 Each file recommends a restart.
-Windows keeps starting in Safe Mode until you run <CodeInline text="Exit Safe Mode.cmd" />, so run it from Safe Mode when you've finished.
 
 ## Services
 
-<CodeInline text="Set services to defaults.cmd" /> restores the startup settings of the services Atlas manages to Atlas's defaults.
+<CodeInline text="Set services to defaults.cmd" /> turns every service in <CodeInline text="6. Advanced Configuration" /><IconArrow /><CodeInline text="Services" /> back to its <CodeInline text="(default)" /> file, including Bluetooth and printing.
 Try it if a Windows feature stopped working after you changed services yourself.
+If it asks about a service snapshot, choose **No snapshot, only the Atlas defaults**.
 Restart when it asks.
 
 ## Telemetry Components
 
-<CodeInline text="Telemetry Components.cmd" /> adds or removes Atlas's NoTelemetry package, which removes some Windows telemetry components.
+<CodeInline text="Telemetry Components.cmd" /> adds or removes Atlas's NoTelemetry package, which removes Windows telemetry components.
 It asks which you want, then asks you to restart.
 
 Removing the package restores those components, which can help when you're tracking down a problem.

@@ -2,24 +2,20 @@
 title: "Advanced configuration"
 metaDescription: "Atlas advanced configuration: boot settings, driver tools, Microsoft Store, Process Explorer, services including NVIDIA Display Container and SysMain, and Toggle Windows Updates."
 description: Advanced configuration for experienced users.
-order: 22
-sidebar:
-  label: "Advanced options"
+order: 24
 ---
 
-import AtlasFolderRestoreLink from '@/components/docs/AtlasFolderRestoreLink.astro';
 import Callout from '@/components/docs/Callout.astro';
 import CodeInline from '@/components/docs/CodeInline.astro';
 import IconArrow from '@/components/ui/IconArrow.astro';
 import Term from '@/components/docs/Term.astro';
 
-This page covers the <CodeInline text="6. Advanced Configuration" /> folder in the Atlas folder, at <CodeInline text="%windir%\AtlasDesktop" />.
-It's for experienced users who know how to undo a change.
-If the Atlas folder is missing, follow <AtlasFolderRestoreLink />.
+The files in <CodeInline text="6. Advanced Configuration" /> in the Atlas folder (<CodeInline text="%windir%\AtlasDesktop" />) change how Windows starts, which services run and whether Windows Update works.
 
 <Callout type="danger" title="Experienced users only">
-  Change these settings only if you understand their effects and know how to reverse them. A
-  wrong setting can cause compatibility problems or make Windows harder to recover.
+  Change these settings only if you understand their effects and know how to reverse them. Note
+  the current value, and change one thing at a time. A wrong setting can cause compatibility
+  problems or make Windows harder to recover.
 </Callout>
 
 ## Boot configuration
@@ -39,7 +35,6 @@ Each file opens a menu with the Atlas default marked; restart afterwards to see 
 
 <CodeInline text="View Current Values.cmd" /> shows the current boot configuration, so you can note the original values before changing anything.
 <CodeInline text="Explanations from Microsoft.url" /> opens Microsoft's `bcdedit /set` reference.
-Change one option at a time.
 
 ## Driver configuration
 
@@ -53,8 +48,6 @@ Atlas doesn't install or run them.
 - <CodeInline text="GoInterruptPolicy.url" /> and <CodeInline text="Interrupt Affinity Tool.url" /> set interrupt affinity for a device.
 - <CodeInline text="MSI Utility V3.url" /> switches devices to message-signalled interrupts (MSI mode).
 
-Record each setting before you change it, and test one change at a time.
-
 ## Microsoft Store
 
 In <CodeInline text="Microsoft Store" />:
@@ -62,7 +55,7 @@ In <CodeInline text="Microsoft Store" />:
 - <CodeInline text="Disable Microsoft Store.cmd" /> removes Microsoft Store for every account on this PC. Run it only if you don't use Store apps.
 - <CodeInline text="Enable Microsoft Store (default).cmd" /> restores Microsoft Store for your account only. It may need an internet connection to download the Store from Microsoft.
 
-While Microsoft Store is removed this way, Atlas Manager's **Get ready** step skips Store app updates and says so.
+While Microsoft Store is removed this way, the **Get ready** page in Atlas Manager skips Store app updates and says so.
 
 ## Process Explorer
 
@@ -78,7 +71,7 @@ In <CodeInline text="Process Explorer" />:
 <CodeInline text="Services" /> holds a subfolder for each Windows or vendor service you can turn off.
 Atlas keeps all of them on.
 
-These are documented with the other basic settings:
+These are documented in [General configuration](/docs/atlas-configuration/settings/):
 
 - [Bluetooth](/docs/atlas-configuration/settings/#bluetooth)
 - [Lanman Workstation (SMB)](/docs/atlas-configuration/settings/#lanman-workstation-smb)
@@ -89,11 +82,8 @@ To restore Atlas's service settings, run <CodeInline text="Set services to defau
 
 ### NVIDIA Display Container
 
-The NVIDIA Display Container LS service (`NVDisplay.ContainerLocalSystem`) runs with NVIDIA graphics drivers.
-The NVIDIA Control Panel and most other NVIDIA driver features need it.
-
-Turning it off is meant for stripped-down NVIDIA driver installations, and for people who rarely open the NVIDIA Control Panel.
-While it's off, the NVIDIA Control Panel and most NVIDIA driver features stop working.
+The NVIDIA Display Container LS service (`NVDisplay.ContainerLocalSystem`) runs with NVIDIA graphics drivers, and the NVIDIA Control Panel and most driver features need it.
+Turn it off only on a stripped-down NVIDIA driver installation, or if you rarely open the NVIDIA Control Panel.
 
 In <CodeInline text="Services" /><IconArrow /><CodeInline text="NVIDIA Display Container" />:
 
@@ -106,7 +96,7 @@ The <CodeInline text="Context Menu" /> subfolder adds a quick switch to the desk
 - <CodeInline text="Remove Container Context Menu (default).cmd" /> removes that menu.
 
 These files work only while the service is installed, so install your NVIDIA driver first.
-If you remove the NVIDIA driver, Atlas drops your recorded choice the next time you update or reinstall it.
+If you remove the NVIDIA driver, Atlas drops your recorded choice the next time you update or reinstall Atlas.
 
 ### Superfetch
 
@@ -115,7 +105,7 @@ It also runs ReadyBoost.
 
 In <CodeInline text="Services" /><IconArrow /><CodeInline text="Superfetch" />:
 
-- <CodeInline text="Disable SuperFetch.cmd" /> turns off SysMain and ReadyBoost. Windows then stops preloading apps, and ReadyBoost is unavailable.
+- <CodeInline text="Disable SuperFetch.cmd" /> turns off SysMain and ReadyBoost.
 - <CodeInline text="Enable SuperFetch (default).cmd" /> turns them back on.
 
 Restart afterwards.
@@ -125,15 +115,17 @@ Restart afterwards.
 <CodeInline text="Toggle Windows Updates" /> holds <CodeInline text="Toggle Windows Updates.cmd" /> and a README.
 The file opens a menu with **Disable Windows Updates** and **Enable Windows Updates**, which change Windows Update's services, scheduled tasks and policies.
 
-<Callout type="warning" title="This can break Windows Update and Microsoft Store">
-  Disabling Windows Updates turns off Windows Update completely. Microsoft Store stops working, and
-  Xbox app updates may fail. Enabling it again usually restores them, but may not. To hold updates
-  for a while, use [Pause updates](/docs/atlas-configuration/settings/#pause-updates) instead.
+<Callout type="warning" title="This stops all updates and Store downloads">
+  Disabling Windows Updates stops all Windows updates, including security, driver and feature
+  updates. Microsoft Store and the Xbox app can't install or update apps and games, and the
+  **Windows Update** page in Settings is hidden. Enabling it again usually brings updates back,
+  but it can fail on a PC that other tools have also changed. To stop updates without these side
+  effects, use [Pause updates](/docs/atlas-configuration/settings/#pause-updates) instead.
 </Callout>
 
-Read the README before you run the file, and restart when it asks.
+Restart when the file asks.
 
-## Next steps
+## Related pages
 
-- [Basic settings](/docs/atlas-configuration/settings/): Windows updates, drivers, power and privacy settings.
+- [General configuration](/docs/atlas-configuration/settings/): Windows updates, drivers, power and privacy settings.
 - [Troubleshooting tools](/docs/atlas-configuration/troubleshooting/): repair tools and Atlas's health check.

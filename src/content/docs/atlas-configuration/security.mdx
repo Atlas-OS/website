@@ -2,17 +2,15 @@
 title: "Security settings"
 metaDescription: "Atlas security settings: Microsoft Defender, processor protections (mitigations), core isolation and VBS, User Account Control and the firewall."
 description: Change Microsoft Defender, processor protections and core isolation.
-order: 24
+order: 25
 ---
 
 import Callout from '@/components/docs/Callout.astro';
 import CodeInline from '@/components/docs/CodeInline.astro';
 import IconArrow from '@/components/ui/IconArrow.astro';
 
-This page explains each security setting Atlas lets you change, what it protects and which file changes it.
-Read it before you turn any protection off.
-
-The files are in <CodeInline text="7. Security" /> in the Atlas folder, at <CodeInline text="%windir%\AtlasDesktop" />.
+The files in <CodeInline text="7. Security" /> in the Atlas folder (<CodeInline text="%windir%\AtlasDesktop" />) turn Microsoft Defender, processor protections and core isolation on or off.
+Atlas keeps UAC and the firewall on and has no file to turn them off.
 
 <Callout type="danger" title="Understand the risk">
   Turn off a protection only if you know what it protects and how you'll protect your PC without
@@ -24,6 +22,7 @@ The files are in <CodeInline text="7. Security" /> in the Atlas folder, at <Code
 Microsoft Defender is the antivirus built into Windows.
 It protects against threats such as ransomware and spyware.
 Atlas recommends keeping it.
+You don't need to remove it to use another antivirus app.
 
 During installation, Atlas Manager asks **Keep Microsoft Defender?**, with two answers:
 
@@ -35,8 +34,6 @@ Whichever you choose, Atlas turns off Smart App Control, Enhanced Phishing Prote
 This choice is separate from the Windows Security step during installation.
 In that step, you turn off the four Windows Security protection switches so they don't block installation.
 If you keep Defender, turn those switches back on after installation; Atlas Manager reminds you if any is still off.
-
-If you use another trusted antivirus app, you don't need to remove Defender.
 
 ### Change Defender later
 
@@ -61,7 +58,7 @@ They help stop a vulnerable app or game being used to run code on your PC.
 During installation, Atlas Manager asks **Keep Windows' processor protections?**:
 
 - **Keep processor protections (recommended)** keeps the Windows defaults.
-- **Turn off processor protections** turns them off, along with Exploit protection for apps, such as Control Flow Guard. This reduces security. Any performance difference depends on your processor; on some recent processors, such as [AMD Zen 4](https://www.phoronix.com/news/AMD-Zen-4-Mitigations-Off), turning them off reduces performance.
+- **Turn off processor protections** turns them off, along with Exploit protection for apps such as Control Flow Guard. This reduces security, and on some recent processors, such as [AMD Zen 4](https://www.phoronix.com/news/AMD-Zen-4-Mitigations-Off), it also reduces performance.
 
 To change the choice later, open <CodeInline text="7. Security" /><IconArrow /><CodeInline text="Mitigations" />, run one of these files, then restart:
 
@@ -88,7 +85,7 @@ Restart after turning FTH on or off.
 It can have a [noticeable performance cost](https://www.tomshardware.com/news/windows-11-gaming-benchmarks-performance-vbs-hvci-security), especially on older processors.
 
 During installation, the check box **Turn off virtualisation-based security (VBS)** turns off VBS and memory integrity.
-The check box starts ticked.
+The check box starts ticked, so a default installation makes the same change as <CodeInline text="Disable VBS.cmd" />, although neither VBS file is marked <CodeInline text="(default)" />.
 This removes an extra layer of Windows security.
 Atlas leaves Credential Guard, LSA protection and kernel stack protection preferences as they are.
 
@@ -122,11 +119,17 @@ User Account Control (UAC) asks for permission before an app makes changes that 
 Atlas Manager's **User account** check requires UAC to be on, and Atlas doesn't install from the built-in Administrator account.
 Atlas has no file to turn UAC off.
 
-Atlas changes one UAC setting during installation: UAC prompts don't switch to the secure desktop, so the screen doesn't dim.
+During installation, Atlas stops UAC prompts switching to the secure desktop, so the screen doesn't dim.
 The secure desktop stops software without administrator rights from imitating the prompt or interacting with it.
 Without it, UAC prompts appear on the normal desktop, where other apps can draw over them or read credentials you type.
 
-Windows' own UAC settings stay available in **Control Panel**<IconArrow />**User Accounts**<IconArrow />**Change User Account Control settings**.
+To turn the secure desktop back on:
+
+1. Open **Control Panel**<IconArrow />**User Accounts**<IconArrow />**Change User Account Control settings**.
+2. Move the slider to **Notify me only when apps try to make changes to my computer (default)**.
+3. Select **OK**.
+
+Updating or reinstalling Atlas turns the secure desktop off again.
 
 ## Firewall
 
@@ -136,7 +139,7 @@ It changes two groups of firewall rules:
 - It turns off the Remote Assistance rules during installation, because Atlas turns off Remote Assistance.
 - [File sharing](/docs/atlas-configuration/settings/#file-sharing) manages the File and Printer Sharing and Network Discovery rules. Atlas turns them off on a first installation. Turning file sharing on can enable them for Private networks only.
 
-## Next steps
+## Related pages
 
-- [Basic settings](/docs/atlas-configuration/settings/): Windows updates, drivers, power and privacy settings.
+- [General configuration](/docs/atlas-configuration/settings/): Windows updates, drivers, power and privacy settings.
 - [Antivirus software](/docs/essential-setup/software/anti-virus/): other antivirus options.

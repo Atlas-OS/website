@@ -9,61 +9,50 @@ sidebar:
 
 import AtlasFolderRestoreLink from '@/components/docs/AtlasFolderRestoreLink.astro';
 import Callout from '@/components/docs/Callout.astro';
-import CodeBlock from '@/components/docs/CodeBlock.astro';
 import CodeInline from '@/components/docs/CodeInline.astro';
 
-The Atlas folder holds the files you use to change Atlas and Windows settings after installation.
-This page explains how it's organised and how its files work.
-
-Open it from the **Atlas** shortcut on your desktop or in the Start menu.
-The folder itself is at <CodeInline text="%windir%\AtlasDesktop" />; you can paste that path into File Explorer's address bar.
+The Atlas folder, at <CodeInline text="%windir%\AtlasDesktop" />, holds the files that change Atlas and Windows settings after installation.
+Open it from the **Atlas** shortcut on your desktop or in the Start menu, or paste the path into File Explorer's address bar.
 If it's missing, follow <AtlasFolderRestoreLink />.
 
-## Folder structure
+<Callout type="warning" title="Keep your own files elsewhere">
+  Updating Atlas replaces the Atlas folder, so don't keep your own files in it.
+</Callout>
 
-<CodeBlock
-  code={`%windir%\\AtlasDesktop
-├── 1. Software
-├── 2. Drivers
-├── 3. General Configuration
-├── 4. Interface Tweaks
-├── 5. Windows Settings
-├── 6. Advanced Configuration
-├── 7. Security
-├── 8. Additional Tools
-└── 9. Troubleshooting`}
-/>
+## Folder structure
 
 | Section | What it holds | Details |
 | --- | --- | --- |
 | **1. Software** | Software installer, Microsoft Edge installer and remover, Python Store prompt removal | [Software](/docs/essential-setup/software/) |
-| **2. Drivers** | Driver update choice, driver updater, GPU driver tools | [Drivers](/docs/atlas-configuration/settings/#driver-updates) |
-| **3. General Configuration** | Windows Update, AI features, power, privacy, search and file sharing settings | [Basic settings](/docs/atlas-configuration/settings/) |
-| **4. Interface Tweaks** | Context menus, File Explorer, keyboard languages, flyouts, Start menu and visual effects | [Optional tweaks](/docs/atlas-configuration/tweaks/) |
+| **2. Drivers** | Driver update choice, driver updater, GPU driver tools | [Driver updates](/docs/atlas-configuration/settings/#driver-updates) |
+| **3. General Configuration** | Windows Update, AI features, power, privacy, search and file sharing settings | [General configuration](/docs/atlas-configuration/settings/) |
+| **4. Interface Tweaks** | Context menus, File Explorer, keyboard languages, flyouts, Start menu and visual effects | [Interface tweaks](/docs/atlas-configuration/tweaks/) |
 | **5. Windows Settings** | Shortcuts to Windows Settings pages | [Windows settings](/docs/atlas-configuration/windows/) |
 | **6. Advanced Configuration** | Boot settings, driver tools, Microsoft Store, Process Explorer, services and Toggle Windows Updates | [Advanced configuration](/docs/atlas-configuration/advanced/) |
 | **7. Security** | Microsoft Defender, processor protections and core isolation | [Security settings](/docs/atlas-configuration/security/) |
-| **8. Additional Tools** | Links to third-party system tools | [Additional tools](#8-additional-tools) |
+| **8. Additional Tools** | Links to free system tools that Atlas doesn't install | [Additional tools](#8-additional-tools) |
 | **9. Troubleshooting** | Atlas's health check and repair tools | [Troubleshooting tools](/docs/atlas-configuration/troubleshooting/) |
 
 ## How the files work
 
 Most files are pairs or small sets that turn one setting on or off, such as <CodeInline text="Enable Gallery.cmd" /> and <CodeInline text="Disable Gallery (default).cmd" />.
-Double-click the one you want.
-A file asks for administrator permission when it needs it, tells you what it changed, and says when to restart, sign out or restart File Explorer.
+Double-click the one you want, and change one setting at a time.
+A file asks for administrator permission when it needs it.
+It tells you what it changed and whether to restart, sign out or restart File Explorer, so save your work first.
 
 <Callout type="tip" title="What (default) means">
-  A file name ending in <CodeInline text="(default)" /> marks the setting Atlas applies on a first
-  installation. It doesn't tell you which setting is active on your PC: your installation choices
-  and later changes decide that.
+  A file name ending in <CodeInline text="(default)" /> marks Atlas's usual setting for that
+  feature. It doesn't show what's applied on your PC, because your installation choices can
+  differ. For example, **Turn off power saving** starts ticked, so a first installation applies
+  <CodeInline text="Disable Power-saving.cmd" />. <CodeInline text="Check Atlas Health.cmd" /> lists
+  the choices recorded on your PC.
 </Callout>
 
-Atlas records the choice each file applies.
+Atlas records the choice each on/off file applies.
 When you update or reinstall Atlas, it applies your recorded choices again, and [Check Atlas health](/docs/atlas-configuration/troubleshooting/#check-atlas-health) reports any that have changed since.
-Atlas Toolbox can change many of the same settings.
+The timer resolution files, the driver <CodeInline text=".reg" /> files and one-off tools such as Safe Mode aren't recorded.
 
-Updating Atlas replaces the Atlas folder.
-Keep your own files somewhere else.
+Atlas Toolbox applies the same toggles the way these files do, so Atlas records changes made there too.
 
 ## Shortcuts in the folder
 
@@ -83,10 +72,3 @@ Atlas doesn't install them.
 - <CodeInline text="Autoruns" />: Microsoft Sysinternals' tool for viewing and managing programs that start with Windows.
 - <CodeInline text="Everything Search" />: fast file search by name.
 - <CodeInline text="HWInfo" /> and <CodeInline text="HWMonitor" />: temperatures, voltages, fan speeds and other hardware details.
-
-## 9. Troubleshooting
-
-<CodeInline text="9. Troubleshooting" /> holds <CodeInline text="Check Atlas Health.cmd" /> and tools that repair networking, Windows components and Microsoft Store.
-See [Troubleshooting tools](/docs/atlas-configuration/troubleshooting/).
-
-To remove Atlas or start again with standard Windows, follow [Reverting Atlas](/docs/faq/reverting/); Atlas doesn't support **Reset this PC**.

@@ -2,10 +2,11 @@
 title: "Testing guide"
 metaDescription: "AtlasOS testing guide: test builds, updates, Windows features, apps, Windows Update and the Atlas folder."
 description: Testing guide for AtlasOS contributors.
-order: 44
+order: 45
 ---
 
 import Callout from '@/components/docs/Callout.astro';
+import CodeInline from '@/components/docs/CodeInline.astro';
 
 Use this checklist to test Atlas test builds and release candidates.
 [Report every problem you can reproduce](/docs/contributing/reporting/).
@@ -61,11 +62,10 @@ On an update, sign in to other existing accounts as well and check their setting
 
 Test the software and games you use in a realistic setup.
 Install the right drivers first.
-Check that you can't reproduce a problem on unmodified Windows in the same environment.
 
 ## Windows Update
 
-Atlas supports Windows Update. Consider testing:
+Test:
 
 - Windows and Store app updates on the **Get ready** page, starting from Microsoft's ISO
 - Update failures, required restarts and continuing setup after signing in
@@ -76,24 +76,17 @@ Atlas supports Windows Update. Consider testing:
 
 ## Remote access and file sharing
 
-Consider testing local network features such as:
+Test local network features:
 
-- Windows file sharing
-  - Turn it on with the [Atlas script](/docs/atlas-configuration/settings/#network-discovery) first
-  - Check that it works on unmodified Windows
+- Windows file sharing, after you turn it on with [`Enable File Sharing.cmd`](/docs/atlas-configuration/settings/#file-sharing)
 - Screen casting
 - Remote Desktop
 
 ## Atlas folder
 
-Test the Atlas folder thoroughly:
-
-- Run each script and check that it does what its name says
-  - Pay most attention to significant scripts, such as **Toggle Defender**
-  - If a script asks for input, try different answers
+- Run each file and check that it does what its name says
+  - Pay most attention to significant files, such as <CodeInline text="Toggle Defender.cmd" />
+  - If a file asks for input, try different answers
   - Restart when prompted
-- Run **9. Troubleshooting → Check Atlas Health.cmd** before and after your changes
-- Look for improvements to:
-  - Structure
-  - Ease of use
-  - Folder organisation
+- Run <CodeInline text="9. Troubleshooting\Check Atlas Health.cmd" /> before and after your changes
+- Note any file that's hard to find or whose name doesn't match what it does

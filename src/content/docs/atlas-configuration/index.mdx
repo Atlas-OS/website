@@ -8,42 +8,26 @@ order: 19
 import AtlasFolderRestoreLink from '@/components/docs/AtlasFolderRestoreLink.astro';
 import Callout from '@/components/docs/Callout.astro';
 import CodeInline from '@/components/docs/CodeInline.astro';
-import DirectoryTree from '@/components/docs/DirectoryTree.astro';
 import QuickLinkCard from '@/components/docs/QuickLinkCard.astro';
 import QuickLinksGrid from '@/components/docs/QuickLinksGrid.astro';
 
-This section explains how to change Atlas and Windows settings after you install Atlas.
-Change only what you need; Atlas works without any of these changes.
+After installation, use Atlas Manager to update or reinstall Atlas, and the Atlas folder to change individual settings.
+Atlas works without any of these changes.
+
+<Callout type="warning" title="Change settings with care">
+  Change one setting at a time, and only ones you understand; a wrong setting can break a feature
+  or make Windows unstable. Read the setting's description first, or ask in
+  [Discord](https://atlasos.net/discord).
+</Callout>
 
 ## Atlas Manager and the Atlas folder
 
-You use two places to manage Atlas after installation:
-
 - **Atlas Manager** shows your installed Atlas version and installation history, and updates or reinstalls Atlas. When you update or reinstall, **Choose again** lets you change your installation choices. Its **Settings** page has **Send a report** and **Export diagnostics**.
-- **The Atlas folder** holds a file for each setting you can change, such as Bluetooth, Windows updates or the context menu. Open it from the **Atlas** shortcut on your desktop or in the Start menu, or go to <CodeInline text="%windir%\AtlasDesktop" />.
+- **The Atlas folder** holds a file for each setting you can change, such as Bluetooth, Windows updates or the context menu. Open it from the **Atlas** shortcut on your desktop or in the Start menu, or go to <CodeInline text="%windir%\AtlasDesktop" />. [How the files work](/docs/atlas-configuration/atlas-folder/#how-the-files-work) explains what <CodeInline text="(default)" /> in a file name means.
 
 <Callout type="info" title="Missing Atlas folder?">
   If you can't find the Atlas folder, follow <AtlasFolderRestoreLink />.
 </Callout>
-
-## The Atlas folder
-
-<DirectoryTree>
-%windir%\AtlasDesktop
-├── 1. Software
-├── 2. Drivers
-├── 3. General Configuration
-├── 4. Interface Tweaks
-├── 5. Windows Settings
-├── 6. Advanced Configuration
-├── 7. Security
-├── 8. Additional Tools
-└── 9. Troubleshooting
-</DirectoryTree>
-
-Run the file that names the action you want.
-Each file tells you when to restart or sign out.
-A file name ending in <CodeInline text="(default)" /> marks what Atlas applies on a first installation, not what's active on your PC.
 
 ## Configuration pages
 
@@ -58,29 +42,15 @@ A file name ending in <CodeInline text="(default)" /> marks what Atlas applies o
   <QuickLinkCard
     href="/docs/atlas-configuration/settings/"
     icon="tabler:settings"
-    title="Basic settings"
+    title="General configuration"
     description="Windows updates, drivers, AI features, power, privacy and sharing"
   />
 
   <QuickLinkCard
     href="/docs/atlas-configuration/tweaks/"
     icon="tabler:sparkles"
-    title="Optional tweaks"
+    title="Interface tweaks"
     description="Context menus, File Explorer, keyboard languages and visual effects"
-  />
-
-  <QuickLinkCard
-    href="/docs/atlas-configuration/security/"
-    icon="tabler:shield"
-    title="Security settings"
-    description="Microsoft Defender, processor protections and core isolation"
-  />
-
-  <QuickLinkCard
-    href="/docs/atlas-configuration/advanced/"
-    icon="tabler:code"
-    title="Advanced options"
-    description="Boot settings, services and driver tools for experienced users"
   />
 
   <QuickLinkCard
@@ -91,15 +61,23 @@ A file name ending in <CodeInline text="(default)" /> marks what Atlas applies o
   />
 
   <QuickLinkCard
+    href="/docs/atlas-configuration/advanced/"
+    icon="tabler:code"
+    title="Advanced configuration"
+    description="Boot settings, services and driver tools for experienced users"
+  />
+
+  <QuickLinkCard
+    href="/docs/atlas-configuration/security/"
+    icon="tabler:shield"
+    title="Security settings"
+    description="Microsoft Defender, processor protections and core isolation"
+  />
+
+  <QuickLinkCard
     href="/docs/atlas-configuration/troubleshooting/"
     icon="tabler:first-aid-kit"
     title="Troubleshooting tools"
     description="Check Atlas health and repair common problems"
   />
 </QuickLinksGrid>
-
-<Callout type="warning" title="Change settings with care">
-  Change only settings you understand, one at a time. A wrong setting can break a feature or make
-  Windows unstable. Read the setting's description first, or ask in
-  [Discord](https://atlasos.net/discord).
-</Callout>
