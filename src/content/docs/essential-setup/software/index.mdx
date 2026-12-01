@@ -11,7 +11,7 @@ import QuickLinkCard from '@/components/docs/QuickLinkCard.astro';
 import QuickLinksGrid from '@/components/docs/QuickLinksGrid.astro';
 
 Install apps with WinGet, the Atlas folder's software picker or the publisher's website.
-The tables below list apps that work on AtlasOS, with what each is for, its main trade-off and its WinGet ID.
+Each app below says what it's for, any trade-off and its WinGet ID, where it has one.
 
 ## WinGet
 
@@ -57,62 +57,85 @@ The Atlas folder's <CodeInline text="1. Software" /> folder has these tools:
 
 ## Image viewers
 
-| App | Use it for | Trade-off | WinGet ID or link |
-| --- | --- | --- | --- |
-| [Microsoft Photos](https://apps.microsoft.com/store/detail/9WZDNCRFJBH4) | Viewing and organising photos; comes with Windows | HEIF images need the free [HEIF Image Extensions](https://apps.microsoft.com/store/detail/9PMMSR1CGPWG) | <CodeInline text="9WZDNCRFJBH4" /> |
-| [qView](https://interversehq.com/qview/download/) | Viewing images | Viewing only | <CodeInline text="jurplel.qView" /> |
-| [IrfanView](https://www.irfanview.com/64bit.htm) | Viewing and basic editing, with plugins for more formats | Free for non-commercial use only | <CodeInline text="IrfanSkiljan.IrfanView" /> |
-| Nomacs | Viewing and basic editing; open source | — | [GitHub releases](https://github.com/nomacs/nomacs/releases/) |
+- [Microsoft Photos](https://apps.microsoft.com/store/detail/9WZDNCRFJBH4) comes with Windows, for viewing and organising photos.
+  HEIF images need the free [HEIF Image Extensions](https://apps.microsoft.com/store/detail/9PMMSR1CGPWG).
+  WinGet ID: <CodeInline text="9WZDNCRFJBH4" />
+- [qView](https://interversehq.com/qview/download/) views images and nothing else.
+  WinGet ID: <CodeInline text="jurplel.qView" />
+- [IrfanView](https://www.irfanview.com/64bit.htm) views images and does basic editing, with plugins for more formats.
+  It's free for non-commercial use only.
+  WinGet ID: <CodeInline text="IrfanSkiljan.IrfanView" />
+- [Nomacs](https://github.com/nomacs/nomacs/releases/) is an open-source viewer with basic editing.
+  Download it from its GitHub releases.
 
 ## Video and music players
 
 Atlas removes Windows Media Player when you install it.
 
-| App | Use it for | Trade-off | WinGet ID or link |
-| --- | --- | --- | --- |
-| [VLC](https://www.videolan.org/vlc/) | Video and audio in almost any format, with its own codecs | — | <CodeInline text="VideoLAN.VLC" /> |
-| mpv | Video and audio, with keyboard controls and scripts | Minimal interface; you configure it in text files | [mpv.io](https://mpv.io/installation/) |
-| mpv.net | mpv with a graphical interface | — | <CodeInline text="mpv.net" /> |
-| Windows Media Player | Microsoft's player | HEVC video needs a paid codec (below) | <CodeInline text="9WZDNCRFJ3PT" /> |
-| [foobar2000](https://www.foobar2000.org/) | A local music library, customisable with components | — | <CodeInline text="PeterPawlowski.foobar2000" /> |
-| [MusicBee](https://www.getmusicbee.com/) | Organising and playing a local music library | — | <CodeInline text="MusicBee.MusicBee" /> |
-| Dopamine | Playing a local music library | — | [GitHub releases](https://github.com/digimezzo/dopamine-windows/releases/latest) |
-| Elisa | KDE's music player, with internet radio | — | [Microsoft Store](https://apps.microsoft.com/store/detail/9pb5md7zh8tl) |
+- [VLC](https://www.videolan.org/vlc/) plays video and audio in almost any format, with its own codecs.
+  WinGet ID: <CodeInline text="VideoLAN.VLC" />
+- [mpv](https://mpv.io/installation/) plays video and audio, with keyboard controls and scripts.
+  Its interface is minimal, and you configure it in text files.
+- mpv.net is mpv with a graphical interface.
+  WinGet ID: <CodeInline text="mpv.net" />
+- Windows Media Player is Microsoft's player.
+  HEVC video needs a paid codec; see below.
+  WinGet ID: <CodeInline text="9WZDNCRFJ3PT" />
+- [foobar2000](https://www.foobar2000.org/) plays a local music library, and you can customise it with components.
+  WinGet ID: <CodeInline text="PeterPawlowski.foobar2000" />
+- [MusicBee](https://www.getmusicbee.com/) organises and plays a local music library.
+  WinGet ID: <CodeInline text="MusicBee.MusicBee" />
+- [Dopamine](https://github.com/digimezzo/dopamine-windows/releases/latest) plays a local music library.
+  Download it from its GitHub releases.
+- [Elisa](https://apps.microsoft.com/store/detail/9pb5md7zh8tl) is KDE's music player, with internet radio.
+  Install it from the Microsoft Store.
 
 To play HEVC (H.265) video in Photos or Windows Media Player, install [HEVC Video Extensions](https://apps.microsoft.com/store/detail/9NMZLZ57R3T7), a paid Microsoft Store app.
 VLC and mpv play HEVC without it.
 
 ## Screenshots and screen recording
 
-| App | Use it for | Trade-off | WinGet ID or link |
-| --- | --- | --- | --- |
-| [Snipping Tool](https://apps.microsoft.com/store/detail/9MZ95KL8MR0L) | Screenshots with **Win + Shift + S**, and screen recordings; comes with Windows | — | <CodeInline text="9MZ95KL8MR0L" /> |
-| ShareX | Screenshots, recordings, annotation and uploads | — | <CodeInline text="ShareX.ShareX" /> |
-| [Lightshot](https://app.prntscr.com/en/index.html) | Quick screenshots with basic annotation | Closed source; uploaded screenshots are public to anyone with the link | <CodeInline text="Skillbrains.Lightshot" /> |
-| [Flameshot](https://flameshot.org/#download) | Screenshots with annotation; open source | — | <CodeInline text="Flameshot.Flameshot" /> |
+- [Snipping Tool](https://apps.microsoft.com/store/detail/9MZ95KL8MR0L) comes with Windows.
+  Press **Win + Shift + S** for a screenshot, or open it to record the screen.
+  WinGet ID: <CodeInline text="9MZ95KL8MR0L" />
+- ShareX takes screenshots and recordings, with annotation and uploads.
+  WinGet ID: <CodeInline text="ShareX.ShareX" />
+- [Lightshot](https://app.prntscr.com/en/index.html) takes quick screenshots with basic annotation.
+  It's closed source, and screenshots you upload are public to anyone with the link.
+  WinGet ID: <CodeInline text="Skillbrains.Lightshot" />
+- [Flameshot](https://flameshot.org/#download) takes screenshots with annotation, and is open source.
+  WinGet ID: <CodeInline text="Flameshot.Flameshot" />
 
 If you chose **Remove Snipping Tool** when you installed Atlas, install it again with its WinGet ID or from the Microsoft Store.
 
 ## System information
 
-| App | Use it for | Trade-off | WinGet ID or link |
-| --- | --- | --- | --- |
-| Task Manager | CPU, memory, disk and GPU usage; open it with **Ctrl + Shift + Esc** | Doesn't show CPU temperatures | Comes with Windows |
-| [HWiNFO](https://www.hwinfo.com/) | Hardware details and sensors, including temperatures | — | <CodeInline text="REALiX.HWiNFO" /> |
-| [CPU-Z](https://www.cpuid.com/softwares/cpu-z.html) | CPU model, clock speeds, motherboard and memory timings | Doesn't show temperatures | <CodeInline text="CPUID.CPU-Z" /> |
-| [GPU-Z](https://www.techpowerup.com/gpuz/) | GPU details and sensors, and whether Resizable BAR is on | — | <CodeInline text="TechPowerUp.GPU-Z" /> |
-| [MSI Afterburner](https://www.msi.com/Landing/afterburner) | GPU overclocking, and an in-game overlay with frame rate and load | The overlay needs RivaTuner Statistics Server, which its installer offers | <CodeInline text="Guru3D.Afterburner" /> |
+- Task Manager shows CPU, memory, disk and GPU usage, but not CPU temperatures.
+  Open it with **Ctrl + Shift + Esc**.
+- [HWiNFO](https://www.hwinfo.com/) shows hardware details and sensors, including temperatures.
+  WinGet ID: <CodeInline text="REALiX.HWiNFO" />
+- [CPU-Z](https://www.cpuid.com/softwares/cpu-z.html) shows your CPU model, clock speeds, motherboard and memory timings, but not temperatures.
+  WinGet ID: <CodeInline text="CPUID.CPU-Z" />
+- [GPU-Z](https://www.techpowerup.com/gpuz/) shows GPU details and sensors, and whether Resizable BAR is on.
+  WinGet ID: <CodeInline text="TechPowerUp.GPU-Z" />
+- [MSI Afterburner](https://www.msi.com/Landing/afterburner) overclocks your GPU and shows an in-game overlay with frame rate and load.
+  The overlay needs RivaTuner Statistics Server, which its installer offers.
+  WinGet ID: <CodeInline text="Guru3D.Afterburner" />
 
-eclean, a free app from the Atlas team, also shows hardware details and live sensors; see [AtlasOS and eclean](/docs/faq/general/#atlasos-and-eclean).
+eclean, a free app from the Atlas team, also shows hardware details and live sensors; see [Do I need eclean to use AtlasOS?](/docs/faq/general/#atlasos-and-eclean)
 
 ## Text editors
 
 Notepad comes with Windows.
 For syntax highlighting, plugins or code projects, install one of these editors.
 
-| App | Use it for | Trade-off | WinGet ID or link |
-| --- | --- | --- | --- |
-| [Notepad++](https://notepad-plus-plus.org/) | Code and text, with syntax highlighting and plugins | — | <CodeInline text="Notepad++.Notepad++" /> |
-| [Visual Studio Code](https://code.visualstudio.com/) | Writing and debugging code, with extensions for most languages | Sends telemetry to Microsoft unless you turn it off | <CodeInline text="Microsoft.VisualStudioCode" /> |
-| VSCodium | VS Code built without Microsoft's telemetry and branding | Uses the Open VSX extension registry, so some Microsoft extensions aren't available | <CodeInline text="VSCodium.VSCodium" /> |
-| [Kate](https://apps.microsoft.com/store/detail/9nwmw7bb59hw) | KDE's editor for code and multiple documents | — | <CodeInline text="KDE.Kate" /> |
+- [Notepad++](https://notepad-plus-plus.org/) edits code and text, with syntax highlighting and plugins.
+  WinGet ID: <CodeInline text="Notepad++.Notepad++" />
+- [Visual Studio Code](https://code.visualstudio.com/) writes and debugs code, with extensions for most languages.
+  It sends telemetry to Microsoft unless you turn it off.
+  WinGet ID: <CodeInline text="Microsoft.VisualStudioCode" />
+- VSCodium is VS Code built without Microsoft's telemetry and branding.
+  It uses the Open VSX extension registry, so some Microsoft extensions aren't available.
+  WinGet ID: <CodeInline text="VSCodium.VSCodium" />
+- [Kate](https://apps.microsoft.com/store/detail/9nwmw7bb59hw) is KDE's editor for code and multiple documents.
+  WinGet ID: <CodeInline text="KDE.Kate" />

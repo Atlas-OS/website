@@ -21,17 +21,17 @@ If it's missing, follow <AtlasFolderRestoreLink />.
 
 ## Folder structure
 
-| Section | What it holds | Details |
-| --- | --- | --- |
-| **1. Software** | Software installer, Microsoft Edge installer and remover, Python Store prompt removal | [Software](/docs/essential-setup/software/) |
-| **2. Drivers** | Driver update choice, driver updater, GPU driver tools | [Driver updates](/docs/atlas-configuration/settings/#driver-updates) |
-| **3. General Configuration** | Windows Update, AI features, power, privacy, search and file sharing settings | [General configuration](/docs/atlas-configuration/settings/) |
-| **4. Interface Tweaks** | Context menus, File Explorer, keyboard languages, flyouts, Start menu and visual effects | [Interface tweaks](/docs/atlas-configuration/tweaks/) |
-| **5. Windows Settings** | Shortcuts to Windows Settings pages | [Windows settings](/docs/atlas-configuration/windows/) |
-| **6. Advanced Configuration** | Boot settings, driver tools, Microsoft Store, Process Explorer, services and Toggle Windows Updates | [Advanced configuration](/docs/atlas-configuration/advanced/) |
-| **7. Security** | Microsoft Defender, processor protections and core isolation | [Security settings](/docs/atlas-configuration/security/) |
-| **8. Additional Tools** | Links to free system tools that Atlas doesn't install | [Additional tools](#8-additional-tools) |
-| **9. Troubleshooting** | Atlas's health check and repair tools | [Troubleshooting tools](/docs/atlas-configuration/troubleshooting/) |
+| Section | What it holds |
+| --- | --- |
+| [**1. Software**](/docs/essential-setup/software/) | Software installer, Microsoft Edge installer and remover, Python Store prompt removal |
+| [**2. Drivers**](/docs/atlas-configuration/settings/#driver-updates) | Driver update choice, driver updater, GPU driver tools |
+| [**3. General Configuration**](/docs/atlas-configuration/settings/) | Windows Update, AI features, power, privacy, search and file sharing settings |
+| [**4. Interface Tweaks**](/docs/atlas-configuration/tweaks/) | Context menus, File Explorer, keyboard languages, flyouts, Start menu and visual effects |
+| [**5. Windows Settings**](/docs/atlas-configuration/windows/) | Shortcuts to Windows Settings pages |
+| [**6. Advanced Configuration**](/docs/atlas-configuration/advanced/) | Boot settings, driver tools, Microsoft Store, Process Explorer, services and Toggle Windows Updates |
+| [**7. Security**](/docs/atlas-configuration/security/) | Microsoft Defender, processor protections and core isolation |
+| [**8. Additional Tools**](#8-additional-tools) | Links to free system tools that Atlas doesn't install |
+| [**9. Troubleshooting**](/docs/atlas-configuration/troubleshooting/) | Atlas's health check and repair tools |
 
 ## How the files work
 
@@ -41,11 +41,9 @@ A file asks for administrator permission when it needs it.
 It tells you what it changed and whether to restart, sign out or restart File Explorer, so save your work first.
 
 <Callout type="tip" title="What (default) means">
-  A file name ending in <CodeInline text="(default)" /> marks Atlas's usual setting for that
-  feature. It doesn't show what's applied on your PC, because your installation choices can
-  differ. For example, **Turn off power saving** starts ticked, so a first installation applies
-  <CodeInline text="Disable Power-saving.cmd" />. <CodeInline text="Check Atlas Health.cmd" /> lists
-  the choices recorded on your PC.
+  A file name ending in <CodeInline text="(default)" /> marks Atlas's usual setting, not what's applied on your PC.
+  For example, **Turn off power saving** starts ticked, so a first installation applies <CodeInline text="Disable Power-saving.cmd" />.
+  <CodeInline text="Check Atlas Health.cmd" /> lists the choices recorded on your PC.
 </Callout>
 
 Atlas records the choice each on/off file applies.

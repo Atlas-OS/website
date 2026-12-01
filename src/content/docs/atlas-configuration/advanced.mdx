@@ -23,15 +23,18 @@ The files in <CodeInline text="6. Advanced Configuration" /> in the Atlas folder
 <CodeInline text="Boot Configuration" /> changes how Windows starts.
 Each file opens a menu with the Atlas default marked; restart afterwards to see the change.
 
-| File | What it changes | Atlas default |
-| --- | --- | --- |
-| <CodeInline text="Appearance" /><IconArrow /><CodeInline text="Boot Logo.cmd" /> | The Windows logo while Windows starts | On |
-| <CodeInline text="Appearance" /><IconArrow /><CodeInline text="New Boot Menu.cmd" /> | The graphical boot menu, instead of the text menu | Off |
-| <CodeInline text="Appearance" /><IconArrow /><CodeInline text="Spinning Animation.cmd" /> | The spinning dots while Windows starts | On |
-| <CodeInline text="Behavior" /><IconArrow /><CodeInline text="Always Go to Advanced Boot Options.cmd" /> | Opening the advanced boot options at every start | Off |
-| <CodeInline text="Behavior" /><IconArrow /><CodeInline text="Automatic Repair.cmd" /> | Windows Automatic Repair after failed starts | On |
-| <CodeInline text="Behavior" /><IconArrow /><CodeInline text="Editing Kernel Parameters on Startup.cmd" /> | Editing kernel parameters before Windows starts | Off |
-| <CodeInline text="Behavior" /><IconArrow /><CodeInline text="Highest Mode.cmd" /> | The highest graphics mode for boot screens | Off |
+In <CodeInline text="Appearance" />:
+
+- <CodeInline text="Boot Logo.cmd" />: the Windows logo while Windows starts (Atlas default: on)
+- <CodeInline text="New Boot Menu.cmd" />: the graphical boot menu instead of the text menu (Atlas default: off)
+- <CodeInline text="Spinning Animation.cmd" />: the spinning dots while Windows starts (Atlas default: on)
+
+In <CodeInline text="Behavior" />:
+
+- <CodeInline text="Always Go to Advanced Boot Options.cmd" />: the advanced boot options at every start (Atlas default: off)
+- <CodeInline text="Automatic Repair.cmd" />: Windows Automatic Repair after failed starts (Atlas default: on)
+- <CodeInline text="Editing Kernel Parameters on Startup.cmd" />: editing kernel parameters before Windows starts (Atlas default: off)
+- <CodeInline text="Highest Mode.cmd" />: the highest graphics mode for boot screens (Atlas default: off)
 
 <CodeInline text="View Current Values.cmd" /> shows the current boot configuration, so you can note the original values before changing anything.
 <CodeInline text="Explanations from Microsoft.url" /> opens Microsoft's `bcdedit /set` reference.
@@ -116,11 +119,9 @@ Restart afterwards.
 The file opens a menu with **Disable Windows Updates** and **Enable Windows Updates**, which change Windows Update's services, scheduled tasks and policies.
 
 <Callout type="warning" title="This stops all updates and Store downloads">
-  Disabling Windows Updates stops all Windows updates, including security, driver and feature
-  updates. Microsoft Store and the Xbox app can't install or update apps and games, and the
-  **Windows Update** page in Settings is hidden. Enabling it again usually brings updates back,
-  but it can fail on a PC that other tools have also changed. To stop updates without these side
-  effects, use [Pause updates](/docs/atlas-configuration/settings/#pause-updates) instead.
+  Disabling Windows Updates stops every update, including security fixes, and Microsoft Store and the Xbox app can't install or update anything.
+  Enabling it again can fail on a PC that other tools have also changed.
+  To hold updates without these side effects, use [Pause updates](/docs/atlas-configuration/settings/#pause-updates).
 </Callout>
 
 Restart when the file asks.

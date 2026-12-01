@@ -56,21 +56,23 @@ If it's missing, see [NVIDIA Control Panel is missing](#nvidia-control-panel-is-
 These settings favour low input latency and high frame rates over power use and image quality.
 Set them in **Manage 3D settings**, on the **Global Settings** tab for every game or the **Program Settings** tab for one game.
 
-| Setting | Value | Why |
-| --- | --- | --- |
-| **Low Latency Mode** | **On** | Limits queued frames to 1, which lowers input latency when the GPU limits your frame rate. |
-| **Power management mode** | **Prefer maximum performance** | Keeps GPU clocks up while a game runs, at the cost of more power and heat. |
-| **Shader Cache Size** | **Unlimited** | Keeps more compiled shaders on disk, so games recompile them less often. |
-| **Texture filtering - Quality** | **High performance** | Trades some texture detail for frame rate. |
-| **Vertical sync** | **Off** | Removes the input latency V-Sync adds, but the image can tear. |
+- Set **Low Latency Mode** to **On**.
+  It limits queued frames to 1, which lowers input latency when the GPU limits your frame rate.
+- Set **Power management mode** to **Prefer maximum performance**.
+  It keeps GPU clocks up while a game runs, at the cost of more power and heat.
+- Set **Shader Cache Size** to **Unlimited**.
+  It keeps more compiled shaders on disk, so games recompile them less often.
+- Set **Texture filtering - Quality** to **High performance**.
+  It trades some texture detail for frame rate.
+- Set **Vertical sync** to **Off**.
+  It removes the input latency V-Sync adds, but the image can tear.
 
-In **Display**<IconArrow />**Change resolution**, select **Use NVIDIA color settings**, then set these:
+In **Display**<IconArrow />**Change resolution**, select **Use NVIDIA color settings**, then:
 
-| Setting | Value | Why |
-| --- | --- | --- |
-| **Resolution** and **Refresh rate** | Your monitor's native resolution and highest refresh rate | Uses everything the monitor can show. |
-| **Output color depth** | The highest value your monitor supports | Shows every colour the monitor can display. |
-| **Output dynamic range** | **Full** | Monitors use full range; limited range is meant for TVs and can make blacks look grey. |
+- Set **Resolution** and **Refresh rate** to your monitor's native resolution and highest refresh rate.
+- Set **Output color depth** to the highest value your monitor supports.
+- Set **Output dynamic range** to **Full**.
+  Monitors use full range; limited range is meant for TVs and can make blacks look grey.
 
 To raise colour saturation, increase **Digital vibrance** in **Display**<IconArrow />**Adjust desktop color settings**.
 [VibranceGUI](https://vibrancegui.com) is another way to change it.
