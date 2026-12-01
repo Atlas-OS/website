@@ -1,70 +1,52 @@
 ---
-title: "GPU settings - Resizable BAR"
-metaDescription: "AtlasOS Resizable BAR (SAM): requirements, status check, BIOS config for NVIDIA and AMD."
+title: "Resizable BAR"
+metaDescription: "Enable Resizable BAR (Smart Access Memory on AMD) on AtlasOS: requirements, checking it with GPU-Z and the BIOS settings to change."
 description: Enable Resizable BAR for GPU performance.
 order: 3
 sidebar:
-  label: "GPU settings"
+  label: "Resizable BAR"
 ---
 
 import Callout from '@/components/docs/Callout.astro';
 import CodeInline from '@/components/docs/CodeInline.astro';
 
-This guide shows how to enable Resizable BAR (Base Address Register), called Smart Access Memory (SAM) on AMD.
-It lets the CPU access the GPU's entire frame buffer at once, which can improve performance in supported games.
-Results vary by game and platform.
-
-## How it works
-
-When playing a game, your GPU requests textures, shaders, and other assets from your CPU. These are stored in the graphics card's VRAM before being rendered.
-
-Traditionally, the CPU could only access 256MB chunks of VRAM at a time, requiring multiple sequential transfers. As games have become larger and more complex, this limitation becomes more significant.
-
-Resizable BAR allows your CPU to access the GPU's entire frame buffer at once, enabling more efficient concurrent transfers and boosting performance.
+Resizable BAR, called Smart Access Memory (SAM) on AMD, lets the CPU address all of the GPU's memory at once.
+It can raise frame rates in games that support it, and the difference depends on the game and platform.
 
 ## Requirements
 
-Resizable BAR support depends on your GPU, motherboard, BIOS, and driver. It is commonly relevant for:
+You need a GPU, CPU, motherboard and BIOS that support Resizable BAR, and Windows installed in UEFI mode.
+Supported GPUs include:
 
-- NVIDIA GeForce 30 series or newer
-- AMD Radeon RX 6000 Series or newer
-- Intel Arc graphics, where Intel recommends Resizable BAR for the best performance
+- NVIDIA GeForce RTX 30 series and newer
+- AMD Radeon RX 6000 series and newer
+- Intel Arc, for which Intel recommends Resizable BAR
 
-<Callout type="warning" title="Hardware requirements">
-  Don't enable this feature unless your GPU, motherboard, and BIOS support it.
+## Check whether it's on
+
+1. Download [GPU-Z](https://www.techpowerup.com/download/techpowerup-gpu-z/) and open it.
+2. Read the **Resizable BAR** field.
+3. If it says **Disabled**, select it to see which part doesn't support it or isn't set up.
+
+## Enable Resizable BAR
+
+<Callout type="warning" title="Turning off CSM stops Windows starting if it was installed in Legacy mode">
+  Check the BIOS mode in step 1 before you change anything.
 </Callout>
 
-<Callout type="info" title="Update your BIOS first">
-  Before enabling Resizable BAR, [update your BIOS](/docs/essential-setup/hardware/bios-update/). If
-  you enable it first, the settings may not be visible in your BIOS, and you'll need to repeat these
-  steps after updating.
-</Callout>
+1. Press **Win + R**, run <CodeInline text="msinfo32" /> and check that **BIOS Mode** is **UEFI**.
+   If it says **Legacy**, leave CSM on and don't continue: Resizable BAR needs UEFI mode.
+2. Restart and open the BIOS by pressing its key while the PC starts, usually **Del** or **F2**.
+   Your motherboard manual lists the key.
+3. Turn off **Compatibility Support Module (CSM)**, usually in the **Boot** menu.
+4. Turn on **Above 4G Decoding** and **ReSize BAR Support**, or options with similar names.
+   They're often under **PCI Subsystem Settings** or on the main BIOS screen.
+5. Save your changes and exit the BIOS.
+6. In Windows, open GPU-Z again and check that **Resizable BAR** says **Enabled**.
 
-## How to check if Resizable BAR is enabled
-
-1. [Download GPU-Z](https://www.techpowerup.com/download/techpowerup-gpu-z/) and open the application
-2. Check to see if **Resizable BAR** is disabled or enabled
-3. GPU-Z allows you to see why it's disabled. Click on **Disabled** to see more information about what you're missing
-
-## How to enable Resizable BAR
-
-1. **Boot into the BIOS** by pressing the BIOS key while your PC starts
-   - Commonly <CodeInline text="Del" /> or <CodeInline text="F2" />, but check your motherboard manual
-
-2. **Disable Compatibility Support Module (CSM)** from the Boot menu
-
-3. **Enable the following options:**
-   - **Above 4G Decoding**
-   - **ReSize BAR Support** (or similar wording)
-   - These are usually found under **PCI Subsystem Settings** or on the main BIOS screen
-
-4. **Save and exit** the BIOS
-
-5. **Verify it's enabled** using GPU-Z (see above)
+If Windows doesn't start after the change, open the BIOS, turn CSM back on and turn off **ReSize BAR Support**.
 
 ## Next steps
 
-After enabling Resizable BAR:
-
-- **[Configure Atlas settings](/docs/atlas-configuration/):** customise your installation
-- **[Optional tweaks](/docs/atlas-configuration/tweaks/):** personalise Windows
+- [Configure Atlas](/docs/atlas-configuration/): customise your installation
+- [Interface tweaks](/docs/atlas-configuration/tweaks/): personalise Windows

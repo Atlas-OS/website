@@ -1,51 +1,40 @@
 ---
 title: "Chipset drivers"
-metaDescription: "AtlasOS chipset drivers: find motherboard model, install from manufacturer or generic sources."
-description: Install chipset drivers for stability and performance.
+metaDescription: "AtlasOS chipset drivers: install the package from your PC or motherboard manufacturer, or AMD's or Intel's generic package."
+description: Install chipset drivers for your motherboard.
 order: 4
 ---
 
-import Callout from '@/components/docs/Callout.astro';
+Chipset drivers are for your motherboard's built-in components.
+Install the package from your PC or motherboard manufacturer, or the generic package from AMD or Intel.
 
-This guide helps you install chipset drivers, which help your CPU communicate with memory, storage and USB devices.
-Install them if your PC isn't performing as expected or has a recent CPU.
+- On AMD Ryzen PCs, install AMD's chipset package, which includes drivers for Ryzen processors and AMD chipsets.
+- Intel's package, the Chipset INF Utility, installs INF files that give Intel chipset devices their names in Device Manager.
+  Install it if Device Manager lists unknown devices.
 
-## Finding your motherboard model
+## Install from your PC or motherboard manufacturer
 
-1. Download [HWiNFO](https://www.hwinfo.com/)
-2. Open the application and click **Start** to view your motherboard model and other system information
+Packages from your PC or motherboard manufacturer are tested for your model.
 
-## Installing from manufacturer website
+1. Find your PC or motherboard model; see [Find the right package](/docs/essential-setup/drivers/#find-the-right-package).
+2. Open the manufacturer's support page for that model and download the chipset driver.
+3. Run the installer, then restart if it asks you to.
 
-Download chipset drivers from your motherboard manufacturer's support page, because they're tested for your model.
+If your manufacturer has no chipset package, use AMD's or Intel's package below.
 
-1. Search for "_your motherboard model_ support" to find the manufacturer's support page
-2. Find and download the chipset driver
-3. Run the installer and follow the setup instructions
-
-<Callout type="info" title="Can't find manufacturer drivers?">
-  If you can't find chipset drivers from your motherboard manufacturer, use the generic chipset
-  drivers from your CPU manufacturer below.
-</Callout>
-
-## Generic chipset drivers
+## Generic chipset packages
 
 ### AMD
 
-1. Visit [TechPowerUp's AMD Chipset](https://www.techpowerup.com/download/amd-ryzen-chipset-drivers/) and click the download button
-   - Or use [AMD's Official Website](https://www.amd.com/en/support), though TechPowerUp is simpler
-2. Run the installer and complete the installation process
-3. Restart your computer if prompted
+1. Download the chipset package for your motherboard's chipset from [AMD Drivers and Support](https://www.amd.com/en/support).
+2. Run the installer, then restart if it asks you to.
 
 ### Intel
 
-1. Visit [Intel's Official Website](https://www.intel.com/content/www/us/en/download/19347/chipset-inf-utility.html) and click the download button
-2. Run the installer and complete the installation process
-3. Restart your computer if prompted
+1. Download the [Intel Chipset INF Utility](https://www.intel.com/content/www/us/en/download/19347/chipset-inf-utility.html).
+2. Run the installer, then restart if it asks you to.
 
 ## Next steps
 
-After installing chipset drivers:
-
-1. **[Install other drivers](/docs/essential-setup/drivers/other/)** - Bluetooth, printers, etc. if needed
-2. **[Optimise hardware](/docs/essential-setup/hardware/)** (optional): enable XMP/DOCP and Resizable BAR
+- [Other drivers](/docs/essential-setup/drivers/other/): Bluetooth, printers and other devices
+- [Hardware optimisation](/docs/essential-setup/hardware/): optional BIOS settings such as XMP and Resizable BAR

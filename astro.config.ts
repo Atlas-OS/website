@@ -43,6 +43,15 @@ const legacyDocsRedirects = {
   '/install-faq/': '/docs/faq/installation/',
   '/install-faq/removed-features/': '/docs/faq/installation/#what-was-removed-from-windows',
   '/docs/faq/ame/': '/docs/faq/installation/',
+  '/docs/faq/atlas-iso-files/': '/docs/install/iso/',
+  '/docs/essential-setup/software/image-viewer/': '/docs/essential-setup/software/#image-viewers',
+  '/docs/essential-setup/software/media-playback/':
+    '/docs/essential-setup/software/#video-and-music-players',
+  '/docs/essential-setup/software/screenshotting/':
+    '/docs/essential-setup/software/#screenshots-and-screen-recording',
+  '/docs/essential-setup/software/system-info/':
+    '/docs/essential-setup/software/#system-information',
+  '/docs/essential-setup/software/text-editors/': '/docs/essential-setup/software/#text-editors',
   '/contributing/': '/docs/contributing/',
   '/contributing/contribution-guidelines/': '/docs/contributing/',
   '/contributing/playbook/': '/docs/contributing/atlas-package/',

@@ -1,43 +1,38 @@
 ---
 title: "Audio drivers"
-metaDescription: "AtlasOS audio drivers: find and install from manufacturer for speakers and headphones."
+metaDescription: "AtlasOS audio drivers: find your audio device, install its driver from the manufacturer and fix missing sound."
 description: Install audio drivers for sound output.
 order: 3
 ---
 
-import Callout from '@/components/docs/Callout.astro';
-import CodeInline from '@/components/docs/CodeInline.astro';
+import IconArrow from '@/components/ui/IconArrow.astro';
 
 If your speakers or headphones have no sound after installing Atlas, check which audio device your PC uses before downloading a driver.
 
 ## Finding your audio device
 
-1. Open **Device Manager**: right-click **Start** and select **Device Manager**, or search for it in Start
-2. Expand **Sound, video and game controllers**
-3. Note the name of your audio device, such as Realtek High Definition Audio or Intel Display Audio
+1. Right-click **Start** and select **Device Manager**.
+2. Expand **Sound, video and game controllers**.
+3. Note the name of your audio device, such as Realtek High Definition Audio or Intel Display Audio.
 
-## Installing from manufacturer website
+## Installing from the manufacturer's website
 
-Download audio drivers from your motherboard or device manufacturer's support page.
+Download audio drivers from your PC or motherboard manufacturer's support page.
+[Find the right package](/docs/essential-setup/drivers/#find-the-right-package) shows how to find your model.
 
-1. Search for "_your motherboard model_ support" or "_your laptop model_ drivers"
-2. Find the **Audio** or **Sound** driver section
-3. Download the latest driver
-4. Run the installer and follow the setup instructions
-5. Restart your computer if prompted
-
-<Callout type="info" title="Can't find drivers?">
-  Search for your audio device name (from Device Manager) plus "driver". Realtek drivers are often
-  on motherboard manufacturer support pages.
-</Callout>
+1. Open the support page for your PC or motherboard model.
+   If you can't find a driver there, search for the device name from Device Manager followed by "driver".
+2. Find the audio or sound driver section and download the latest driver.
+3. Run the installer and follow its steps.
+4. Restart if the installer asks you to.
 
 ## HDMI/DisplayPort audio
 
-If your monitor plays sound over HDMI or DisplayPort, its audio driver may come with your [graphics driver](/docs/essential-setup/drivers/gpu/).
-For NVIDIA and AMD, select the HDMI or DisplayPort audio component during graphics driver setup.
+Monitor speakers connected over HDMI or DisplayPort use the audio component of your [graphics driver](/docs/essential-setup/drivers/gpu/).
+Keep that component when you install the graphics driver: the HD Audio component for NVIDIA, or **AMD HDMI Audio driver** for AMD.
 
 ## Troubleshooting
 
-- **No sound:** Verify the correct playback device is selected (right-click speaker icon in taskbar <CodeInline text="Open sound settings" /> <CodeInline text="Choose output device" />).
-- **Driver won't install:** Run the installer as administrator (right-click <CodeInline text="Run as administrator" />).
-- **Still no sound:** Try [Snappy Driver Installer Origin](/docs/essential-setup/drivers/other/#snappy-driver-installer-origin-sdio) as a backup, and select only your audio driver.
+If no sound plays, open **Settings**<IconArrow />**System**<IconArrow />**Sound** and choose your speakers or headphones under **Output**.
+
+If the manufacturer has no driver for your audio device, see [third-party driver tools](/docs/essential-setup/drivers/other/#snappy-driver-installer-origin-sdio).

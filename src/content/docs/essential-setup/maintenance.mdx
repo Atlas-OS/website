@@ -1,6 +1,6 @@
 ---
 title: "Maintenance"
-metaDescription: 'Keep AtlasOS clean over time: temporary files, startup apps, uninstalling software, and trusted cleaning tools.'
+metaDescription: 'Keep AtlasOS clean over time: Storage Sense, Disk Cleanup, startup apps, uninstalling software and cleaning tools.'
 description: Keep your installation clean over time.
 order: 4
 ---
@@ -9,75 +9,65 @@ import CodeBlock from '@/components/docs/CodeBlock.astro';
 import CodeInline from '@/components/docs/CodeInline.astro';
 import IconArrow from '@/components/ui/IconArrow.astro';
 
-This page covers keeping your Atlas installation clean over time.
-Atlas changes Windows when you install it, and apart from scheduled Storage Sense clean-ups it doesn't maintain your PC afterwards.
-Temporary files, startup apps and unused software build up on any Windows installation.
+Atlas runs Storage Sense every month but doesn't otherwise maintain your PC.
+Check startup apps and unused software every month or two, because they build up on any Windows installation.
 
 ## Start with the built-in tools
 
-Windows includes basic maintenance tools. Try these before installing anything.
+Windows includes basic maintenance tools.
+Try these before installing anything.
 
 ### Storage Sense
 
-Storage Sense removes temporary files and empties the Recycle Bin on a schedule.
-Atlas sets it to clean up temporary files every month.
+Atlas turns on Storage Sense to delete temporary files every month.
+It leaves the Recycle Bin and the Downloads folder alone.
 To change what it cleans and how often:
 
-1. Open **Settings**<IconArrow />**System**<IconArrow />**Storage**
-2. Select **Storage Sense**
-3. Choose what it cleans and how often
+1. Open **Settings**<IconArrow />**System**<IconArrow />**Storage**.
+2. Select **Storage Sense**.
+3. Choose what it cleans and how often.
 
 ### Disk Cleanup
 
-Disk Cleanup removes temporary files, old Windows Update files, and thumbnails.
+Disk Cleanup removes temporary files, old Windows Update files and thumbnails.
 
-1. Press **Win + R**, type <CodeInline text="cleanmgr" />, press **Enter**
-2. Select the drive to clean
-3. Click **Clean up system files** to include update leftovers
+1. Press **Win + R**, type <CodeInline text="cleanmgr" /> and press **Enter**.
+2. Select the drive to clean.
+3. Select **Clean up system files** to include Windows Update leftovers.
+4. Tick what to remove, select **OK**, then select **Delete Files**.
 
 ### Startup apps
 
-Programs that start with Windows slow down boot and use resources in the background.
+Programs that start with Windows slow down startup and use resources in the background.
 
-1. Press **Ctrl + Shift + Esc** to open Task Manager
-2. Go to **Startup apps**
-3. Disable anything you don't need at startup
+1. Press **Ctrl + Shift + Esc** to open Task Manager.
+2. Go to **Startup apps**.
+3. Select each app you don't need at startup, then select **Disable**.
 
 ### Uninstalling software
 
-Open **Settings**<IconArrow />**Apps**<IconArrow />**Installed apps**. Sort by size or install date to find software you no longer use.
+Open **Settings**<IconArrow />**Apps**<IconArrow />**Installed apps**.
+Sort by size or install date to find software you no longer use.
 
 ## What to avoid
 
-The PC cleaner category has a bad reputation for good reasons. Avoid:
-
 - **Registry cleaners.** They don't make modern Windows measurably faster, and a bad deletion can break software.
 - **Invented problem counts.** A scan that reports hundreds of "errors" on a healthy PC is trying to scare you into paying.
-- **Bundled installers.** If a cleaner's installer offers a toolbar, a browser, or a second app, close it.
+- **Bundled installers.** If a cleaner's installer offers a toolbar, a browser or a second app, untick it. If you can't, close the installer.
 
 ## eclean
 
-We built an app for everything on this page. The recommendation is ours, so judge it with that in mind.
-
-eclean is free and built by the team behind AtlasOS. One app covers:
-
-- Junk files and disk space
-- Startup apps, services, and scheduled tasks
-- Uninstalling software and its leftovers
-- Hardware details and live sensors
-
-Every change is explained before it's applied, and supported changes can be undone.
-You can also install it with the **Install eclean** choice when you install Atlas.
-
-[Download eclean](https://eclean.gg/)
+eclean is a free maintenance app from the Atlas team, so weigh this recommendation with that in mind.
+It cleans junk files, manages startup apps and uninstalls software, and it needs an account; see [AtlasOS and eclean](/docs/faq/general/#atlasos-and-eclean).
 
 ## Third-party tools
 
-Prefer something else? These tools also go further than the built-ins. All of them work on AtlasOS.
+These free tools go further than the Windows tools.
 
 ### BleachBit
 
-BleachBit is a free, open-source cleaner. It removes junk files and browser data. The interface is minimal and there are no upsells.
+BleachBit is a free, open-source cleaner that removes junk files and browser data.
+Clearing browser data can sign you out of websites.
 
 <CodeBlock title="Install with winget:" code="winget install -e --id BleachBit.BleachBit" />
 
@@ -85,7 +75,8 @@ BleachBit is a free, open-source cleaner. It removes junk files and browser data
 
 ### CCleaner
 
-CCleaner is the best-known cleaner. The free version works, but decline the bundled offers during installation and expect upgrade prompts. Skip its registry cleaner.
+CCleaner's free version cleans junk files.
+Untick the other apps its installer offers, expect prompts to buy the paid version, and skip its registry cleaner.
 
 <CodeBlock title="Install with winget:" code="winget install -e --id Piriform.CCleaner" />
 
@@ -93,7 +84,8 @@ CCleaner is the best-known cleaner. The free version works, but decline the bund
 
 ### Revo Uninstaller
 
-Revo removes software along with the leftover files and registry entries a normal uninstall misses. It's useful for stubborn programs.
+Revo removes software along with the leftover files and registry entries a normal uninstall misses.
+Check its list of leftovers before you delete them.
 
 <CodeBlock title="Install with winget:" code="winget install -e --id RevoUninstaller.RevoUninstaller" />
 
@@ -101,23 +93,18 @@ Revo removes software along with the leftover files and registry entries a norma
 
 ### WizTree
 
-WizTree shows what's using your disk space. It scans in seconds and lists the largest files and folders, so you can decide what to remove.
+WizTree shows what's using your disk space.
+It lists the largest files and folders, so you can decide what to remove.
 
 <CodeBlock title="Install with winget:" code="winget install -e --id AntibodySoftware.WizTree" />
 
 [Download WizTree](https://diskanalyzer.com/)
 
-## A simple routine
+## A routine
 
-Every month or two:
-
-1. Clear temporary files with Storage Sense or a cleaner
-2. Review startup apps and disable new entries
-3. Uninstall software you no longer use
-4. Keep at least 15% of your system drive free
+Every month or two, review your startup apps and uninstall software you no longer use.
 
 ## Next steps
 
-- **[Software recommendations](/docs/essential-setup/software/):** browsers, antivirus, media players and more
-- **[System information tools](/docs/essential-setup/software/system-info/):** monitor temperatures and hardware
-- **[Configure Atlas](/docs/atlas-configuration/):** customise your installation
+- [Software](/docs/essential-setup/software/): browsers, antivirus, media players and system information tools
+- [Configure Atlas](/docs/atlas-configuration/): customise your installation

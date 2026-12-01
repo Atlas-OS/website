@@ -1,61 +1,48 @@
 ---
-title: "RAM & XMP/DOCP"
-metaDescription: "AtlasOS XMP (Intel) or DOCP (AMD): enable memory profiles in BIOS, run stress tests."
-description: Enable XMP or DOCP for full RAM speed.
+title: "RAM and memory profiles"
+metaDescription: "Turn on your RAM's memory profile (XMP, EXPO or DOCP) in the BIOS on AtlasOS, check its speed and test its stability."
+description: Run your RAM at its rated speed.
 order: 2
 sidebar:
   label: "RAM & XMP"
 ---
 
 import Callout from '@/components/docs/Callout.astro';
-import CodeInline from '@/components/docs/CodeInline.astro';
+import IconArrow from '@/components/ui/IconArrow.astro';
 
-This guide shows how to enable XMP (Intel) or DOCP (AMD) so your RAM runs at its rated speed.
-High-performance RAM has a speed rating, such as 3200 MHz, but runs at a slower default speed until you enable its profile.
+RAM runs below its rated speed until you turn on its memory profile in the BIOS.
+The profile is called XMP, EXPO or DOCP, depending on your motherboard and memory.
 
-XMP or DOCP in BIOS lets RAM run at its advertised speed, which can improve performance in games and data-heavy applications.
-
-<Callout type="info" title="Update your BIOS first">
-  Before enabling XMP/DOCP, [update your BIOS](/docs/essential-setup/hardware/bios-update/). If you
-  enable XMP/DOCP first, your settings may revert after updating the BIOS.
+<Callout type="danger" title="An unstable memory profile can crash Windows and corrupt files">
+  Not every PC runs every RAM kit stably at its profile speed.
+  Test stability after you turn the profile on, and turn it off again if the test fails.
 </Callout>
 
-## How to enable XMP/DOCP
+## Turn on the memory profile
 
-1. **Boot into the BIOS** by pressing the BIOS key while your PC starts
-   - Commonly <CodeInline text="Del" /> or <CodeInline text="F2" />, but check your motherboard manual for the correct key
+1. Restart and open the BIOS by pressing its key while the PC starts, usually **Del** or **F2**.
+   Your motherboard manual lists the key.
+2. Find the XMP, EXPO or DOCP setting, on the main BIOS screen or in the overclocking (OC) section.
+3. Select **Profile 1**.
+4. Save your changes and exit the BIOS.
+5. In Windows, open Task Manager with **Ctrl + Shift + Esc**, select **Performance**<IconArrow />**Memory** and check that **Speed** matches your RAM's rating.
+6. [Run a stress test](#run-a-stress-test).
 
-2. **Locate the XMP/DOCP setting**
-   - AMD systems use DOCP, Intel systems use XMP
-   - Usually found on the main BIOS screen or under an OC/Overclocking section
-   - Select **Profile 1**, as it's typically the most stable profile
+If the PC doesn't start after you turn the profile on, clear CMOS to reset the BIOS settings; see [Windows doesn't start after the update](/docs/essential-setup/hardware/bios-update/#windows-doesnt-start-after-the-update).
 
-3. **Save and exit** the BIOS
+## Run a stress test
 
-4. **Run a stress test** to verify stability (see below)
+Run a memory stress test for at least an hour.
 
-## How to run a stress test
+1. [Download OCCT](https://www.ocbase.com/download/edition:Personal) and install it.
+2. Open OCCT and go to the **Stability Test** tab.
+3. Select the **Memory** tab and select **Start**.
+   The free edition waits 10 seconds before the test starts.
+4. Let the test run for an hour without interruption, and watch for errors.
 
-Memory profiles can be unstable and cause crashes. Run a stress test for at least **1 hour** to verify stability.
-
-1. [Download OCCT](https://www.ocbase.com/download/edition:Personal) and install it
-
-2. Open OCCT and navigate to the **Stability Test** tab
-
-3. Select the **Memory** tab and click the green **Start** button
-
-4. Wait 10 seconds for the test to start (free users), then monitor for errors on the left side
-
-5. Let the test run for **1 hour** without interruption
-
-<Callout type="danger" title="Important">
-  If your computer blue screens, freezes, or OCCT reports errors, **disable the XMP/DOCP profile
-  immediately**. Unstable memory settings can cause file corruption and random crashes.
-</Callout>
+If Windows crashes or freezes, or OCCT reports errors, open the BIOS and turn the memory profile off.
 
 ## Next steps
 
-After enabling XMP/DOCP:
-
-- **[Enable Resizable BAR](/docs/essential-setup/hardware/gpu/)** (optional): improve GPU performance if you have a compatible graphics card
-- **[Configure Atlas settings](/docs/atlas-configuration/):** customise your installation
+- [Resizable BAR](/docs/essential-setup/hardware/gpu/) (optional): let the CPU address all of the GPU's memory
+- [Configure Atlas](/docs/atlas-configuration/): customise your installation

@@ -1,6 +1,6 @@
 ---
 title: "Software"
-metaDescription: "Install software on AtlasOS with WinGet and the Atlas folder: browsers, antivirus, media players, text editors and more."
+metaDescription: "Install software on AtlasOS with WinGet or the Atlas folder: image viewers, media players, screenshot tools, system information tools, text editors, browsers and antivirus."
 description: Recommended software and installation.
 order: 1
 ---
@@ -10,16 +10,22 @@ import CodeInline from '@/components/docs/CodeInline.astro';
 import QuickLinkCard from '@/components/docs/QuickLinkCard.astro';
 import QuickLinksGrid from '@/components/docs/QuickLinksGrid.astro';
 
-This page explains how to install software on AtlasOS and lists apps we recommend.
-Install software with WinGet, from the Atlas folder, or from the publisher's official website.
+Install apps with WinGet, the Atlas folder's software picker or the publisher's website.
+The tables below list apps that work on AtlasOS, with what each is for, its main trade-off and its WinGet ID.
 
-## What is WinGet?
+## WinGet
 
 WinGet is Microsoft's Windows Package Manager.
 Windows installs it as part of App Installer, and the community maintains its package repository.
 
 Atlas's software tools use WinGet.
 If one says WinGet is missing or out of date, update or install App Installer from the Microsoft Store, then try again.
+
+To install an app, open **Terminal** and run <CodeInline text="winget install -e --id" /> followed by its WinGet ID:
+
+<CodeBlock title="Terminal" code="winget install -e --id VideoLAN.VLC" />
+
+To find an app's ID, run <CodeInline text="winget search <app name>" />.
 
 ## The 1. Software folder
 
@@ -31,66 +37,82 @@ The Atlas folder's <CodeInline text="1. Software" /> folder has these tools:
 | <CodeInline text="Install or Remove Edge.cmd" /> | Installs Microsoft Edge, or removes it. |
 | <CodeInline text="Remove Python Store Prompt.cmd" /> | Opens App execution aliases, so you can turn off only the App Installer prompts that offer Python from the Microsoft Store. Python you've installed is kept. |
 
-## Install software with WinGet
-
-To install a package directly, run:
-
-<CodeBlock
-  title="Install with winget:"
-  code="winget install -e --id VideoLAN.VLC"
-/>
-
-Replace <CodeInline text="VideoLAN.VLC" /> with the package ID from [winstall.app](https://winstall.app/).
-
-## Recommended software
+## Browsers and antivirus
 
 <QuickLinksGrid columns={{ md: 2 }}>
+  <QuickLinkCard
+    href="/docs/essential-setup/software/browsers/"
+    icon="tabler:world"
+    title="Web browsers"
+    description="Browsers compared by privacy defaults"
+  />
+
   <QuickLinkCard
     href="/docs/essential-setup/software/anti-virus/"
     icon="tabler:shield"
     title="Antivirus"
     description="Microsoft Defender and other antivirus options"
   />
-
-  <QuickLinkCard
-    href="/docs/essential-setup/software/browsers/"
-    icon="tabler:world"
-    title="Web browsers"
-    description="Browsers compared by privacy and features"
-  />
-
-  <QuickLinkCard
-    href="/docs/essential-setup/software/media-playback/"
-    icon="tabler:player-play"
-    title="Media playback"
-    description="VLC, mpv and music players"
-  />
-
-  <QuickLinkCard
-    href="/docs/essential-setup/software/text-editors/"
-    icon="tabler:file-code"
-    title="Text editors"
-    description="Notepad++, VS Code and more"
-  />
-
-  <QuickLinkCard
-    href="/docs/essential-setup/software/screenshotting/"
-    icon="tabler:camera"
-    title="Screenshotting"
-    description="Snipping Tool, ShareX and alternatives"
-  />
-
-  <QuickLinkCard
-    href="/docs/essential-setup/software/system-info/"
-    icon="tabler:chart-dots"
-    title="System information"
-    description="HWiNFO, CPU-Z and GPU-Z"
-  />
-
-  <QuickLinkCard
-    href="/docs/essential-setup/software/image-viewer/"
-    icon="tabler:photo"
-    title="Image viewer"
-    description="qView, IrfanView and more"
-  />
 </QuickLinksGrid>
+
+## Image viewers
+
+| App | Use it for | Trade-off | WinGet ID or link |
+| --- | --- | --- | --- |
+| [Microsoft Photos](https://apps.microsoft.com/store/detail/9WZDNCRFJBH4) | Viewing and organising photos; comes with Windows | HEIF images need the free [HEIF Image Extensions](https://apps.microsoft.com/store/detail/9PMMSR1CGPWG) | <CodeInline text="9WZDNCRFJBH4" /> |
+| [qView](https://interversehq.com/qview/download/) | Viewing images | Viewing only | <CodeInline text="jurplel.qView" /> |
+| [IrfanView](https://www.irfanview.com/64bit.htm) | Viewing and basic editing, with plugins for more formats | Free for non-commercial use only | <CodeInline text="IrfanSkiljan.IrfanView" /> |
+| Nomacs | Viewing and basic editing; open source | — | [GitHub releases](https://github.com/nomacs/nomacs/releases/) |
+
+## Video and music players
+
+Atlas removes Windows Media Player when you install it.
+
+| App | Use it for | Trade-off | WinGet ID or link |
+| --- | --- | --- | --- |
+| [VLC](https://www.videolan.org/vlc/) | Video and audio in almost any format, with its own codecs | — | <CodeInline text="VideoLAN.VLC" /> |
+| mpv | Video and audio, with keyboard controls and scripts | Minimal interface; you configure it in text files | [mpv.io](https://mpv.io/installation/) |
+| mpv.net | mpv with a graphical interface | — | <CodeInline text="mpv.net" /> |
+| Windows Media Player | Microsoft's player | HEVC video needs a paid codec (below) | <CodeInline text="9WZDNCRFJ3PT" /> |
+| [foobar2000](https://www.foobar2000.org/) | A local music library, customisable with components | — | <CodeInline text="PeterPawlowski.foobar2000" /> |
+| [MusicBee](https://www.getmusicbee.com/) | Organising and playing a local music library | — | <CodeInline text="MusicBee.MusicBee" /> |
+| Dopamine | Playing a local music library | — | [GitHub releases](https://github.com/digimezzo/dopamine-windows/releases/latest) |
+| Elisa | KDE's music player, with internet radio | — | [Microsoft Store](https://apps.microsoft.com/store/detail/9pb5md7zh8tl) |
+
+To play HEVC (H.265) video in Photos or Windows Media Player, install [HEVC Video Extensions](https://apps.microsoft.com/store/detail/9NMZLZ57R3T7), a paid Microsoft Store app.
+VLC and mpv play HEVC without it.
+
+## Screenshots and screen recording
+
+| App | Use it for | Trade-off | WinGet ID or link |
+| --- | --- | --- | --- |
+| [Snipping Tool](https://apps.microsoft.com/store/detail/9MZ95KL8MR0L) | Screenshots with **Win + Shift + S**, and screen recordings; comes with Windows | — | <CodeInline text="9MZ95KL8MR0L" /> |
+| ShareX | Screenshots, recordings, annotation and uploads | — | <CodeInline text="ShareX.ShareX" /> |
+| [Lightshot](https://app.prntscr.com/en/index.html) | Quick screenshots with basic annotation | Closed source; uploaded screenshots are public to anyone with the link | <CodeInline text="Skillbrains.Lightshot" /> |
+| [Flameshot](https://flameshot.org/#download) | Screenshots with annotation; open source | — | <CodeInline text="Flameshot.Flameshot" /> |
+
+If you chose **Remove Snipping Tool** when you installed Atlas, install it again with its WinGet ID or from the Microsoft Store.
+
+## System information
+
+| App | Use it for | Trade-off | WinGet ID or link |
+| --- | --- | --- | --- |
+| Task Manager | CPU, memory, disk and GPU usage; open it with **Ctrl + Shift + Esc** | Doesn't show CPU temperatures | Comes with Windows |
+| [HWiNFO](https://www.hwinfo.com/) | Hardware details and sensors, including temperatures | — | <CodeInline text="REALiX.HWiNFO" /> |
+| [CPU-Z](https://www.cpuid.com/softwares/cpu-z.html) | CPU model, clock speeds, motherboard and memory timings | Doesn't show temperatures | <CodeInline text="CPUID.CPU-Z" /> |
+| [GPU-Z](https://www.techpowerup.com/gpuz/) | GPU details and sensors, and whether Resizable BAR is on | — | <CodeInline text="TechPowerUp.GPU-Z" /> |
+| [MSI Afterburner](https://www.msi.com/Landing/afterburner) | GPU overclocking, and an in-game overlay with frame rate and load | The overlay needs RivaTuner Statistics Server, which its installer offers | <CodeInline text="Guru3D.Afterburner" /> |
+
+eclean, a free app from the Atlas team, also shows hardware details and live sensors; see [AtlasOS and eclean](/docs/faq/general/#atlasos-and-eclean).
+
+## Text editors
+
+Notepad comes with Windows.
+For syntax highlighting, plugins or code projects, install one of these editors.
+
+| App | Use it for | Trade-off | WinGet ID or link |
+| --- | --- | --- | --- |
+| [Notepad++](https://notepad-plus-plus.org/) | Code and text, with syntax highlighting and plugins | — | <CodeInline text="Notepad++.Notepad++" /> |
+| [Visual Studio Code](https://code.visualstudio.com/) | Writing and debugging code, with extensions for most languages | Sends telemetry to Microsoft unless you turn it off | <CodeInline text="Microsoft.VisualStudioCode" /> |
+| VSCodium | VS Code built without Microsoft's telemetry and branding | Uses the Open VSX extension registry, so some Microsoft extensions aren't available | <CodeInline text="VSCodium.VSCodium" /> |
+| [Kate](https://apps.microsoft.com/store/detail/9nwmw7bb59hw) | KDE's editor for code and multiple documents | — | <CodeInline text="KDE.Kate" /> |

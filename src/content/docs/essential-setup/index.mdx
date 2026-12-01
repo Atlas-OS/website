@@ -1,6 +1,6 @@
 ---
 title: "Essential setup"
-metaDescription: "AtlasOS essential setup: drivers (manual or Windows Update), hardware optimisation (BIOS, XMP/DOCP, Resizable BAR), software and maintenance."
+metaDescription: "AtlasOS essential setup: drivers through Windows Update or from the manufacturer, optional hardware settings (BIOS, memory profiles, Resizable BAR), software and maintenance."
 description: Drivers, hardware optimisation and software.
 order: 10
 ---
@@ -10,8 +10,7 @@ import QuickLinkCard from '@/components/docs/QuickLinkCard.astro';
 import QuickLinksGrid from '@/components/docs/QuickLinksGrid.astro';
 import IconArrow from '@/components/ui/IconArrow.astro';
 
-This section helps you finish setting up your PC after installing Atlas.
-Install your drivers first, then apply the optional hardware optimisations.
+After installing Atlas, install your drivers, then apply any hardware optimisations you want.
 
 ## Follow your driver choice
 
@@ -20,26 +19,26 @@ Follow the steps for your choice.
 
 ### If you chose Get drivers through Windows Update
 
-Windows Update installs drivers for your hardware. Check that everything is up to date:
+Windows Update installs drivers for your hardware.
+Check that everything is up to date:
 
-1. Open **Settings**<IconArrow />**Windows Update**
-2. Select **Check for updates**
-3. Install the available updates, including optional driver updates
-4. Restart if prompted, then check for updates again until none are left
+1. Open **Settings**<IconArrow />**Windows Update**.
+2. Select **Check for updates**.
+3. Install the available updates.
+   Open **Advanced options**<IconArrow />**Optional updates** only if a device still doesn't work.
+4. Restart if prompted, then check for updates again until none are left.
 
 <Callout type="tip">
-  If your internet connection and display work, Windows Update has probably installed your drivers.
+  If Device Manager shows no warning icons and your display runs at its full resolution and refresh rate, Windows Update has installed your drivers.
   You can skip the drivers guide and go to hardware optimisation, which is optional.
 </Callout>
-
-**Next:** Continue to [hardware optimisation](/docs/essential-setup/hardware/), or skip it.
 
 ### If you chose Install drivers myself
 
 Windows Update doesn't install drivers, so you choose each driver and its version yourself.
 Drivers that were already installed are kept.
 
-**Next:** [Install your drivers](/docs/essential-setup/drivers/), then continue to hardware optimisation or skip it.
+**Next:** [Install your drivers](/docs/essential-setup/drivers/).
 
 ## Your setup path
 
@@ -55,7 +54,7 @@ Drivers that were already installed are kept.
     href="/docs/essential-setup/hardware/"
     icon="tabler:cpu"
     title="Hardware optimisation"
-    description="Update your BIOS, enable a memory profile and configure your GPU"
+    description="Optional: update your BIOS, turn on a memory profile and enable Resizable BAR"
   />
 
   <QuickLinkCard
@@ -69,19 +68,12 @@ Drivers that were already installed are kept.
     href="/docs/essential-setup/maintenance/"
     icon="tabler:refresh"
     title="Maintenance"
-    description="Keep your installation clean with built-in tools and trusted cleaners"
+    description="Keep your installation clean with built-in tools and cleaners"
   />
 </QuickLinksGrid>
 
-<Callout type="info">
-  Hardware optimisation is optional. Any performance difference depends on your hardware and the
-  apps and games you use.
-</Callout>
-
 ## Next steps
 
-After completing essential setup:
-
-- **[Configure Atlas settings](/docs/atlas-configuration/):** customise your installation
-- **[FAQ](/docs/faq/):** get help if something isn't working
-- **Explore [optional tweaks](/docs/atlas-configuration/tweaks/)** to personalise Windows
+- [Configure Atlas](/docs/atlas-configuration/): customise your installation
+- [FAQ](/docs/faq/): get help if something isn't working
+- [Interface tweaks](/docs/atlas-configuration/tweaks/): personalise Windows

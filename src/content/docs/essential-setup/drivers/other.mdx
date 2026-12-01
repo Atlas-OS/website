@@ -1,47 +1,43 @@
 ---
 title: "Other drivers"
-metaDescription: "AtlasOS drivers: Bluetooth, printer, peripherals. Manufacturer drivers or SDIO backup."
-description: Bluetooth, printer, and other device drivers.
+metaDescription: "AtlasOS drivers for Bluetooth, printers and other devices, and when to use Snappy Driver Installer Origin (SDIO)."
+description: Bluetooth, printer and other device drivers.
 order: 5
 ---
 
 import Callout from '@/components/docs/Callout.astro';
 import CodeInline from '@/components/docs/CodeInline.astro';
 
-This guide covers drivers for Bluetooth, printers, scanners and other peripherals.
-Install them from the device manufacturer's support site.
-Use Snappy Driver Installer Origin (SDIO) only when the manufacturer doesn't provide a driver.
+Install drivers for Bluetooth adapters, printers, scanners and other devices from the device manufacturer's support site.
+Search for the device or motherboard model followed by "driver" or "support", such as <CodeInline text="Logitech G Pro X driver" /> or <CodeInline text="ASUS ROG Strix B650E-F support" />.
 
-## Manufacturer drivers (recommended)
-
-Search for your device model or motherboard manufacturer, as they provide drivers made for your hardware.
-
-**For example, search for:**
-
-- <CodeInline text="Logitech G Pro X driver" />
-- <CodeInline text="ASUS ROG Strix B650E-F support" />
+If Bluetooth still doesn't work after you install its driver, check that it's turned on in Atlas; see [Bluetooth](/docs/atlas-configuration/settings/#bluetooth).
 
 ## Snappy Driver Installer Origin (SDIO)
 
-Snappy Driver Installer Origin (SDIO) finds compatible drivers. It scans for missing or outdated drivers and installs the latest ones.
+Use a third-party driver tool only when the device manufacturer has no driver for a device.
+Snappy Driver Installer Origin (SDIO) matches drivers from its own driver packs to the devices in your PC.
 
-<Callout type="warning" title="Important">
-  Don't install all drivers SDIO lists. Install, update, or change drivers only when you have specific device issues.
+<Callout type="warning" title="Install one driver at a time, after a restore point">
+  SDIO also lists newer drivers for devices that already work.
+  Install only the driver for the device that doesn't work, and create a restore point first so you can undo it.
 </Callout>
 
-### SDIO installation steps
+1. Create a restore point: search Start for **Create a restore point**, select **Create**, name it and select **Create**.
+2. Download SDIO from the [SDIO website](https://www.glenn.delahoy.com/snappy-driver-installer-origin) and extract the ZIP file.
+3. Run the <CodeInline text="x64" /> executable.
+4. When asked, select **Download indexes only**, then wait for SDIO to download the driver indexes.
+5. Select only the driver for the device that doesn't work, then select **Install**.
+6. Restart, then check the device in **Device Manager**.
 
-1. Visit the [SDIO website](https://www.glenn.delahoy.com/snappy-driver-installer-origin) and download the installer from the "Download Application" section
-2. Extract the .zip file and run the <CodeInline text="x64" /> executable
-   - Use the build that matches your Windows architecture, which is x64 on most PCs
-   - When prompted, select **"Download indexes only"** to avoid downloading unnecessary drivers
-3. Wait for SDIO to download the driver indexes
-4. Select the drivers you need and click **"Install"**
+To undo the driver, search Start for **Create a restore point**, select **System Restore** and choose the restore point you created.
+
+### Without internet
+
+SDIO runs from a USB drive and can install drivers offline.
+On a PC with internet, download SDIO with the driver packs you need, then copy the SDIO folder to a USB drive and run it on the offline PC.
 
 ## Next steps
 
-After installing all necessary drivers:
-
-- **[Optimise hardware](/docs/essential-setup/hardware/)** (optional): enable XMP/DOCP and Resizable BAR
-- **[Configure Atlas settings](/docs/atlas-configuration/):** customise your installation
-- **Explore [optional tweaks](/docs/atlas-configuration/tweaks/)** to personalise Windows
+- [Hardware optimisation](/docs/essential-setup/hardware/): optional BIOS settings such as XMP and Resizable BAR
+- [Configure Atlas](/docs/atlas-configuration/): customise your installation

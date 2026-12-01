@@ -1,77 +1,22 @@
 ---
 title: "Hardware optimisation"
-metaDescription: "AtlasOS hardware optimisation: XMP/DOCP for RAM, Resizable BAR for GPU, BIOS updates. Recommended order."
+metaDescription: "Optional AtlasOS hardware settings and the order to apply them: BIOS updates, memory profiles (XMP, EXPO or DOCP) and Resizable BAR."
 description: Optimise hardware for AtlasOS.
 order: 3
 ---
 
-import Callout from '@/components/docs/Callout.astro';
-import QuickLinkCard from '@/components/docs/QuickLinkCard.astro';
-import QuickLinksGrid from '@/components/docs/QuickLinksGrid.astro';
+These BIOS settings are optional, and any gain depends on your hardware and games.
+Compare the same game or benchmark before and after each change.
 
-This section covers optional firmware and hardware settings that can improve performance in some games and apps.
-Measure performance before and after each change.
-
-<Callout type="info" title="Update your BIOS first">
-  Update your BIOS before enabling XMP/DOCP or Resizable BAR. Enabling them first can cause settings to
-  revert after the update.
-</Callout>
-
-## Quick links
-
-<QuickLinksGrid columns={{ md: 3 }}>
-  <QuickLinkCard
-    href="/docs/essential-setup/hardware/memory/"
-    icon="tabler:cpu"
-    title="RAM & XMP"
-    description="Enable XMP/DOCP for faster RAM speeds"
-  />
-
-  <QuickLinkCard
-    href="/docs/essential-setup/hardware/gpu/"
-    icon="tabler:device-desktop"
-    title="GPU settings"
-    description="Enable Resizable BAR for better performance"
-  />
-
-  <QuickLinkCard
-    href="/docs/essential-setup/hardware/bios-update/"
-    icon="tabler:settings"
-    title="BIOS update"
-    description="Keep your BIOS up to date"
-  />
-</QuickLinksGrid>
+If you plan to update your BIOS, do it first, because an update resets BIOS settings such as your memory profile and Resizable BAR.
 
 ## Apply changes in this order
 
-1. **[Update BIOS](/docs/essential-setup/hardware/bios-update/)** – First, to avoid settings reverting
-2. **[Enable XMP/DOCP](/docs/essential-setup/hardware/memory/)** – Unlock RAM speed
-3. **[Enable Resizable BAR](/docs/essential-setup/hardware/gpu/)** – Improve GPU performance
-
-## What these features do
-
-### XMP/DOCP (memory overclocking)
-
-- Runs RAM at its advertised profile speed
-- Can improve performance, especially in games
-- Intel uses XMP, AMD uses DOCP
-
-### Resizable BAR (GPU enhancement)
-
-- Improves CPU–GPU communication
-- Can improve frame rates in supported games; the difference depends on the game and platform
-- Requires NVIDIA GeForce 30 series or AMD Radeon RX 6000 Series or newer
-
-### BIOS updates
-
-- Adds hardware support
-- Security and bug fixes
-- More configuration options
-- Better performance and stability
+1. [Update your BIOS](/docs/essential-setup/hardware/bios-update/), only if its release notes fix a problem you have or add support you need.
+2. [Turn on your memory profile](/docs/essential-setup/hardware/memory/) (XMP, EXPO or DOCP) so your RAM runs at its rated speed.
+3. [Enable Resizable BAR](/docs/essential-setup/hardware/gpu/) if your GPU, CPU and motherboard support it.
 
 ## Next steps
 
-After hardware optimisation:
-
-- **[Configure Atlas settings](/docs/atlas-configuration/):** customise your installation
-- **[Optional tweaks](/docs/atlas-configuration/tweaks/):** personalise Windows
+- [Configure Atlas](/docs/atlas-configuration/): customise your installation
+- [Interface tweaks](/docs/atlas-configuration/tweaks/): personalise Windows

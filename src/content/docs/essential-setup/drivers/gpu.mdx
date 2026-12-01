@@ -1,6 +1,6 @@
 ---
 title: "Graphics drivers"
-metaDescription: "AtlasOS graphics drivers: NVIDIA (NVCleanstall), AMD (RadeonSoftwareSlimmer), Intel. GPU optimisation."
+metaDescription: "Install NVIDIA, AMD and Intel graphics drivers on AtlasOS, with optional NVCleanstall and RadeonSoftwareSlimmer steps, driver settings and fixes."
 description: Install and configure graphics drivers.
 order: 1
 ---
@@ -11,143 +11,141 @@ import CodeInline from '@/components/docs/CodeInline.astro';
 import Details from '@/components/docs/Details.astro';
 import IconArrow from '@/components/ui/IconArrow.astro';
 
-This guide covers installing and configuring NVIDIA, AMD and Intel graphics drivers.
-Install them first, because your display and games depend on them.
+Install a driver for each GPU in your PC from NVIDIA, AMD or Intel, then adjust its settings.
+If your PC has integrated and dedicated graphics, install drivers for both; see [Drivers to install](/docs/essential-setup/drivers/#drivers-to-install).
+
+If you chose **Get drivers through Windows Update**, Windows Update installs a WHQL driver from NVIDIA, AMD or Intel, which can be older than the one on the manufacturer's site.
+Install the manufacturer's driver if you need a newer version.
 
 The Atlas folder's <CodeInline text="2. Drivers" /><IconArrow /><CodeInline text="GPU Drivers" /> folder has shortcuts to NVCleanstall and Display Driver Uninstaller (DDU).
 
-<Callout type="warning" title="Multiple graphics cards">
-  If you have integrated and dedicated graphics, you must install both drivers. For example, if you
-  have an Intel CPU with integrated graphics and an NVIDIA GPU, install both Intel and NVIDIA
-  drivers.
+## NVIDIA
+
+### Install the NVIDIA driver
+
+1. Download the driver for your GPU from [NVIDIA's driver download page](https://www.nvidia.com/download/find.aspx).
+2. Run the installer and follow its steps.
+3. Restart if the installer asks you to.
+
+### Install with NVCleanstall (optional)
+
+NVCleanstall installs only the NVIDIA components you pick.
+Use it if you want to choose the components; otherwise, use NVIDIA's installer.
+
+<Callout type="warning" title="Expert tweaks make Windows warn about an unsigned driver">
+  Leave the options under **Show Expert Tweaks** off.
+  Some of them change NVIDIA's driver files, so NVCleanstall has to re-sign the driver itself and Windows warns that the driver is unsigned.
 </Callout>
 
-## Quick check
+1. Download and open [NVCleanstall](https://www.techpowerup.com/download/techpowerup-nvcleanstall), then select **Next**.
+2. Select **Display Driver**.
+   On a laptop, also select **Optimus**.
+   If your monitor has speakers, also select the HD Audio component.
+   Then select **Next**.
+3. When the driver has downloaded, tick **Disable Installer Telemetry & Advertising** and **Perform a Clean Installation**.
+4. Select **Install**, then continue with NVIDIA's installer.
 
-First, check if Windows Update has already installed your graphics drivers:
+If NVCleanstall's download is slow or stalls, download the driver from [NVIDIA's driver download page](https://www.nvidia.com/download/find.aspx).
+Then choose **Use driver files on disk** in NVCleanstall and select the file you downloaded.
 
-1. Open **Settings**<IconArrow />**Windows Update**
-2. Click **Check for updates**
-3. Install any available optional updates
+### NVIDIA Control Panel settings
 
-<Callout type="tip">
-  Windows Update often installs basic graphics drivers. For better performance, install
-  manufacturer-specific drivers afterward.
-</Callout>
-
-## NVIDIA drivers
-
-Most users should install the latest NVIDIA driver from NVIDIA. NVCleanstall is an optional advanced tool for users who want to customise which NVIDIA components are installed.
-
-### Installation steps
-
-1. **Download the driver or NVCleanstall**
-   - Standard path: use [NVIDIA's driver download page](https://www.nvidia.com/download/find.aspx)
-   - Advanced path: use [TechPowerUp NVCleanstall](https://www.techpowerup.com/download/techpowerup-nvcleanstall)
-   - If using NVCleanstall, download and open the application, then click **Next**
-
-<Callout type="info" title="Slow download?">
-  If the download is unusually slow or stuck, go to [NVIDIA's advanced driver
-  search](https://www.nvidia.com/download/find.aspx) and download the latest Game Ready Driver after
-  selecting your hardware and operating system. Launch NVCleanstall, choose **Use driver files on
-  disk** and locate the previously downloaded driver.
-</Callout>
-
-2. **Select components**
-   - **For desktops:** Select only **Display Driver**, then click **Next**
-   - **For Laptops:** Check **Display Driver** and **Optimus** and click **Next** (More info on [NVIDIA's Website](https://www.nvidia.com/en-us/geforce/technologies/optimus))
-
-3. **Configure installation**
-   After the driver is downloaded, tick the following:
-   - Disable Installer Telemetry & Advertising
-   - Perform a Clean Installation
-   - Disable Multiplane Overlay (MPO)
-   - Disable Driver Telemetry in **Show Expert Tweaks**
-   - Use method compatible with Easy-Anti-Cheat
-     - Automatically accept the "driver unsigned" warning
-
-4. Click **Install** and continue with the NVIDIA driver installation as usual.
-
-### NVIDIA Control Panel configuration
-
-Open the NVIDIA Control Panel by right-clicking on the desktop and configure the settings below.
+Right-click the desktop and select **NVIDIA Control Panel**.
 If it's missing, see [NVIDIA Control Panel is missing](#nvidia-control-panel-is-missing).
 
-<Details summary="3D settings">
-- Anisotropic filtering - Off
-- Antialiasing - Gamma correction - Off
-- Low Latency Mode - On (This setting limits pre-rendered frames to 1)
-- Power management mode - Prefer maximum performance
-- Shader Cache Size - Unlimited
-- Texture filtering - Quality - High performance
-- Threaded Optimization - Off (if CPU bottlenecked)
-- Vertical sync - Off
-</Details>
+These settings favour low input latency and high frame rates over power use and image quality.
+Set them in **Manage 3D settings**, on the **Global Settings** tab for every game or the **Program Settings** tab for one game.
 
-<Details summary="Display settings">
-- Configure your monitor resolution and refresh rate
-- Output dynamic range - Full
-- Output color depth - Value matching your monitor specification
-</Details>
+| Setting | Value | Why |
+| --- | --- | --- |
+| **Low Latency Mode** | **On** | Limits queued frames to 1, which lowers input latency when the GPU limits your frame rate. |
+| **Power management mode** | **Prefer maximum performance** | Keeps GPU clocks up while a game runs, at the cost of more power and heat. |
+| **Shader Cache Size** | **Unlimited** | Keeps more compiled shaders on disk, so games recompile them less often. |
+| **Texture filtering - Quality** | **High performance** | Trades some texture detail for frame rate. |
+| **Vertical sync** | **Off** | Removes the input latency V-Sync adds, but the image can tear. |
 
-**Optional:** Increase **Digital vibrance** in Display<IconArrow />Adjust desktop color settings for better colour saturation. For an alternative way to adjust digital vibrance, check out [VibranceGUI](https://vibrancegui.com).
+In **Display**<IconArrow />**Change resolution**, select **Use NVIDIA color settings**, then set these:
+
+| Setting | Value | Why |
+| --- | --- | --- |
+| **Resolution** and **Refresh rate** | Your monitor's native resolution and highest refresh rate | Uses everything the monitor can show. |
+| **Output color depth** | The highest value your monitor supports | Shows every colour the monitor can display. |
+| **Output dynamic range** | **Full** | Monitors use full range; limited range is meant for TVs and can make blacks look grey. |
+
+To raise colour saturation, increase **Digital vibrance** in **Display**<IconArrow />**Adjust desktop color settings**.
+[VibranceGUI](https://vibrancegui.com) is another way to change it.
 
 ### Force P-State 0 (advanced)
 
-<Callout type="danger" title="Warning">
-  This will force P-State 0 on your NVIDIA card **AT ALL TIMES**, making it always run at full
-  power. Not recommended if you leave your computer idle for long periods, have poor cooling,
-  or use a laptop.
+P-State 0 is the GPU's full-performance state.
+Forcing it stops the GPU lowering its clocks when the load drops.
+NVIDIA doesn't document this setting, and any gain depends on the game.
+
+<Callout type="danger" title="Keeps your GPU at full power, even when idle">
+  The GPU uses more power and runs hotter all the time.
+  Don't use this on a laptop or a PC with weak cooling, or if you leave the PC idle for long periods.
 </Callout>
 
+1. Create a restore point: search Start for **Create a restore point**, select **Create**, name it and select **Create**.
+2. Open **Command Prompt** as administrator and run this command:
+
+   <CodeBlock
+     title="Command Prompt (administrator)"
+     code={`for /f "tokens=*" %a in ('reg query "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}" /t REG_SZ /s /e /f "NVIDIA" ^| findstr "HK"') do (reg add "%a" /v "DisableDynamicPstate" /t REG_DWORD /d "1" /f)`}
+   />
+
+3. Download and extract [NVIDIA Profile Inspector](https://github.com/Orbmu2k/nvidiaProfileInspector), then open it.
+4. Under **5 - Common**, note the current value of **CUDA - Force P2 State**, set it to **Off** and select **Apply changes**.
+5. Restart your PC.
+
+To check that it worked, run <CodeInline text="nvidia-smi --query-gpu=pstate --format=csv" /> in Command Prompt while the PC is idle.
+It shows **P0**.
+Check again after each driver update.
+
+To undo it, run this command as administrator, set **CUDA - Force P2 State** back to the value you noted and restart:
+
 <CodeBlock
-  title="Run the following command in CMD as administrator:"
-  code={`for /f "tokens=*" %a in ('reg query "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}" /t REG_SZ /s /e /f "NVIDIA" ^| findstr "HK"') do (reg add "%a" /v "DisableDynamicPstate" /t REG_DWORD /d "1" /f)`}
+  title="Command Prompt (administrator)"
+  code={`for /f "tokens=*" %a in ('reg query "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}" /t REG_SZ /s /e /f "NVIDIA" ^| findstr "HK"') do (reg delete "%a" /v "DisableDynamicPstate" /f)`}
 />
 
-1. Download and extract [NVIDIA Profile Inspector](https://github.com/Orbmu2k/nvidiaProfileInspector).
-2. Open the tool. Under **5 - Common**, set **CUDA - Force P2 State** to **OFF**.
-3. Select **Apply changes** and restart your PC.
+## AMD
 
-## AMD drivers
+### Install the AMD driver
 
-Most users should install the latest recommended AMD driver from AMD. RadeonSoftwareSlimmer is an optional advanced tool for users who want to remove AMD driver components before installation.
+1. Download the recommended driver for your GPU from [AMD Drivers and Support](https://www.amd.com/en/support).
+2. Run the installer and follow its steps.
+3. Restart if the installer asks you to.
 
-### Installation steps
+### Install with RadeonSoftwareSlimmer (optional)
 
-1. **Download Drivers**
-   - Download the latest WHQL recommended driver from the [AMD Drivers and Support page](https://www.amd.com/en/support)
-   - Open **Assets** on the [latest RadeonSoftwareSlimmer release](https://github.com/GSDragoon/RadeonSoftwareSlimmer/releases/latest) and download the ZIP ending in `_net48.zip`.
+RadeonSoftwareSlimmer removes AMD driver components before installation.
+Use it if you want to choose the components; otherwise, use AMD's installer.
 
-2. **Configure installation**
-   - Open the application and go to the **Pre-Install** tab
-   - Select your installer file by clicking **Browse** and then confirm by double-clicking **Next**
-   - After the extraction process, untick everything in the **Packages** tab apart from:
-     - AMD Display Driver
-     - AMD Settings (Required for Radeon Software)
-     - These settings might be required for monitor sound:
-       - AMD Audio CoProcessor Bus Driver
-       - AMD Audio filter driver
-       - AMD HDMI Audio driver
-       - AMD High-Definition Audio Controller
-       - AMD Streaming Audio Filter Driver
+1. Download the recommended driver from [AMD Drivers and Support](https://www.amd.com/en/support).
+2. Open **Assets** on the [latest RadeonSoftwareSlimmer release](https://github.com/GSDragoon/RadeonSoftwareSlimmer/releases/latest), download the ZIP ending in `_net48.zip` and extract it.
+3. Open RadeonSoftwareSlimmer and go to the **Pre-Install** tab.
+4. Select **Browse**, choose the AMD installer you downloaded and wait while RadeonSoftwareSlimmer extracts it.
+5. In the **Packages** tab, untick **Keep** for every package except these:
+   - **AMD Display Driver**
+   - **AMD Settings**, which Radeon Software needs
+   - If your monitor has speakers: **AMD Audio CoProcessor Bus Driver**, **AMD Audio filter driver**, **AMD HDMI Audio driver**, **AMD High-Definition Audio Controller** and **AMD Streaming Audio Filter Driver**
+6. Untick everything in the **Scheduled Tasks** tab.
+7. Untick everything in the **Display Driver Components** tab.
+   If your monitor has speakers, keep **High Definition Audio Bus**.
+8. Select **Modify Installer Files**, then **Run Installer**, and continue with AMD's installer.
 
-3. **Finish the installation**
-   - Untick everything in the **Scheduled Tasks** tab
-   - Untick everything in the **Display Driver Components**. If you use audio from your monitor, don't remove **High Definition Audio Bus**
-   - Click **Modify Installer** and **Run Installer**, then continue with driver setup as usual
-
-### Radeon Software configuration
+### Radeon Software settings
 
 Open **Start**, search for **AMD Software** and select the app.
-In **Gaming** > **Games**, select the game you want to tune.
+In **Gaming**<IconArrow />**Games**, select the game you want to tune.
 
 #### Competitive latency settings
 
 - **VSync.** Turn it off in the game's graphics settings when you prioritise input latency and can tolerate tearing. For OpenGL games, set **Wait for Vertical Refresh** to **Always Off** in the game profile. [AMD's VSync documentation](https://www.amd.com/en/resources/support-articles/faqs/DH-012.html) · [AMD's sync latency comparison](https://www.amd.com/en/products/software/adrenalin/software-enhancedsync.html)
 - **Frame generation.** Turn off **AMD Fluid Motion Frames** and any frame generation option in the game when tuning for input latency. Generated frames increase displayed FPS by inserting frames between the ones the game renders. [AMD's frame generation guide](https://www.amd.com/en/products/software/adrenalin/afmf.html)
 - **Radeon Chill.** Turn it off in competitive games. It varies FPS based on movement and disables driver-level **Radeon Anti-Lag** when enabled. [AMD's Anti-Lag and Chill guide](https://www.amd.com/en/resources/support-articles/faqs/DH3-033.html)
-- **Radeon Anti-Lag.** Use **Anti-Lag 2** in the game's settings if it offers it. Otherwise, try **Radeon Anti-Lag** in the game profile when the GPU is the bottleneck. [AMD Anti-Lag 2](https://gpuopen.com/anti-lag-2/) · [AMD's Anti-Lag and Chill guide](https://www.amd.com/en/resources/support-articles/faqs/DH3-033.html)
+- **Radeon Anti-Lag.** Use **Anti-Lag 2** in the game's settings if it offers it. Otherwise, try **Radeon Anti-Lag** in the game profile when the GPU is the bottleneck. [AMD Anti-Lag 2](https://gpuopen.com/anti-lag-2/)
 
 If the GPU stays near full load and controls feel sluggish, try an in-game FPS limit your PC can hold with some GPU headroom.
 Compare the same scene with and without the limit.
@@ -167,12 +165,12 @@ See [AMD's graphics settings guide](https://www.amd.com/en/resources/support-art
 
 <Details summary="Display settings">
 
-In Windows, open **Settings** > **System** > **Display** and select your monitor.
-Open **Advanced display** and pick the highest refresh rate available at your chosen resolution. [Microsoft's refresh rate guide](https://support.microsoft.com/en-gb/windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows)
+In Windows, open **Settings**<IconArrow />**System**<IconArrow />**Display** and select your monitor.
+Open **Advanced display** and pick the highest refresh rate available at your chosen resolution.
 
 In AMD Software, search for **Display Settings** to check FreeSync and GPU Scaling for your monitor.
 
-- **AMD FreeSync.** For smoother motion on a compatible display, try FreeSync with an in-game FPS limit just below the monitor's maximum refresh rate. Compare **On** and **Off** in the game's profile if responsiveness varies. [AMD's FreeSync guidance](https://www.amd.com/en/products/graphics/technologies/freesync.html)
+- **AMD FreeSync.** For smoother motion on a compatible display, try FreeSync with an in-game FPS limit below the monitor's maximum refresh rate. Compare **On** and **Off** in the game's profile if responsiveness varies. [AMD's FreeSync guidance](https://www.amd.com/en/products/graphics/technologies/freesync.html)
 - **GPU Scaling.** Leave it off at native resolution. Enable it if you need to stretch a lower-resolution image or preserve its aspect ratio. [AMD's scaling guide](https://www.amd.com/en/resources/support-articles/faqs/DH3-019.html)
 
 </Details>
@@ -192,86 +190,75 @@ To stop background recording, open **Record & Stream Settings** and turn off **I
 
 <Details summary="Optional AMD services">
 
-Test the driver and display first, then change one service at a time in RadeonSoftwareSlimmer.
+RadeonSoftwareSlimmer's own guide warns that the wrong service start mode can stop Windows starting.
+Test the driver and display first, create a restore point, then change one service at a time.
+
 The **AMD Crash Defender Service** adds crash diagnostics. Disable it only if you're willing to give up those diagnostics.
 Keep **AMD External Events Utility** enabled if you use FreeSync. [RadeonSoftwareSlimmer's service reference](https://github.com/GSDragoon/RadeonSoftwareSlimmer/wiki/System-Services-and-Drivers)
 
-1. Open **Post Install** in RadeonSoftwareSlimmer and select **Load/Refresh Radeon Software Installed Components**.
-2. Open **System Services**, clear **Enabled** for **AMD Crash Defender Service** if it's listed, and select **Apply Changes**.
-3. Restart and check that games and display features still work as expected.
+1. Create a restore point: search Start for **Create a restore point**, select **Create**, name it and select **Create**.
+2. Open **Post Install** in RadeonSoftwareSlimmer and select **Load/Refresh Radeon Software Installed Components**.
+3. Open **System Services**, clear **Enabled** for **AMD Crash Defender Service** if it's listed, and select **Apply Changes**.
+4. Restart and check that games and display features still work as expected.
 
 To restore the service, select **Enabled**, select **Apply Changes** and restart.
 
 </Details>
 
-### Disable Multi-Plane Overlay (MPO)
+## Intel
 
-Disabling Multi-plane Overlay (MPO) can fix flickering or stuttering in desktop apps during hardware-accelerated video playback in browsers.
-
-<CodeBlock
-  title="Run the following command in CMD (run as administrator):"
-  code={`reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\Dwm" /v "OverlayTestMode" /t REG_DWORD /d "5" /f`}
-/>
-
-### Force P-State 0 (advanced)
-
-AMD Force P-State 0 is an advanced optimisation similar to NVIDIA's, keeping the GPU at maximum performance. Community guides may be available for specific AMD cards. [Contributions](/docs/contributing/docs/) to this documentation are welcome.
-
-## Intel graphics
-
-Install Intel graphics drivers from one of these sources:
-
-1. **Official Intel Website**
-   - Visit the [official Intel website](https://www.intel.com/content/www/us/en/support/articles/000005629/graphics/processor-graphics.html)
-
-2. **Device/Motherboard Support Page**
-   - **Recommended search query:** <CodeInline text="manufacturer" /> + <CodeInline text="model" /> + driver
-   - **Example:** MSI B450-A PRO driver
-
-3. **Snappy Driver Installer Origin (SDIO)**
-   - Visit [SDIO website](https://www.glenn.delahoy.com/snappy-driver-installer-origin)
+1. Install the graphics driver from your PC or motherboard manufacturer's support page.
+   [Find the right package](/docs/essential-setup/drivers/#find-the-right-package) shows how to find your model.
+2. If that driver is too old for a game or app you use, install Intel's driver instead; see [Intel's installation guide](https://www.intel.com/content/www/us/en/support/articles/000005629/graphics/processor-graphics.html).
 
 ## Troubleshooting
 
 ### NVIDIA Control Panel is missing
 
-The NVIDIA Control Panel needs the NVIDIA Display Container LS service.
-If the Control Panel won't open, or isn't in the desktop's right-click menu, turn the service back on with <CodeInline text="Enable NVIDIA Display Container LS (default).cmd" />.
-[NVIDIA Display Container](/docs/atlas-configuration/advanced/#nvidia-display-container) explains where the file is and what the service does.
+If you turned off the NVIDIA Display Container LS service, the NVIDIA Control Panel won't open and isn't in the desktop's right-click menu.
+To turn the service back on, run <CodeInline text="Enable NVIDIA Display Container LS (default).cmd" /> in <CodeInline text="%windir%\AtlasDesktop\6. Advanced Configuration\Services\NVIDIA Display Container" />.
+The Control Panel then opens from the desktop's right-click menu.
+[NVIDIA Display Container](/docs/atlas-configuration/advanced/#nvidia-display-container) explains what the service does.
+
+If the service is on and the Control Panel is still missing, install **NVIDIA Control Panel** from the Microsoft Store.
+
+### Flickering or stuttering during video playback
+
+Turning off Multi-plane Overlay (MPO) can fix flickering or stuttering in desktop apps during hardware-accelerated video playback, such as in a browser.
+MPO is a Windows feature, so this applies to NVIDIA, AMD and Intel graphics.
+
+1. Create a restore point: search Start for **Create a restore point**, select **Create**, name it and select **Create**.
+2. Open **Command Prompt** as administrator and run this command:
+
+   <CodeBlock
+     title="Command Prompt (administrator)"
+     code={`reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\Dwm" /v "OverlayTestMode" /t REG_DWORD /d "5" /f`}
+   />
+
+3. Restart your PC, then check whether the flickering has stopped.
+
+If it hasn't stopped, or another problem appears, undo the change: run this command as administrator and restart.
+
+<CodeBlock
+  title="Command Prompt (administrator)"
+  code={`reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\Dwm" /v "OverlayTestMode" /f`}
+/>
 
 ### Driver installation fails
 
-- **Disable antivirus temporarily:** Some antivirus blocks driver installations
-- **Run installer as administrator:** Right-click installer<IconArrow />**Run as administrator**
-- **Clean previous drivers:** Use [Display Driver Uninstaller (DDU)](https://www.wagnardsoft.com/display-driver-uninstaller-ddu) for NVIDIA or AMD
+- If an antivirus app blocks the installer, turn it off while you install the driver and turn it back on afterwards.
+- To remove a previous NVIDIA or AMD driver completely, use [Display Driver Uninstaller (DDU)](https://www.wagnardsoft.com/display-driver-uninstaller-ddu), which is also in the <CodeInline text="GPU Drivers" /> folder.
+  It removes the whole driver, so download the new driver and create a restore point first.
 
-### Games not performing well
+### Games run slowly
 
-- **Update to latest drivers:** Newer drivers often include game optimisations
-- **Check GPU power settings:** Set GPU to maximum performance
-- **Verify GPU is being used:** Some systems use integrated graphics instead of dedicated GPU
-
-### Multiple GPUs
-
-If you have both integrated and dedicated graphics:
-
-1. Install drivers for both GPUs
-2. Configure in BIOS/UEFI to use dedicated GPU for gaming
-3. Set preferred GPU in Windows graphics settings
-
-## Best practices
-
-- **Download from official sources only:** Avoid third-party driver sites
-- **Keep drivers updated:** Check monthly or when you have issues
-- **Prefer manufacturer sites if unsure:** NVIDIA, AMD, Intel, and your device manufacturer provide the safest baseline installers
-- **Treat slimming tools as optional:** NVCleanstall and RadeonSoftwareSlimmer are for advanced users who understand the support trade-offs
-- **Avoid beta drivers:** use stable releases unless you need a specific feature
+- Check that the game uses the dedicated GPU; see [Drivers to install](/docs/essential-setup/drivers/#drivers-to-install).
+- Install the newest stable driver from NVIDIA, AMD or Intel.
+  Use beta drivers only if you need a fix they include.
 
 ## Next steps
 
-After installing graphics drivers:
-
-1. **[Install network drivers](/docs/essential-setup/drivers/network/)** and **[audio drivers](/docs/essential-setup/drivers/audio/)** if not yet done - Required for internet and sound
-2. **[Install chipset drivers](/docs/essential-setup/drivers/chipset/)** - Important for system stability
-3. **[Install other drivers](/docs/essential-setup/drivers/other/)** - Bluetooth, printers, etc. if needed
-4. **[Optimise hardware](/docs/essential-setup/hardware/)** (optional): enable XMP/DOCP and Resizable BAR
+- [Network drivers](/docs/essential-setup/drivers/network/) and [audio drivers](/docs/essential-setup/drivers/audio/): internet and sound
+- [Chipset drivers](/docs/essential-setup/drivers/chipset/): your motherboard's built-in components
+- [Other drivers](/docs/essential-setup/drivers/other/): Bluetooth, printers and other devices
+- [Hardware optimisation](/docs/essential-setup/hardware/): optional BIOS settings such as XMP and Resizable BAR

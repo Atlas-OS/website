@@ -1,70 +1,61 @@
 ---
 title: "Antivirus"
-metaDescription: "AtlasOS antivirus: Microsoft Defender, Bitdefender, Kaspersky, Malwarebytes, HitmanPro, ESET."
+metaDescription: "AtlasOS antivirus: Microsoft Defender, Bitdefender Antivirus Free and on-demand scanners from Kaspersky, HitmanPro, Malwarebytes, ESET and AdwCleaner."
 description: Recommended antivirus software.
 order: 2
 ---
 
 import Callout from '@/components/docs/Callout.astro';
 
-This page lists antivirus apps that work with AtlasOS: real-time scanners, which protect you all the time, and on-demand scanners, which you run when you need them.
-
-<Callout type="tip" title="Start with Microsoft Defender">
-  Microsoft Defender is free, regularly updated and built into Windows. Consider the options below
-  if you want something different.
-</Callout>
+Microsoft Defender is built into Windows and stays on unless you removed it when you installed Atlas.
+The apps below either replace it (real-time scanners) or check your PC when you run them (on-demand scanners).
 
 ## Real-time scanners
 
-These apps run all the time to protect against malware.
-
-<Callout type="warning" title="Install other antivirus apps after Atlas">
-  Antivirus apps other than Microsoft Defender can block the Atlas installation, so Atlas Manager
-  asks you to uninstall them first. Install a real-time scanner after Atlas is installed.
+<Callout type="warning" title="Uninstall other antivirus apps before installing or updating Atlas">
+  Antivirus apps other than Microsoft Defender can block Atlas, so Atlas Manager asks you to uninstall them first.
+  It checks again before each Atlas update, so uninstall the app before you update and reinstall it afterwards.
 </Callout>
 
 ### Microsoft Defender (recommended)
 
-Microsoft Defender is the antivirus built into Windows, with regularly updated malware definitions.
+Microsoft Defender is free and gets regular malware definition updates.
 When you install Atlas, **Keep Microsoft Defender (recommended)** is the default choice.
 See [Defender](/docs/atlas-configuration/security/#defender) for what each choice means and how to change it later.
 
-### Bitdefender Antivirus Free Edition
+### Bitdefender Antivirus Free
 
-Bitdefender's free edition offers lightweight protection.
-Use the official Bitdefender product page if the direct installer link changes.
+Free real-time protection from Bitdefender.
 
-[Download Bitdefender](https://download.bitdefender.com/windows/installer/en-us/bitdefender_avfree.exe)
+[Download Bitdefender Antivirus Free](https://www.bitdefender.com/en-us/consumer/free-antivirus)
 
 ## On-demand scanners
 
-These tools scan and remove threats on demand. They don't run continuously.
+These tools scan when you run them and don't run in the background.
 
-<Callout type="info" title="Kaspersky availability">
-  Kaspersky isn't available in the United States.
-</Callout>
+### Kaspersky Virus Removal Tool
 
-### Kaspersky Virus Removal Tool (recommended)
-
-A free tool for finding and removing many types of malware.
+A free tool for finding and removing malware.
+Kaspersky isn't available in the United States.
 
 [Download Kaspersky Virus Removal Tool](https://www.kaspersky.com/downloads/free-virus-removal-tool)
 
 ### HitmanPro
 
-Finds and removes new and complex malware.
+A malware scanner from Sophos.
+It's a paid app with a free 30-day trial.
 
-[Download HitmanPro](https://www.hitmanpro.com/)
+[Download HitmanPro](https://www.sophos.com/en-us/products/hitmanpro)
 
 ### Malwarebytes
 
-Detects and removes malware.
+Scans for and removes malware.
 
 [Download Malwarebytes](https://www.malwarebytes.com/)
 
 ### ESET Online Scanner
 
-A one-time scanner for thorough malware removal.
+A one-time scanner you run when you need it.
 
 [Download ESET Online Scanner](https://www.eset.com/int/home/online-scanner/)
 
@@ -76,5 +67,5 @@ Removes adware and potentially unwanted programs.
 
 ## Next steps
 
-- **[Software overview](/docs/essential-setup/software/):** more recommended apps
-- **[Configure Atlas](/docs/atlas-configuration/):** customise your installation
+- [Software](/docs/essential-setup/software/): more apps
+- [Configure Atlas](/docs/atlas-configuration/): customise your installation

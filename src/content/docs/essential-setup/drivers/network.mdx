@@ -1,46 +1,37 @@
 ---
 title: "Network drivers"
-metaDescription: "AtlasOS network drivers: Wi-Fi and Ethernet. Find and install from manufacturer."
+metaDescription: "AtlasOS network drivers: install Wi-Fi and Ethernet drivers from the manufacturer, including when you have no internet connection."
 description: Install Wi-Fi and Ethernet drivers.
 order: 2
 ---
 
-import Callout from '@/components/docs/Callout.astro';
-import CodeInline from '@/components/docs/CodeInline.astro';
-
-This guide helps you install the drivers your Wi-Fi and Ethernet adapters need to connect to the internet.
-If you saved a network driver [before reinstalling Windows](/docs/install/requirements/), use that installer when your adapter is missing.
+If Windows doesn't find your Wi-Fi or Ethernet adapter, install its driver from your PC, motherboard or adapter manufacturer.
+If you saved a network driver [before reinstalling Windows](/docs/install/requirements/), install that one.
 An [Atlas ISO](/docs/install/iso/) created for this PC can also include its network drivers.
+
+## If you have no internet connection
+
+Download the driver on another device with internet access, then copy it to this PC on a USB drive.
 
 ## Finding your network adapter
 
-1. Open **Device Manager**: right-click **Start** and select **Device Manager**, or search for it in Start
-2. Expand **Network adapters**
-3. Note the name of your Wi-Fi or Ethernet adapter, such as Intel Wi-Fi 6 or Realtek PCIe GbE
+1. Right-click **Start** and select **Device Manager**.
+2. Expand **Network adapters**.
+3. Note the name of your Wi-Fi or Ethernet adapter, such as Intel Wi-Fi 6 or Realtek PCIe GbE.
 
-## Installing from manufacturer website
+## Installing from the manufacturer's website
 
-Download network drivers from your motherboard or device manufacturer's support page.
+Download network drivers from your PC or motherboard manufacturer's support page.
+[Find the right package](/docs/essential-setup/drivers/#find-the-right-package) shows how to find your model.
 
-1. Search for "_your motherboard model_ support" or "_your laptop model_ drivers"
-2. Find the **LAN** or **Wi-Fi** driver section
-3. Download the latest driver for your adapter
-4. Run the installer and follow the setup instructions
-5. Restart your computer if prompted
+1. Open the support page for your PC or motherboard model.
+   If you can't find a driver there, search for the adapter name from Device Manager followed by "driver".
+2. Find the LAN or Wi-Fi driver section and download the latest driver for your adapter.
+3. Run the installer and follow its steps.
+4. Restart if the installer asks you to.
 
-<Callout type="info" title="Can't find drivers?">
-  Search for your network adapter name (from Device Manager) plus "driver". Intel, Realtek, and
-  Qualcomm provide generic drivers for their adapters.
-</Callout>
-
-## Common network adapter manufacturers
-
-- **Intel:** [Intel Download Center](https://www.intel.com/content/www/us/en/download-center/home.html)
-- **Realtek:** Search your motherboard manufacturer's support page (Realtek often doesn't offer direct downloads)
-- **Qualcomm/Atheros:** Usually available from your laptop or motherboard manufacturer
+Intel publishes Wi-Fi and Ethernet drivers for its adapters in the [Intel Download Center](https://www.intel.com/content/www/us/en/download-center/home.html).
 
 ## Troubleshooting
 
-- **No internet after installing Windows:** download network drivers before you reinstall Windows. If you have another device with internet access, download the driver there and copy it over on a USB drive.
-- **Driver won't install:** Run the installer as administrator (right-click <CodeInline text="Run as administrator" />).
-- **Still no connection:** Try [Snappy Driver Installer Origin](/docs/essential-setup/drivers/other/#snappy-driver-installer-origin-sdio) as a backup, and select only your network adapter driver.
+If the manufacturer has no driver for your adapter, see [third-party driver tools](/docs/essential-setup/drivers/other/#snappy-driver-installer-origin-sdio), which also covers using them without internet.
