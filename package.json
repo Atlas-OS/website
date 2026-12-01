@@ -45,17 +45,17 @@
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/sitemap": "^3.7.6",
     "@cloudflare/puppeteer": "^2.0.1",
-    "@iconify-json/tabler": "^1.2.46",
+    "@iconify-json/tabler": "^1.2.47",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "astro-icon": "^1.2.0",
     "hast-util-from-html": "^2.1.0",
     "hast-util-to-mdast": "^10.1.4",
     "mdast-util-gfm-table": "^2.0.1",
-    "mdast-util-to-markdown": "^2.2.4",
+    "mdast-util-to-markdown": "^2.2.5",
     "negotiator": "^1.1.0",
     "satori": "^0.63.2",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "unist-util-visit": "^5.2.0"
   },
@@ -68,7 +68,7 @@
     "@types/bun": "^1.4.5",
     "@types/hast": "^3.0.5",
     "@types/negotiator": "^0.6.5",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "astro-eslint-parser": "^3.2.0",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
@@ -81,7 +81,7 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.73.0",
-    "vitest": "^5.1.1",
+    "vitest": "^5.1.2",
     "wrangler": "^4.165.0"
   }
 }
