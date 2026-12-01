@@ -58,6 +58,19 @@ jobs:
       - name: Check formatting
         run: bun run format:check
 
+      - name: Check docs wording (Vale)
+        # .vale.ini applies the Atlas house style rules in .github/vale. Vale exits with an
+        # error only for error-level alerts; warnings are printed for review.
+        env:
+          VALE_VERSION: 3.29.0
+          VALE_SHA256: 00356ae1bacd1160aa415664f3ed0d34ce9ef5319c61d31123a97366ea1a2f64
+        run: |
+          archive="$RUNNER_TEMP/vale.tar.gz"
+          curl -fsSL -o "$archive" "https://github.com/vale-cli/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
+          echo "${VALE_SHA256}  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" vale
+          "$RUNNER_TEMP/vale" src/content/docs
+
       - name: Type check
         run: bun run check
 

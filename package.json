@@ -32,6 +32,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "astro sync && eslint .",
+    "lint:docs": "vale src/content/docs",
     "postinstall": "wrangler types",
     "preview": "astro preview",
     "test": "vitest run",

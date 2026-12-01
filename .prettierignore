@@ -12,6 +12,9 @@ dist
 .wrangler-dry-run
 worker-configuration.d.ts
 
+# Vale rules, kept identical to .github/vale in the Atlas repository
+.github/vale/
+
 # Content files - Prettier doesn't handle MDX frontmatter well
 src/content/**/*.mdx
 src/content/**/*.md

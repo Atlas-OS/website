@@ -39,6 +39,7 @@ Installing also runs `wrangler types`, which generates `worker-configuration.d.t
 | `bun run check`          | Regenerate Worker types, run `astro check`, type-check the Worker and tests |
 | `bun run test`           | Run the unit and Worker tests with Vitest                                   |
 | `bun run lint`           | Lint with ESLint (type-aware rules for TypeScript, a11y rules for Astro)    |
+| `bun run lint:docs`      | Check docs wording with [Vale](https://vale.sh/) (install it first)         |
 | `bun format`             | Format with Prettier                                                        |
 | `bun run format:check`   | Verify formatting without writing                                           |
 | `bun run types`          | Regenerate `worker-configuration.d.ts` from `wrangler.jsonc`                |
@@ -58,7 +59,7 @@ Required Cloudflare setup:
 - `BROWSER` Browser Run binding in `wrangler.jsonc`
 - `MS_ISO_LINKS` KV namespace binding in `wrangler.jsonc` (previews use a separate namespace under `previews`)
 
-Pushes deploy through `deploy-workers.yml` after the CI workflow (lint, format, check, test, build, Wrangler dry run) passes. Pull requests from this repository get a Workers Preview, deleted when the pull request closes.
+Pushes deploy through `deploy-workers.yml` after the CI workflow (lint, format, docs wording, check, test, build, Wrangler dry run) passes. Pull requests from this repository get a Workers Preview, deleted when the pull request closes.
 
 ## Configuration
 
