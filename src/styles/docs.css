@@ -194,7 +194,10 @@
   border-radius: var(--docs-radius-sm);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  overflow-wrap: anywhere;
+  /* break-word, not anywhere: anywhere also shrinks the minimum width, so a table column
+     holding a file name collapsed until the name broke mid-word. A name too long for its
+     column now widens the table, which scrolls sideways. */
+  overflow-wrap: break-word;
 }
 
 .prose code::before,

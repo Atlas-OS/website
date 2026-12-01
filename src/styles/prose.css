@@ -295,7 +295,8 @@
 .docs-table :is(th, td),
 :where(.prose) :is(th, td):not(.not-prose):not(.not-prose *) {
   padding-block: 1rem;
-  padding-inline: 1.25rem;
+  /* Narrower on a phone, where three columns of 1.25rem padding took a third of the width. */
+  padding-inline: clamp(0.75rem, 2.5vw, 1.25rem);
   text-align: start;
   vertical-align: top;
   border-block-end: 1px solid var(--docs-surface-border);
