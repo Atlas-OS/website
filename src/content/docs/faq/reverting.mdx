@@ -6,6 +6,7 @@ order: 33
 ---
 
 import Callout from '@/components/docs/Callout.astro';
+import CodeInline from '@/components/docs/CodeInline.astro';
 
 To remove Atlas, do a **clean installation of Windows from Microsoft's installation media**.
 **Reset this PC**, an in-place repair and deleting Atlas Manager don't undo all of Atlas's changes.
@@ -15,7 +16,7 @@ To remove Atlas, do a **clean installation of Windows from Microsoft's installat
   Use Microsoft's Windows media for this process, or Atlas setup starts again after Windows is installed.
 </Callout>
 
-If you want to keep Atlas and fix a problem, start with [troubleshooting](/docs/faq/installation/) or [report the problem](/docs/faq/report-a-problem/).
+If you want to keep Atlas and fix a problem, start with the [troubleshooting tools](/docs/atlas-configuration/troubleshooting/) or [report the problem](/docs/faq/report-a-problem/).
 To reinstall Atlas instead, follow the [installation guide](/docs/install/).
 
 ## 1. Prepare your backup
@@ -36,12 +37,10 @@ See [network drivers](/docs/essential-setup/drivers/network/).
 Use [Microsoft's installation media guide](https://support.microsoft.com/en-us/windows/deployment/install-upgrade/create-installation-media-for-windows) and official downloads.
 Check **Settings** > **System** > **About** > **System type** to choose the right architecture.
 
-Use an empty USB drive that meets the tool's requirements.
+Use a USB drive of at least 8 GB.
 Creating installation media erases the drive, so keep your backup on another one.
 
 ## 3. Start a clean installation
-
-Start the PC from the USB drive and follow the **clean installation** section of [Microsoft's reinstall guide](https://support.microsoft.com/en-us/windows/deployment/install-upgrade/reinstall-windows-with-the-installation-media).
 
 <Callout type="danger" title="Check the destination drive">
   Deleting partitions erases their contents.
@@ -49,16 +48,16 @@ Start the PC from the USB drive and follow the **clean installation** section of
   If you can't identify it with confidence, stop before you change partitions.
 </Callout>
 
-Disconnect your backup storage before you start.
-Where you can, disconnect other drives too, so you can't select the wrong one.
-Follow your PC maker's instructions for opening its boot menu.
+1. Disconnect your backup drive and, where you can, other drives, so you can't select the wrong one.
+2. Open your PC's boot menu, using your PC maker's instructions, and start the PC from the USB drive.
+3. Follow the **clean installation** section of [Microsoft's reinstall guide](https://support.microsoft.com/en-us/windows/deployment/install-upgrade/reinstall-windows-with-the-installation-media).
 
 ## 4. Complete Windows setup
 
-Follow the account, network and privacy prompts on screen.
-They vary by Windows edition and release, so follow the ones your installation media shows.
+Follow the account, network and privacy prompts your installation media shows.
 
 At the desktop, check activation, install Windows updates and the drivers you need, then restore your files and apps.
 See [Microsoft's driver update instructions](https://support.microsoft.com/en-us/windows/hardware/drivers/automatically-get-recommended-and-updated-hardware-drivers).
 
 Your PC now runs standard Windows.
+<CodeInline text="%windir%\AtlasDesktop" /> no longer exists, and **Recovery** is back in **Settings** > **System**.

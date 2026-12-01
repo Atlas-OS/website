@@ -7,20 +7,21 @@ order: 30
 
 import Callout from '@/components/docs/Callout.astro';
 
-When something goes wrong with Atlas Manager or Atlas, you can send a report privately to the Atlas team, or export a diagnostics ZIP to share when you ask for help.
-This page explains both, and what the diagnostics contain.
+Atlas Manager can send a report privately to the Atlas team, or save a diagnostics ZIP for you to share when you ask for help.
 
 <Callout type="tip" title="Collect diagnostics before you retry">
   Send a report or export diagnostics before you retry, clear Atlas Manager's data or reinstall Windows.
-  Retrying keeps earlier logs, but reinstalling Windows loses them.
+  Reinstalling Windows deletes the logs.
 </Callout>
 
-## Where to find the buttons
+## Open Send a report or Export diagnostics
+
+<span id="where-to-find-the-buttons" />
 
 In Atlas Manager, open **Settings** and go to **Help**.
 It has **Send a report** and **Export diagnostics**.
 
-The same links appear under an unexpected problem, such as a check that couldn't run, or a failed installation, ISO or USB job.
+The same buttons appear under an unexpected problem, such as a check that couldn't run, or a failed installation, ISO or USB job.
 **Report a problem** on Home opens **Send a report**.
 
 ## Send a report
@@ -28,9 +29,9 @@ The same links appear under an unexpected problem, such as a check that couldn't
 **Send a report** sends your message privately to the Atlas team.
 
 1. Answer **What would you like to send?** with **An issue** or **A suggestion**.
-2. Under **Your message**, describe what you were doing, what you expected and what happened.
+2. Under **Your message**, cover the points in [What to include](#what-to-include).
    Don't include passwords.
-3. Optionally, add **Contact details (optional)**, such as an email address or Discord username.
+3. To get a reply, add an email address or Discord username under **Contact details (optional)**.
 4. Keep **Include diagnostics** on for an issue.
    Atlas Manager collects them as the page opens; choose **Review ZIP** to see the ZIP before you send it.
 5. Select **I agree to send this report and any included diagnostics to the Atlas team**, then choose **Send report**.
@@ -40,6 +41,7 @@ Keep the reference if you contact the Atlas team about the report.
 If you left contact details, the team may reply, but a reply isn't guaranteed.
 
 Reports go to the Atlas team at reports.atlasos.net and are deleted after 90 days.
+Server security logs may record your IP address.
 The team may use AI services from other companies to help investigate; these get your message and diagnostics, but not your contact details.
 
 If sending fails, your message stays on the page.
@@ -65,6 +67,8 @@ Open PowerShell in the folder that contains `AtlasManager.exe` and run:
 ```powershell
 .\AtlasManager.exe --export-diagnostics
 ```
+
+A message says where the ZIP was saved, or why it couldn't be.
 
 ### Export from the right account
 

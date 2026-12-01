@@ -15,15 +15,18 @@ Atlas Manager checks your Windows edition even if you already have Atlas install
 Open **Settings** > **System** > **Activation** and check the edition at the top of the page.
 If it shows **Windows 11 Home**, choose how to move to Pro.
 
-- [Upgrade in Settings](#upgrade-windows-home-to-pro-in-settings) to keep your files and apps. You can use a Pro product key or try the generic Pro setup key.
-- [Reinstall from an Atlas USB](#reinstall-windows-as-pro) if the Settings upgrade fails or Atlas requires a fresh installation.
+- [Change editions in Settings](#change-from-home-to-pro-in-settings) to keep your files and apps.
+  Use a Pro product key or try the generic Pro setup key.
+- [Reinstall from an Atlas USB](#reinstall-windows-as-pro) if changing editions in Settings fails or Atlas requires a fresh installation.
 
 If Windows already shows a supported edition, restart your PC and open Atlas Manager again.
 If the edition error returns, [send a report](/docs/faq/report-a-problem/) with the edition shown in Settings.
 If your work or school provides Enterprise or Education, ask its IT team which edition and licence to use.
 See [Windows edition requirements](/docs/install/requirements/#windows-edition).
 
-## Upgrade Windows Home to Pro in Settings
+## Change from Home to Pro in Settings
+
+<span id="upgrade-windows-home-to-pro-in-settings" />
 
 Changing editions through Settings keeps your files and installed apps.
 Back up important files first and check that Home is activated under **Activation state**.
@@ -40,31 +43,31 @@ Use a Pro product key or digital licence to activate afterwards.
    If you disconnected from the internet, reconnect after the restart.
 
 If Windows rejects the generic key, try your Pro product key or [reinstall Windows as Pro](#reinstall-windows-as-pro).
-See [Microsoft's Home-to-Pro instructions](https://support.microsoft.com/en-gb/windows/deployment/install-upgrade/upgrade-windows-home-to-windows-pro) and [Microsoft Q&A guidance on the generic key](https://learn.microsoft.com/en-us/answers/questions/5913947/error-code-0xc004f050-windows-11-home-with-digital).
+See [Microsoft's Home-to-Pro instructions](https://support.microsoft.com/en-gb/windows/deployment/install-upgrade/upgrade-windows-home-to-windows-pro) and [Microsoft Q&A guidance on the generic key](https://learn.microsoft.com/answers/questions/5913947/error-code-0xc004f050-windows-11-home-with-digital).
 
 ## Reinstall Windows as Pro
 
 Back up your files to a separate drive or cloud storage before you reinstall.
 
-Start from the installation USB to choose Pro on a PC that still runs Home.
-The [mounted ISO route](/docs/install/iso/#reinstall-without-a-usb-drive) uses the same edition that's already installed.
+Use a USB drive.
+[Reinstalling without a USB drive](/docs/install/iso/#reinstall-without-a-usb-drive) works only on a PC that already runs a supported edition, so it can't change Home to Pro.
 
-1. Open Atlas Manager and choose **Create an Atlas ISO**.
-   On the **Setup** step, choose **Change** under **Windows edition**, then **Windows 11 Pro**. [Create an Atlas ISO](/docs/install/iso/)
-2. Write the ISO to a USB drive and start the PC from it. [Install from a USB drive](/docs/install/iso/#install-from-a-usb-drive)
+1. In Atlas Manager, follow [Create an Atlas ISO](/docs/install/iso/).
+   On the **Setup** step, choose **Change** under **Windows edition**, then **Windows 11 Pro**.
+2. [Write the ISO to a USB drive](/docs/install/iso/#install-from-a-usb-drive) and start the PC from it.
 3. If Windows Setup asks for a product key, enter your Pro key or choose **I don't have a product key** to activate later.
 4. Select **Windows 11 Pro** if Setup asks for an edition, then finish installing Windows.
 
 ## Activate Windows 11 Pro
 
 After Windows starts, open **Settings** > **System** > **Activation** and confirm it shows **Windows 11 Pro**.
-Activate Pro from this page using your product key or digital licence. [Microsoft's Windows activation instructions](https://support.microsoft.com/en-gb/windows/activation/activate-windows)
+Activate Pro from this page with your product key or digital licence, following [Microsoft's activation instructions](https://support.microsoft.com/en-gb/windows/activation/activate-windows).
 Atlas Manager can continue past the edition check while Windows activation is pending.
 
 ## Continue in Atlas Manager
 
 If you reinstalled Windows, [finish installing Atlas](/docs/install/iso/#5-finish-installing-atlas).
-If you changed editions in Settings and already have Atlas installed, reopen Atlas Manager and check whether your version can update. [Before updating Atlas](/docs/upgrade/requirements/)
+If you changed editions in Settings and already have Atlas installed, reopen Atlas Manager and check whether [your version can update](/docs/upgrade/requirements/).
 
 - If Atlas Manager offers **Update to Atlas**, follow the [update instructions](/docs/upgrade/upgrade/).
 - If Atlas Manager requires a fresh Windows installation, [reinstall Windows as Pro](#reinstall-windows-as-pro).

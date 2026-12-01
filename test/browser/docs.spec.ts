@@ -37,7 +37,9 @@ test('without names the docs home keeps only the thank-you line and the button',
 }) => {
   await serveSupporters(page, 'Bad Gateway', 502);
   await page.goto('/docs/');
-  await expect(page.getByText('Names appear here when you make your support public')).toBeVisible();
+  await expect(
+    page.getByText('Supporters who make their support public on Ko-fi appear here'),
+  ).toBeVisible();
   await expect(page.getByRole('link', { name: 'Support Atlas on Ko-fi' })).toBeVisible();
   await page.waitForLoadState('networkidle');
   await expect(page.locator('.supporter-wall__panel')).toHaveCount(0);
@@ -62,7 +64,7 @@ test('the article and its Markdown rendition share a negotiated URL', async ({ r
   expect(md.headers()['content-type']).toContain('text/markdown');
   expect(md.headers()['vary']).toContain('Accept');
   expect(await md.text()).toContain(
-    '[our guide to restore the Atlas folder](/docs/faq/post-install/#restoring-the-atlas-folder)',
+    '[the steps to restore the Atlas folder](/docs/faq/post-install/#restoring-the-atlas-folder)',
   );
 });
 

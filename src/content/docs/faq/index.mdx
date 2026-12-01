@@ -11,9 +11,6 @@ import Callout from '@/components/docs/Callout.astro';
 import QuickLinkCard from '@/components/docs/QuickLinkCard.astro';
 import QuickLinksGrid from '@/components/docs/QuickLinksGrid.astro';
 
-Find answers about installing, configuring and troubleshooting AtlasOS.
-If the docs don't solve your problem, [report it](/docs/faq/report-a-problem/) or ask the [community](/docs/install/#get-help).
-
 <QuickLinksGrid columns={{ md: 2 }}>
   <QuickLinkCard
     href="/docs/faq/installation/"
@@ -26,26 +23,14 @@ If the docs don't solve your problem, [report it](/docs/faq/report-a-problem/) o
     href="/docs/faq/post-install/"
     icon="tabler:settings"
     title="Post-install FAQ"
-    description="Questions after installation"
+    description="The Atlas folder, drivers and common settings"
   />
 
   <QuickLinkCard
     href="/docs/faq/general/"
     icon="tabler:question-mark"
     title="General FAQ"
-    description="General questions about AtlasOS"
-  />
-  <QuickLinkCard
-    href="/docs/faq/microsoft-store/"
-    icon="tabler:shopping-bag"
-    title="Microsoft Store and Xbox downloads"
-    description="Fix downloads that fail or get stuck"
-  />
-  <QuickLinkCard
-    href="/docs/faq/windows-home/"
-    icon="tabler:brand-windows"
-    title="Windows Home edition error"
-    description="Change to Windows 11 Pro and continue in Atlas Manager"
+    description="Updates, compatibility, security, games and eclean"
   />
 
   <QuickLinkCard
@@ -53,13 +38,6 @@ If the docs don't solve your problem, [report it](/docs/faq/report-a-problem/) o
     icon="tabler:bug"
     title="Report a problem"
     description="Send a report or export diagnostics"
-  />
-
-  <QuickLinkCard
-    href="/docs/faq/atlas-iso-files/"
-    icon="tabler:disc"
-    title="Atlas ISO files"
-    description="Where to get Windows media for Atlas"
   />
 
   <QuickLinkCard
@@ -75,25 +53,37 @@ If the docs don't solve your problem, [report it](/docs/faq/report-a-problem/) o
     title="Reverting Atlas"
     description="How to return to standard Windows"
   />
+
+  <QuickLinkCard
+    href="/docs/faq/microsoft-store/"
+    icon="tabler:shopping-bag"
+    title="Microsoft Store and Xbox downloads"
+    description="Fix downloads that fail or get stuck"
+  />
+
+  <QuickLinkCard
+    href="/docs/faq/windows-home/"
+    icon="tabler:brand-windows"
+    title="Windows Home edition error"
+    description="Change to Windows 11 Pro and continue in Atlas Manager"
+  />
 </QuickLinksGrid>
+
+If these pages don't answer your question, [report it](/docs/faq/report-a-problem/) from Atlas Manager or ask in [GitHub Discussions](https://github.com/Atlas-OS/Atlas/discussions) or the [Atlas Discord community](https://atlasos.net/discord).
 
 ## Quick answers
 
-### What is AtlasOS?
-
-AtlasOS is an open-source project that configures Windows for privacy, usability and performance, while keeping Windows features available.
-
 ### Is AtlasOS safe?
 
-AtlasOS publishes its source code on GitHub, including every change it makes to Windows.
-Review those changes and the [security settings](/docs/atlas-configuration/security/) before you decide whether Atlas suits you.
+Atlas keeps Microsoft Defender by default, but turns off some other Windows protections.
+[Is AtlasOS secure?](/docs/faq/general/#security-and-atlasos) lists what changes and what you can choose.
 
 ### Which Windows versions are supported?
 
-Atlas supports public releases of Windows 11 listed in the [supported releases table](https://github.com/Atlas-OS/Atlas/blob/main/docs/windows-release-policy.md#supported-releases), in editions such as Pro, Education and Enterprise.
-See [Before you install](/docs/install/requirements/).
+Atlas supports public releases of Windows 11 that the Atlas package lists, in editions such as Pro, Education and Enterprise.
+See [Windows release](/docs/install/requirements/#windows-release) to check yours.
 
-<Callout type="warning" title="Windows 11 Home isn't supported">
-  Windows 11 Home, LTSC and Server editions can't take Atlas.
-  Use an edition such as Pro that you have a Windows licence for.
+<Callout type="warning" title="Home, LTSC and Server editions aren't supported">
+  Windows 11 Home, LTSC and Server editions aren't supported.
+  If your PC runs Home, follow [Fix the Windows Home edition error](/docs/faq/windows-home/).
 </Callout>

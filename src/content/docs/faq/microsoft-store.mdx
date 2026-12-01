@@ -12,20 +12,17 @@ import Callout from '@/components/docs/Callout.astro';
 Use this guide if Microsoft Store or the Xbox app fails to download, install or update apps and games on your Atlas PC.
 You might see `0x80070490` or `0x80073CF9`.
 
-The community traced some of these failures on older Atlas installations to the version of AME Wizard used to install them.
-See the [community report](https://discord.com/channels/795710270000332800/795721804760743956/1481283903527583826).
-
 ## Try the Atlas repairs first
 
-1. If you used **Toggle Windows Updates** to turn Windows Update off, run it again and choose **Enable Windows Updates**.
+1. If you used **Toggle Windows Updates** to turn Windows Update off, run it again and choose **Enable Windows Updates**, then restart when Windows asks.
    See [Toggle Windows Updates](/docs/atlas-configuration/advanced/#toggle-windows-updates).
 2. If you're on a version that can update, [update Atlas with Atlas Manager](/docs/upgrade/upgrade/).
    Atlas Manager repairs Microsoft Store by itself on the **Get ready** page; if it says **Microsoft Store isn't working**, choose **Try repair again**.
-3. If Atlas is already up to date, open **9. Troubleshooting** in the Atlas folder and run `Fix MS Store Issues.cmd`.
-   Try the failed download again. See [Microsoft Store troubleshooting tools](/docs/atlas-configuration/troubleshooting/#microsoft-store).
+3. If Atlas is already up to date, open `9. Troubleshooting` in the Atlas folder and run `Fix MS Store Issues.cmd`.
+   Try the failed download again.
+   See [Microsoft Store troubleshooting tools](/docs/atlas-configuration/troubleshooting/#microsoft-store).
 
-If downloads still fail, try repairing Windows through Settings below.
-A community member reported that this resolved the Store update check in Atlas Manager.
+If downloads still fail, repair Windows through Settings.
 
 ## Repair Windows through Settings
 
@@ -39,7 +36,7 @@ Unhide it in Registry Editor before you start the repair.
 If you've already unhidden it, go to [Start the repair](#start-the-repair).
 
 1. Close Settings.
-2. Press **Win + R** (hold the Windows key and press R), enter `regedit` and press **Enter**.
+2. Press **Win + R**, enter `regedit` and press **Enter**.
    Select **Yes** if Windows asks to allow changes.
 3. Paste this path into the address bar at the top of Registry Editor and press **Enter**.
 
@@ -68,10 +65,9 @@ If you've already unhidden it, go to [Start the repair](#start-the-repair).
 2. Under **Fix problems using Windows Update**, select **Reinstall now**.
 3. Read the confirmation and select **OK**.
 4. Wait for Windows Update to download and install the repair, then restart when prompted.
-5. Sign in to the same Windows account and retry the failed download in Microsoft Store or the Xbox app.
-   If Atlas Manager was waiting for Store updates, open it again and resume setup.
+5. Follow [Check the repair](#check-the-repair).
 
-If **Recovery** stays hidden, **Reinstall now** is unavailable, or the repair fails, use the [ISO repair](#repair-windows-with-an-iso).
+If **Recovery** stays hidden or **Reinstall now** is unavailable, use the [ISO repair](#repair-windows-with-an-iso).
 See [Microsoft's Windows Update repair guide](https://support.microsoft.com/en-gb/windows/deployment/install-upgrade/fix-issues-by-reinstalling-the-current-version-of-windows).
 
 ## Repair Windows with an ISO
@@ -79,7 +75,6 @@ See [Microsoft's Windows Update repair guide](https://support.microsoft.com/en-g
 Use this method if the Settings repair is unavailable or didn't fix the problem.
 An in-place repair reinstalls Windows from your desktop and keeps your personal files and installed apps when you choose to keep both.
 Back up your important files first and allow time for several restarts.
-Windows can restore some default apps or settings during the repair, so check your Atlas choices afterwards.
 See [Microsoft's in-place reinstallation instructions](https://support.microsoft.com/en-us/windows/deployment/install-upgrade/reinstall-windows-with-the-installation-media#in-place-upgrade).
 
 ### Get a matching Windows ISO
@@ -92,10 +87,8 @@ Use a standard Windows ISO that matches your installed Windows release, edition,
 - Use the language Windows was installed in.
   If you're unsure, open Terminal as administrator, run `DISM.exe /Online /Get-Intl /English` and read **Default system UI language**.
 
-Check Microsoft's Windows 11 downloads for a matching ISO. [x64 download](https://www.microsoft.com/en-us/software-download/windows11) · [Arm64 download](https://www.microsoft.com/en-us/software-download/windows11arm64)
-
-If you're repairing Windows 11 25H2 and Microsoft's download pages offer a newer release, you can use the Microsoft-hosted 25H2 ISO for [English (United States), x64](https://software-static.download.prss.microsoft.com/dbazure/888969d5-f34g-4e03-ac9d-1f9786c66749/26200.6584.250915-1905.25h2_ge_release_svc_refresh_CLIENT_CONSUMER_x64FRE_en-us.iso).
-For other languages and architectures, open the matching ISO in the third-party index and choose **Download file directly from Microsoft's servers**. [25H2 download index](https://files.rg-adguard.net/language/4a6851f0-5170-1d80-41c5-27b604bd64a5)
+Download a matching ISO from Microsoft: [Windows 11 for x64](https://www.microsoft.com/en-us/software-download/windows11) or [Windows 11 for Arm64](https://www.microsoft.com/en-us/software-download/windows11arm64).
+If Microsoft only offers a newer release than yours, ask in [GitHub Discussions](https://github.com/Atlas-OS/Atlas/discussions) or the [Atlas Discord community](https://atlasos.net/discord) before you continue.
 For Enterprise, get media for your edition from your organisation or Microsoft subscription.
 
 ### Run Windows Setup
@@ -114,9 +107,16 @@ For Enterprise, get media for your edition from your organisation or Microsoft s
    This skips downloading extra updates, drivers and optional features during the repair.
 4. On **Ready to install**, use **Change what to keep** if needed and select **Keep personal files and apps**.
    Check the summary, select **Install** and let Windows restart as needed.
+5. Follow [Check the repair](#check-the-repair).
 
-### Check the repair
+## Check the repair
 
 Sign in to the account that had the problem and retry the same app or game in Microsoft Store or the Xbox app.
 If Atlas Manager was waiting for Store updates, open it again and resume setup so it can check them again.
-If the download still fails, [report the problem](/docs/faq/report-a-problem/) with the error code, your Atlas version, your Windows version and build, and the steps you've tried.
+
+A repair can restore some Windows apps and settings.
+Run `Check Atlas Health.cmd` in the Atlas folder's `9. Troubleshooting` folder to see which Atlas settings changed.
+To apply them again, choose **Reinstall Atlas** in Atlas Manager, then **Keep my choices**.
+
+If the download still fails after the Settings repair, try the [ISO repair](#repair-windows-with-an-iso).
+If it fails after the ISO repair, [report the problem](/docs/faq/report-a-problem/) with the error code and the steps you've tried.

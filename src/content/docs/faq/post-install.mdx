@@ -5,11 +5,8 @@ description: Questions after installing Atlas.
 order: 28
 ---
 
-import AtlasFolderRestoreLink from '@/components/docs/AtlasFolderRestoreLink.astro';
 import CodeInline from '@/components/docs/CodeInline.astro';
 import IconArrow from '@/components/ui/IconArrow.astro';
-
-Find the Atlas folder, install drivers and restore common settings after installing Atlas.
 
 ## Atlas folder
 
@@ -20,45 +17,37 @@ You can open it from the shortcut on your desktop or in the Start menu, or enter
 
 ### I can't find the Atlas folder
 
-See <AtlasFolderRestoreLink samePage={true} /> below.
+<span id="restoring-the-atlas-folder" />
 
-### Restoring the Atlas folder
+Enter <CodeInline text="%windir%\AtlasDesktop" /> in File Explorer's address bar to check whether the folder exists.
 
-First, check whether only the shortcut is missing, or the folder itself.
+**If the folder opens**, only the desktop shortcut is missing.
+Enter <CodeInline text="%windir%" /> in the address bar, right-click <CodeInline text="AtlasDesktop" />, then select **Send to**<IconArrow />**Desktop (create shortcut)**.
 
-**If only the desktop shortcut is missing:** enter <CodeInline text="%windir%" /> in File Explorer's address bar.
-Right-click <CodeInline text="AtlasDesktop" />, then select **Send to**<IconArrow />**Desktop (create shortcut)**.
-
-**If <CodeInline text="%windir%\AtlasDesktop" /> is missing:** open Atlas Manager and check what Home shows.
-If an installation didn't finish, choose the option Home offers to finish it.
-If Atlas is installed, choose **Reinstall Atlas** to put the folder back; **Keep my choices** keeps your settings.
-If that doesn't help, [report the problem](/docs/faq/report-a-problem/).
+**If Windows can't find the folder**, open Atlas Manager.
+If Home shows **Finish installing Atlas**, choose it.
+Otherwise, choose **Reinstall Atlas**, then **Keep my choices**.
+After the restart, check that <CodeInline text="%windir%\AtlasDesktop" /> opens.
+If it's still missing, [report the problem](/docs/faq/report-a-problem/).
 
 ### What's in the Atlas folder?
 
-The Atlas folder contains launchers that turn Windows features and Atlas settings on or off, shortcuts to Windows Settings pages, driver options and troubleshooting tools.
+The Atlas folder contains launchers that turn Windows features and Atlas settings on or off.
+It also has shortcuts to Windows Settings pages, driver options and troubleshooting tools.
 See the [Atlas folder overview](/docs/atlas-configuration/atlas-folder/).
 
 ## Drivers
 
 ### Do I need to install drivers myself?
 
-It depends on what you chose for **How should drivers be installed?** in Atlas Manager:
-
-- **Get drivers through Windows Update:** Windows installs drivers for you.
-- **Install drivers myself:** install drivers from your PC, motherboard or device maker.
-
+Only if you chose **Install drivers myself** in Atlas Manager.
+With **Get drivers through Windows Update**, Windows installs drivers for you.
 See the [drivers guide](/docs/essential-setup/drivers/).
 
 ### Which drivers do I need?
 
-Most PCs need drivers for:
-
-- Graphics (GPU)
-- Network and Wi-Fi
-- Audio
-- Bluetooth, if you use it
-- Chipset
+Most PCs need graphics, network, audio and chipset drivers, plus Bluetooth if you use it.
+See [which drivers you need](/docs/essential-setup/drivers/#drivers-to-install).
 
 ## Configuration
 
@@ -74,11 +63,8 @@ If you turned it off:
 
 ### How do I get drivers from Windows Update?
 
-1. Open the Atlas folder.
-2. Go to <CodeInline text="2. Drivers" /><IconArrow /><CodeInline text="Drivers from Windows Update" />.
-3. Run <CodeInline text="Enable Drivers from Windows Update.reg" />.
-4. Restart your PC, then check for updates in Windows Update.
-
+In the Atlas folder, go to <CodeInline text="2. Drivers" /><IconArrow /><CodeInline text="Drivers from Windows Update" /> and run <CodeInline text="Enable Drivers from Windows Update.reg" />.
+Restart your PC, then check for updates in Windows Update.
 See [driver updates](/docs/atlas-configuration/settings/#driver-updates).
 
 ### How do I restore Windows visual effects?

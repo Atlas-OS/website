@@ -5,16 +5,11 @@ description: Fix iTunes not recognising Apple devices.
 order: 32
 ---
 
-import Callout from '@/components/docs/Callout.astro';
 import CodeInline from '@/components/docs/CodeInline.astro';
 
 If iTunes doesn't recognise your Apple device, the Apple USB driver is usually missing.
 This is most likely if you chose **Install drivers myself** when you installed Atlas.
-
-<Callout type="tip" title="Let Windows Update install drivers">
-  If many devices are missing drivers, you can let Windows Update install them.
-  See [Switch to automatic installation](/docs/essential-setup/drivers/#switch-to-automatic-installation) and [driver updates](/docs/atlas-configuration/settings/#driver-updates).
-</Callout>
+To let Windows install this and other missing drivers instead, follow [Driver updates](/docs/atlas-configuration/settings/#driver-updates).
 
 ## Install the Apple USB driver
 
@@ -22,9 +17,9 @@ This is most likely if you chose **Install drivers myself** when you installed A
    Choose the driver whose version starts with a three-digit number.
 2. Extract the downloaded file with File Explorer or 7-Zip.
 3. In the extracted folder, right-click the <CodeInline text=".inf" /> file and select **Install**.
-4. Reconnect your Apple device.
+4. Reconnect and unlock your Apple device, and choose **Trust** if it asks.
 
-## Next steps
+iTunes then shows the device.
+If it doesn't, restart your PC and try again, then [report the problem](/docs/faq/report-a-problem/).
 
-- **[Post-install FAQ](/docs/faq/post-install/):** more questions after installation.
-- **[Drivers guide](/docs/essential-setup/drivers/):** install other drivers.
+See the [drivers guide](/docs/essential-setup/drivers/) for other drivers.

@@ -1,16 +1,17 @@
 ---
 title: "Installation FAQ"
-metaDescription: "Answers about installing Atlas with Atlas Manager: requirements, Windows updates, restarts, Windows Security, failed installations and what Atlas removes."
+metaDescription: "Answers about installing Atlas with Atlas Manager: requirements, Atlas ISOs, Windows updates, restarts, Windows Security, failed installations and what Atlas removes."
 description: Installation questions and recovery steps.
 order: 27
 ---
 
-Answers to common questions about installing Atlas with Atlas Manager.
+Atlas Manager installs Atlas on a fresh installation of a supported Windows 11 edition.
+When a step fails, its message says what happened and what to do next.
 
 ## What do I need before installing?
 
-A supported release and edition of Windows 11, freshly installed, an administrator account with UAC on, a backup, an internet connection and a power supply.
-See [Before you install](/docs/install/requirements/) for the full list.
+A fresh installation of a supported Windows 11 edition, such as Pro, and an administrator account.
+[Before you install](/docs/install/requirements/) lists the rest, including the antivirus and internet connection checks.
 
 ## Who is Atlas designed for?
 
@@ -29,20 +30,22 @@ Atlas Manager replaces them.
 Releases before Atlas 0.6 came as an Atlas Playbook file (`.apbx`) that you ran with AME Wizard.
 If a guide or video tells you to download either, it's for an older release, so follow [Install Atlas](/docs/install/) instead.
 
-If you installed an older release with AME Wizard, Atlas Manager may be able to update it without reinstalling Windows.
-[Before updating](/docs/upgrade/requirements/) explains which versions can update.
+If you installed Atlas with AME Wizard, Atlas Manager can update some of those releases without reinstalling Windows.
+[Before updating](/docs/upgrade/requirements/) says which.
 
 ## Can I install on a virtual machine?
 
 Yes.
 Use a supported Windows installation and follow the same steps as on a physical PC.
-A virtual machine is useful for trying Atlas and testing an Atlas ISO, but it doesn't tell you how Atlas performs or which drivers work on your hardware.
+A virtual machine is useful for trying Atlas or testing an Atlas ISO.
+It doesn't show how Atlas performs or which drivers work on your hardware.
 
 ## Where is the Atlas ISO file?
 
 Atlas doesn't distribute a ready-made Windows ISO.
-You can [create one with Atlas Manager](/docs/install/iso/) from Microsoft's Windows 11 ISO.
-See [Where is the Atlas ISO file?](/docs/faq/atlas-iso-files/)
+[Create an Atlas ISO](/docs/install/iso/) with Atlas Manager from Microsoft's Windows 11 ISO, which Atlas Manager can download for you.
+Atlas isn't preinstalled in the ISO.
+It installs after Windows setup and your first sign-in.
 
 ## What's the password for the account an Atlas ISO creates?
 
@@ -52,10 +55,10 @@ See [Set a password at first sign-in](/docs/install/iso/#set-a-password-at-first
 
 ## How long does installation take?
 
-Allow time for Windows updates, Store app updates and any restarts, as well as Atlas itself.
-The total depends on your hardware, your connection and how many updates Windows needs.
-Atlas Manager's **Install** step shows an estimate for Atlas itself.
-A stage without a percentage may still be working.
+Atlas itself usually takes about 15 minutes, then your PC restarts.
+The **Install** step shows this estimate.
+Windows and Microsoft Store updates on the **Get ready** page come first and can take much longer on a PC that's behind on updates.
+A stage without a percentage can still be working.
 
 ## What if Windows Update fails?
 
@@ -80,27 +83,13 @@ If Windows keeps asking for the same restart, check Windows Update for unfinishe
 
 ## Atlas Manager didn't open after restarting
 
-Open Atlas Manager yourself and choose **Continue setup** on Home.
-It carries on updating Windows where it stopped.
-
-Use the same Windows account you started with.
-If Atlas Manager can't continue, [report the problem](/docs/faq/report-a-problem/) before you clear its data.
+Open Atlas Manager yourself from the same Windows account and choose **Continue setup** on Home.
+It carries on where it stopped; see [Get ready](/docs/install/manager/#1-get-ready).
 
 ## Why does Atlas Manager ask me to turn off protection?
 
-Microsoft Defender can block the changes Atlas makes.
-The **Windows Security** step asks you to turn off four protection switches for the installation only.
-Your choice to keep or remove Microsoft Defender afterwards is separate.
-
-If you stop setup, turn the switches back on; Home reminds you which are still off.
-After installing, check that Windows Security matches the choices you made.
-
-## What if I get a BitLocker error?
-
-Keep your recovery key available before you reinstall Windows.
-If Windows setup asks you to suspend BitLocker, return to Windows and manage the drive in **Control Panel** > **BitLocker Drive Encryption**.
-Resume protection after the operation that needed it.
-Don't turn off encryption to fix an unrelated Atlas error.
+Microsoft Defender can block the changes Atlas makes, so you turn off four protection switches for the installation only.
+If you keep Microsoft Defender, turn them back on afterwards; see [Windows Security](/docs/install/manager/#3-windows-security).
 
 ## What was removed from Windows?
 
@@ -112,29 +101,20 @@ The exact list comes from Atlas's source:
 - The [install tweaks catalog](https://github.com/Atlas-OS/Atlas/blob/main/docs/catalog/tweaks.md) lists every change Atlas makes during installation.
 - The [toggles catalog](https://github.com/Atlas-OS/Atlas/blob/main/docs/catalog/toggles.md) lists every setting the Atlas folder can change back.
 
-Not every removal can be undone on its own.
 The [configuration guide](/docs/atlas-configuration/) explains the controls in the Atlas folder.
 
 ## Do I need to disconnect from the internet during Windows setup?
 
 No.
 Atlas Manager needs the internet to update Windows and install Atlas.
-To stop Windows Update installing drivers, choose **Change** beside **Drivers** on the **Get ready** page, then **Install drivers myself**, before Windows updates.
-That doesn't remove drivers Windows already installed.
+To stop Windows Update installing drivers, choose **Change** beside **Drivers** on the **Get ready** page, then **Install drivers myself**.
+Do this before Windows updates; drivers it has already installed stay.
 
 ## What if installation fails?
 
-1. Read the message under **Installation didn't finish**.
-   It says whether Atlas had started making changes.
-2. Choose **Send a report**, or export diagnostics, before you retry, clear app data or reinstall Windows.
-   See [Report a problem](/docs/faq/report-a-problem/).
-3. Fix the cause it names, then choose the button it offers, such as **Try again** or **Go to Get ready**.
-   If you opened a saved Atlas package, keep it; finishing the installation needs the same package.
-4. If Atlas Manager closed, open it again.
-   Home offers to finish the installation that stopped.
-5. If you stop here, turn the Windows Security protection switches back on, if they're still available.
-
-If the same error repeats, Atlas Manager says another try is unlikely to help and points you to **Send a report**.
+Read the message under **Installation didn't finish**, then choose the button it offers, such as **Try again** or **Go to Get ready**.
+Before you retry, clear app data or reinstall Windows, choose **Send a report** or [export diagnostics](/docs/faq/report-a-problem/#export-diagnostics).
+See [If installation doesn't finish](/docs/install/manager/#if-installation-doesnt-finish).
 
 ## How do I remove Windows.old?
 
