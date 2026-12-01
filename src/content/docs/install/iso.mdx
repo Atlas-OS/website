@@ -14,17 +14,16 @@ An ISO is a file that contains Windows installation media.
 Atlas Manager adds Atlas to a copy of Microsoft's ISO.
 Mount that copy in Windows to reinstall this PC, or write it to a USB drive to start a PC from it.
 
-Atlas installs on the destination PC after Windows setup and your first sign-in.
+Atlas installs on the destination PC after Windows Setup and your first sign-in.
 That PC still needs an internet connection, Windows and Store updates, and the Windows Security step.
 Creating the ISO doesn't install anything on the PC that makes it, or change your original ISO.
 
 ## What you need
 
-- **A Windows 11 ISO from Microsoft**, for a [supported release](https://github.com/Atlas-OS/Atlas/blob/main/docs/windows-release-policy.md#supported-releases).
+- **A Windows 11 ISO from Microsoft**, for a [supported release](/docs/install/requirements/#windows-release).
   Atlas Manager can download it from Microsoft.
   If you bring your own ISO, use an unmodified Microsoft image for the destination PC (x64 or Arm64).
   It must contain a supported edition, such as Windows 11 Pro.
-- **An Atlas package**: Atlas Manager gets the latest one for you.
 - **Free space on a local NTFS or ReFS drive** for the new ISO and its working files.
   Atlas Manager shows how much it needs on the **Create** step.
 - **Administrator permission.**
@@ -41,14 +40,14 @@ The flow has three steps: **Windows**, **Setup** and **Create**.
 
 1. Answer **Which PC is this ISO for?** with **This PC** or **Another PC**.
    Atlas Manager uses the answer to suggest the language, edition, account name and network drivers.
-2. Under **Windows ISO**, choose **Download from Microsoft**.
-   Atlas Manager saves Windows 11 to your Downloads folder, in the language and architecture shown under the button.
-   To get another language or architecture, choose **Change** first.
-   If you already have a Windows ISO, choose **Choose an ISO file** instead.
-3. Atlas Manager gets the latest Atlas package by itself.
+   To [reinstall this PC from Windows without a USB drive](#reinstall-without-a-usb-drive), choose **This PC** and keep the edition, language and architecture it suggests.
+2. Under **Windows ISO**, choose **Choose an ISO file** if you already have a Windows ISO.
+   Otherwise, check the language and architecture under **Download from Microsoft**, choose **Change** to pick others, then choose **Download from Microsoft**.
+   Atlas Manager saves Windows 11 to your Downloads folder.
+3. Atlas Manager gets the latest Atlas package.
    To use a saved package, choose **Change** beside it.
 
-Atlas Manager checks the ISO and the package by itself.
+Atlas Manager then checks the ISO and the package.
 When the check passes, choose **Continue**.
 If it finds a problem, the message names it and offers the fix, such as **Download from Microsoft**.
 
@@ -79,7 +78,7 @@ To fix it, choose **Download from Microsoft**, or choose **Choose an ISO file** 
 
 ## 2. Setup
 
-The **Setup** step sets up Windows on the destination PC, and when you make your Atlas choices.
+On the **Setup** step, choose how Windows sets up the destination PC and when you make your Atlas choices.
 
 - **Windows edition**: for **This PC**, the edition this PC has, if the ISO includes it; otherwise Windows Setup asks.
   Choose **Change** to pick another.
@@ -89,7 +88,7 @@ The **Setup** step sets up Windows on the destination PC, and when you make your
 - **Drivers**: for **This PC**, **Include this PC's Wi-Fi and Ethernet drivers** is selected, so Windows can go online straight after it's reinstalled.
   Your Wi-Fi password isn't copied, so you reconnect after reinstalling.
   For another PC, keep its network driver on separate storage in case Windows can't connect.
-- **How should drivers be installed?**: **Get drivers through Windows Update (recommended)**, **Install drivers myself**, or **Choose after sign-in** to decide on the destination PC.
+- **How should drivers be installed?**: **Get drivers through Windows Update (recommended)**, **Install drivers myself** or **Choose after sign-in** to decide on the destination PC.
 
 Then answer **When do you want to make your Atlas choices?**
 
@@ -99,12 +98,12 @@ Then answer **When do you want to make your Atlas choices?**
 | **Now** | You make your choices here and Atlas Manager saves them in the ISO. After you sign in, it updates Windows, then you install Atlas with these choices. |
 | **Now**, with **Finish before the desktop opens** selected | Your choices are saved in the ISO. After you sign in, Atlas Manager finishes updates and installation full-screen, before the Windows desktop opens. |
 
-With **Now**, you answer the [same questions as in a normal installation](/docs/install/manager/#4-your-choices) here.
+With **Now**, you answer the [same questions as in a normal installation](/docs/install/manager/#2-your-choices) here.
 An older Atlas package may only offer **After sign-in**.
 
 **Finish before the desktop opens** still needs your attention: it asks for administrator permission, a network connection and the Windows Security step.
-Settings, Windows Security and Store apps work behind it.
-**Continue in Windows** lets you leave it whenever no update, installation, media job or restart countdown is running.
+You can still open Settings, Windows Security and Microsoft Store while it runs.
+**Continue in Windows** leaves it whenever nothing is updating, installing or counting down to a restart.
 
 <ManagerScreenshot
   screen="iso-setup"
@@ -135,8 +134,8 @@ Both paths use the Atlas ISO you created in the previous step.
 
 ### Reinstall without a USB drive
 
-Use this route on a PC that runs an edition Atlas supports.
-When you create the ISO, choose the same Windows edition, architecture and installation language as that PC.
+Use this path on a PC that runs an edition Atlas supports.
+The ISO needs the same Windows edition, architecture and installation language as that PC, which **This PC** on the [Windows step](#1-windows) suggests.
 Check the [installation requirements](/docs/install/requirements/).
 
 <Callout type="danger" title="Back up your files first">
@@ -163,7 +162,7 @@ After Windows Setup finishes, [finish installing Atlas](#5-finish-installing-atl
 
 If Setup creates `Windows.old`, open your Windows drive in File Explorer and go to `Windows.old\Users`.
 Open the folder for your old account and copy any files you need to your new account or your backup drive.
-Windows removes most of these files after 10 days. [Microsoft's file recovery instructions](https://support.microsoft.com/en-us/windows/deployment/install-upgrade/retrieve-files-from-the-windows-old-folder-after-a-windows-upgrade)
+Windows removes most of these files after 10 days; see [Microsoft's file recovery instructions](https://support.microsoft.com/en-us/windows/deployment/install-upgrade/retrieve-files-from-the-windows-old-folder-after-a-windows-upgrade).
 
 ### Install from a USB drive
 
@@ -210,10 +209,10 @@ After Windows Setup finishes, sign in to the local account and [set its password
 Connect to the internet.
 If Windows can't find your network adapter, install the network driver you saved.
 
-When Atlas Manager opens, follow the [installation guide from Get ready](/docs/install/manager/#3-get-ready).
-If the app doesn't open on its own, [download and open Atlas Manager](/docs/install/manager/#2-open-atlas-manager) and make your choices during setup.
+When Atlas Manager opens, follow the [installation guide from Get ready](/docs/install/manager/#1-get-ready).
+If the app doesn't open on its own, [download and open Atlas Manager](/docs/install/manager/#open-atlas-manager) and make your choices during setup.
 With **Finish before the desktop opens**, Atlas Manager skips the **Your choices** step and uses the choices saved in the ISO.
-Restart when installation finishes, then follow [First setup](/docs/install/setup/).
+Your PC restarts when installation finishes; then follow [First setup](/docs/install/setup/).
 
 ### Set a password at first sign-in
 

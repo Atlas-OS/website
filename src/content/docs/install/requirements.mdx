@@ -16,12 +16,11 @@ Atlas Manager checks your PC on the **Get ready** page.
 
 Atlas installs on public releases of Windows 11 that the Atlas package supports.
 Look up your release and build in the [supported releases table](https://github.com/Atlas-OS/Atlas/blob/main/docs/windows-release-policy.md#supported-releases).
+To check your release, press **Win + R**, enter `winver` and read the version and build.
 
 - Insider, Release Preview and other preview builds aren't supported.
-- A build that Microsoft hasn't listed as a public release yet can't take Atlas until it's listed.
+- Atlas installs on a new build once Microsoft lists it as a public release.
 - If your PC has an older Windows 11 release, Atlas Manager can [move Windows to a newer release](/docs/upgrade/windows-release/) before it installs Atlas.
-
-To check your release, press **Win + R**, enter `winver` and read the version and build.
 
 ## Windows edition
 
@@ -30,20 +29,53 @@ Use another edition, such as Pro, Education or Enterprise, that you have a Windo
 
 Atlas doesn't activate Windows or provide a licence.
 Atlas Manager shows whether Windows is activated, but you can install without activation.
-To check your edition, open **Settings** > **System** > **About**.
+To check your edition and activation, open **Settings** > **System** > **Activation**.
 If it shows Windows 11 Home, follow [Fix the Windows Home edition error](/docs/faq/windows-home/).
+
+## Windows 11 hardware
+
+Windows 11 needs TPM 2.0 and UEFI firmware.
+Before Atlas Manager moves Windows to a newer release, its **Windows 11 hardware** check reads both.
+If that check fails, or Windows Setup says your PC doesn't meet the requirements:
+
+- If TPM is turned off in your BIOS or UEFI settings, [turn it on](#turn-on-tpm), then choose **Check again** or start Windows Setup again.
+- If Windows starts in Legacy BIOS mode, back up your files and reinstall Windows from an [Atlas USB drive](/docs/install/iso/#install-from-a-usb-drive), which starts in UEFI mode, with CSM turned off in your BIOS or UEFI settings.
+  System Information (`msinfo32`) shows **BIOS Mode** as **Legacy** or **UEFI**.
+- Windows 11 Setup won't install on a PC without TPM 2.0, so Atlas can't install there.
+
+### Turn on TPM
+
+<Callout type="warning" title="Change only the TPM setting">
+  Changing other BIOS or UEFI settings can make your PC unstable or stop it starting.
+  If you're unsure, check your motherboard or PC maker's documentation.
+</Callout>
+
+1. Restart your PC and press the setup key shown on the startup screen or in your manual, often **Del**, **F2**, **F10**, **F12** or **Esc**.
+2. Find the TPM setting, usually under **Security**, **Advanced**, **Trusted Computing** or **CPU Configuration**.
+   It's called one of these:
+   - **TPM**, **TPM Device** or **TPM State**
+   - **PTT** (Platform Trust Technology) on Intel processors
+   - **fTPM** or **AMD fTPM switch** on AMD processors
+3. Change it from **Disabled** to **Enabled**, **On**, **Available** or **Firmware TPM**.
+4. Save your changes and exit, often with **F10**.
+5. If Windows is installed, press **Win + R** and enter `tpm.msc`.
+   It should say that the TPM is ready for use, with specification version 2.0.
+
+Then choose **Check again** in Atlas Manager, or start Windows Setup again.
 
 ## Start with fresh Windows
 
 Install Atlas on a fresh installation of Windows from Microsoft's installation media, before you restore your apps and files.
-If Windows on your PC was installed a week or more ago, or already has several apps, Home recommends reinstalling Windows with an Atlas ISO.
+To remove Atlas later, you reinstall Windows; see [Reverting Atlas](/docs/faq/reverting/).
+
+For a first install, we recommend [creating an Atlas ISO](/docs/install/iso/).
+Windows Setup runs first, and Atlas Manager guides you through installing Atlas after sign-in.
+
+If Windows on your PC was installed a week or more ago, or has three or more desktop apps, Home recommends reinstalling Windows with an Atlas ISO.
 **Install Atlas** then asks **Install Atlas on this PC?** before it starts.
-
-If you see this question, back up your files and reinstall Windows first.
-Installing on a used PC is unsupported.
+If you see this question, choose **Cancel**, back up your files and reinstall Windows with an Atlas ISO.
+Atlas doesn't support installing on a used PC.
 Existing apps and settings may stop working, and Atlas removes OneDrive, so files in it stop syncing.
-
-For a first install, we recommend [creating an Atlas ISO](/docs/install/iso/). Windows setup runs first, and Atlas Manager guides you through installing Atlas after sign-in.
 
 If Atlas is already installed, you don't need to reinstall Windows to get a newer release.
 Follow [Before updating](/docs/upgrade/requirements/) instead.
@@ -52,7 +84,6 @@ Follow [Before updating](/docs/upgrade/requirements/) instead.
   Reinstalling Windows can erase your files, apps and settings.
   Copy important files to separate storage and check that you can open the backup.
   Save any drive encryption recovery keys and the network driver for your PC.
-  Removing Atlas later also means reinstalling Windows.
 </Callout>
 
 ## Your account
@@ -78,7 +109,7 @@ Follow [Before updating](/docs/upgrade/requirements/) instead.
 
 ## What Atlas Manager checks
 
-**Check your PC**, on the **Get ready** page, runs these checks by itself.
+**Check your PC**, on the **Get ready** page, runs these checks.
 A check that needs attention says what to do, and offers the Windows setting that fixes it where there is one.
 
 | Check | What it needs |
@@ -86,20 +117,21 @@ A check that needs attention says what to do, and offers the Windows setting tha
 | **Permission to install** | Atlas Manager runs with administrator permission. |
 | **User account** | UAC is on, and the account isn't the built-in Administrator or a work or school account. |
 | **Windows compatibility** | A supported edition and public release of Windows 11. |
-| **Windows updates** | No updates waiting to install; Atlas Manager installs them for you. |
-| **Pending restart** | No restart waiting to finish earlier changes; Atlas Manager restarts for you. |
+| **Windows updates** | Nothing from you: Atlas Manager installs waiting updates itself. |
+| **Pending restart** | Nothing from you: Atlas Manager restarts the PC itself. |
 | **Other antivirus software** | No antivirus apps other than Microsoft Defender. |
 | **Internet connection** | A working connection. |
 | **Power supply** | The PC is plugged in. |
 | **Windows activation** | Shown for your information; it doesn't stop installation. |
 
-When Atlas Manager [moves Windows to a newer release](/docs/upgrade/windows-release/), three more checks say whether the move can work, before anything starts.
+When Atlas Manager [moves Windows to a newer release](/docs/upgrade/windows-release/), three more checks run before anything starts.
+If one fails, [When Atlas Manager can't move Windows](/docs/upgrade/windows-release/#when-atlas-manager-cant-move-windows) says what to do.
 
-| Check | What it needs | If it fails |
-| --- | --- | --- |
-| **Windows 11 hardware** | TPM 2.0 and UEFI firmware, where Windows lets Atlas Manager read them. | **Create an Atlas ISO** to reinstall Windows. |
-| **Free space** | At least 6 GiB free on the Windows drive. | **Open Storage settings** to free up space; Atlas Manager checks again by itself. |
-| **Where updates come from** | Windows Update, not an organisation's update server. | Ask your organisation, or **Create an Atlas ISO** to reinstall Windows. |
+| Check | What it needs |
+| --- | --- |
+| **Windows 11 hardware** | TPM 2.0 and UEFI firmware, where Windows lets Atlas Manager read them; see [Windows 11 hardware](#windows-11-hardware). |
+| **Free space** | At least 6 GiB free on the Windows drive. |
+| **Where updates come from** | Windows Update, not an organisation's update server. |
 
 Keep Microsoft Defender's protection on while you prepare Windows.
 Atlas Manager tells you which switches to turn off when you reach its **Windows Security** step.

@@ -9,95 +9,92 @@ sidebar:
 
 import Callout from '@/components/docs/Callout.astro';
 
-When an Atlas release needs a newer release of Windows 11 than your PC has, Atlas Manager can install it from Windows Update before it installs Atlas.
-This page explains when that happens, what you do and what to expect.
+Atlas installs only on [supported Windows 11 releases](/docs/install/requirements/#windows-release).
+If your PC has an older release that Windows Update can move, Atlas Manager moves it to a supported one, then installs or updates Atlas.
+From any other release, back up your files and reinstall Windows with an [Atlas ISO](/docs/install/iso/).
 
 ## When Atlas Manager moves Windows
 
-Atlas installs only on the Windows releases listed in the [supported releases table](https://github.com/Atlas-OS/Atlas/blob/main/docs/windows-release-policy.md#supported-releases).
+The first card on the **Get ready** page names the Windows 11 release Atlas Manager offers.
 
 - **Your release isn't supported.**
-  **Check your PC** says which Windows release this version of Atlas needs, and the Windows card says that Atlas updates Windows first.
-  The move is required to install or update Atlas.
-- **A newer release is recommended.**
-  If your release is supported but a newer one gets security updates for longer, Atlas Manager recommends moving.
-  You can choose to stay on your release.
-
-When the move is part of an Atlas update, Home shows the update in two parts: first Windows, then Atlas.
+  The card says that Atlas updates Windows first.
+  You can't install or update Atlas until Windows has moved.
+- **Your release is supported, but a newer one gets security updates for longer.**
+  The card recommends the newer release, and you can keep yours.
 
 ## What changes
 
-Windows Update installs the new release as a feature update.
-Usually it's a small update that switches on parts of Windows that are already installed, so your files, apps and Atlas's changes stay.
-Your PC restarts at least once more to finish it.
+Windows Update installs the newer release as a feature update.
+Your files and apps stay.
+If the update undoes any of Atlas's changes, Atlas Manager puts them back when it installs Atlas; see [If Windows reinstalls itself](#if-windows-reinstalls-itself).
+Windows then stays on that release.
+**Show details** on the card lists anything the newer release removes, such as older Windows tools.
 
-Afterwards, Windows stays on the new release and doesn't move to a newer one on its own.
-**Show details** on the Windows card in Atlas Manager lists anything the new release leaves out, such as older Windows tools.
+### If Windows reinstalls itself
 
-If Windows reinstalls itself instead, some of Atlas's changes are undone.
-Atlas puts them back when it installs, using the choices you made before.
-See [If Windows reinstalled itself](/docs/upgrade/upgrade/#if-windows-reinstalled-itself).
+Windows Update sometimes reinstalls Windows instead of switching the newer release on, which undoes some of Atlas's changes.
+The Windows card on **Get ready** then says the new release reset some of Atlas's changes.
+When Atlas Manager installs Atlas, it uses the choices you made before, and **Your choices** asks only for a choice it has no record of.
+To change your choices afterwards, choose **Reinstall Atlas** on Home, then **Choose again**.
 
 ## Move Windows with Atlas Manager
 
-Start the installation or update.
-The **Windows 11, version** card comes first on **Get ready**.
-Before anything starts, **Check your PC** checks what the move needs: the PC's hardware, free space and where it gets updates.
-See [What Atlas Manager checks](/docs/install/requirements/#what-atlas-manager-checks).
+1. On Home, choose **Install Atlas** or **Update to Atlas &lt;version&gt;**.
+   The Windows card is first on **Get ready**.
+2. If moving is optional, choose the release marked **(recommended)**, or keep yours.
+3. Save your work, then choose **Accept and update**.
+   Choosing it accepts the Microsoft Software License Terms.
+   To read them first, choose **Read the licence terms**.
 
-1. Where moving is optional, choose **Update to Windows 11, version** followed by the new release, which is recommended, or **Keep Windows 11, version** followed by yours.
-2. Save your work, then choose **Accept and update**.
-   Updating means you accept the Microsoft Software License Terms, which **Read the licence terms** opens.
-
-Atlas Manager does the rest by itself.
-It installs the updates Windows is waiting for, then the new release, and restarts your PC after a 60-second countdown.
+Atlas Manager installs the updates Windows is waiting for, then the newer release.
+It restarts your PC after a 60-second countdown.
 After you sign in, it finishes updating Windows and Microsoft Store apps, then moves on to **Your choices**.
+
+If Windows Update is turned off, paused or delayed, Atlas Manager turns it on while it moves Windows; see [Windows Update settings](/docs/install/manager/#windows-update-settings).
 
 ### Waiting for Windows Update
 
-Windows Update usually offers the new release within minutes, but can take up to two hours.
-While Atlas Manager stays open, it looks again every 10 minutes and carries on by itself as soon as the release is offered.
-You can keep using your PC meanwhile.
+Windows Update usually offers the newer release within minutes, but it can take up to two hours.
+While Atlas Manager is open, it checks again every 10 minutes and carries on by itself when the release is offered.
+You can use your PC while it waits.
 
-If nothing is offered within two hours, Atlas Manager stops waiting and puts your Windows Update settings back.
+After two hours without an offer, Atlas Manager stops waiting and puts your Windows Update settings back.
 Try again later, or back up your files and reinstall Windows with an [Atlas ISO](/docs/install/iso/).
 
-## Windows Update settings
+## Stop before Windows moves
 
-If Windows Update is turned off, paused or set to delay monthly updates, Atlas Manager turns it on for the move and says which settings it changes.
-When Atlas is installed, those settings go back as they were, or as you chose them in Atlas.
+<span id="windows-update-settings" />
 
-To stop before Windows moves, choose **Stop updating** on the Windows card and confirm.
-Where moving is optional, choosing **Keep Windows 11, version** followed by yours stops it too.
+To stop, choose **Stop updating** on the card and confirm.
+If moving is optional, choosing to keep your release stops it too.
 Atlas Manager puts back the Windows Update settings it changed, and updates Windows already installed stay installed.
-If you close Atlas Manager while settings are changed, it offers **Put back and close**.
-
-Until Atlas is installed, Home shows that Windows Update settings are changed for the Atlas update.
-Choose **Continue update** to carry on, or **Put back settings** to undo the change.
 
 ## When Atlas Manager can't move Windows
 
-Atlas Manager tells you why and what to do.
-The most common reasons are:
+Atlas Manager says why and what to do.
 
 | Reason | What to do |
 | --- | --- |
-| The edition is Home, LTSC or Server. | Atlas can't install on these editions. |
+| The edition is Home, LTSC or Server. | [Change to a supported edition](/docs/faq/windows-home/), such as Pro. |
 | Windows Update can't move your release to a supported one. | Back up your files and reinstall Windows with an [Atlas ISO](/docs/install/iso/). |
-| The PC doesn't meet the Windows 11 hardware requirements, such as TPM 2.0 or UEFI firmware. | Windows Update won't offer the new release, so reinstall Windows with an Atlas ISO. |
+| Atlas Manager can't find TPM 2.0 or UEFI firmware, which Windows 11 requires. | [Turn on TPM](/docs/install/requirements/#turn-on-tpm) if it's off, or [reinstall from an Atlas USB drive](/docs/install/requirements/#windows-11-hardware) if Windows starts in Legacy BIOS mode; without TPM 2.0, Atlas can't install. |
 | The PC gets updates from an organisation's update server. | Ask whoever manages the PC, or reinstall Windows with an Atlas ISO. |
 | There isn't enough free space on the Windows drive. | Choose **Open Storage settings** and free up the space Atlas Manager names; it carries on by itself. |
+| A service Windows Update needs is turned off. | Choose **Open Services**, set the service Atlas Manager names to **Manual**, then choose **Try again**. |
 | Windows reports damage to its component store that it can't repair. | Back up your files and reinstall Windows with an Atlas ISO. |
-| The new release is hidden in Windows Update. | Show it again with the tool you used to hide it, then choose **Try again**. |
+| The newer release is hidden in Windows Update. | Show it again with the tool you used to hide it, then choose **Try again**. |
 | Windows went back to your old release during the restart. | Your files and apps are fine; choose **Try again**, or **Send a report**. |
 
 For anything else, choose **Send a report**, or see [Report a problem](/docs/faq/report-a-problem/).
 
-## Undo the move
+## Go back to your old release
 
-To undo it, uninstall the update from **Update history** in Windows Update.
-If Windows reinstalled itself to move, choose **Go back** under **Recovery** in **System** settings instead, within 10 days.
+<span id="undo-the-move" />
 
-<Callout type="warning" title="Don't undo a required move">
-  If the new Atlas release doesn't support your old Windows release, don't undo the move once Atlas is installed.
+<Callout type="warning" title="Before you go back">
+  If Atlas doesn't support your old release, don't go back to it after Atlas is installed.
 </Callout>
+
+Uninstall the feature update from **Update history** in Windows Update.
+If Windows reinstalled itself instead, choose **Go back** under **Recovery** in **System** settings, within 10 days.

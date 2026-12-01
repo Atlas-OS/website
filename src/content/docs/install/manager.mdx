@@ -17,27 +17,32 @@ Atlas Manager installs Atlas in four steps: **Get ready**, **Your choices**, **W
 It checks your PC and updates Windows by itself.
 You answer a few questions, turn off four Windows Security switches and start the installation.
 
-## 1. Start from a fresh installation of Windows
+## Start from a fresh installation of Windows
 
-For a first install, we recommend [creating an Atlas ISO](/docs/install/iso/).
-If you're installing Windows separately, back up your files and save the network driver for your PC.
+<span id="1-start-from-a-fresh-installation-of-windows" />
+
+If you're reinstalling Windows with an [Atlas ISO](/docs/install/iso/), follow that guide instead; it brings you back to [Get ready](#1-get-ready).
+To install Windows separately, back up your files and save the network driver for your PC.
 Then install a supported edition of Windows 11 from Microsoft's installation media, following Microsoft's [clean installation instructions](https://support.microsoft.com/en-us/windows/deployment/install-upgrade/reinstall-windows-with-the-installation-media).
 Check the destination drive carefully before you delete any partitions.
-Finish Windows setup and sign in.
+Finish Windows Setup and sign in.
 
-## 2. Open Atlas Manager
+## Open Atlas Manager
+
+<span id="2-open-atlas-manager" />
 
 Download `AtlasManager.exe` from the [AtlasOS home page](/) or the [latest Atlas release](https://github.com/Atlas-OS/Atlas/releases/latest) and open it.
 Save your work first: apps may close while Windows updates, and your PC restarts during setup.
 On Home, choose **Install Atlas**, then **Yes** when Windows asks whether to let Atlas make changes.
 
-If Windows on your PC has been in use for a while, Home recommends reinstalling it with an Atlas ISO.
-**Install Atlas** then asks **Install Atlas on this PC?**, because apps and settings you already have may stop working and Atlas removes OneDrive.
-Back up your files before you choose **Install anyway**.
+If **Install Atlas** asks **Install Atlas on this PC?**, choose **Cancel**, back up your files and [reinstall Windows with an Atlas ISO](/docs/install/iso/).
+Atlas Manager asks this when Windows on your PC has been in use; see [Start with fresh Windows](/docs/install/requirements/#start-with-fresh-windows).
 
-## 3. Get ready
+## 1. Get ready
 
-**Get ready** checks your PC, downloads Atlas, and installs Windows and Microsoft Store updates by itself.
+<span id="3-get-ready" />
+
+**Get ready** checks your PC, downloads Atlas and installs Windows and Microsoft Store updates by itself.
 When everything is done, it moves on to **Your choices**.
 
 <ManagerScreenshot
@@ -49,12 +54,13 @@ When everything is done, it moves on to **Your choices**.
 Get ready needs you only in these cases:
 
 - **A check needs attention.**
-  The check says what's wrong and offers the Windows setting that fixes it, such as **Open installed apps** for other antivirus software.
+  The check says what's wrong and offers the Windows setting that fixes it, such as **Open Installed apps** for other antivirus software.
   Fix it, then choose **Check again**.
   See [what Atlas Manager checks](/docs/install/requirements/#what-atlas-manager-checks).
 - **Your PC needs to restart.**
   Atlas Manager counts down 60 seconds, then restarts.
   To save your work first, choose **Restart later**, then **Restart now** when you're ready.
+  If you turned off **Restart automatically after installing and updating** in Atlas Manager's **Settings**, nothing counts down; choose **Restart now** when you're ready.
   After you sign in, Atlas Manager opens again and carries on.
 - **Windows needs a newer release.**
   A card at the top of the page asks you to accept Microsoft's licence terms with **Accept and update**.
@@ -63,14 +69,21 @@ Get ready needs you only in these cases:
 Optional preview updates and feature updates aren't installed, unless Windows moves to a newer release.
 To pause, choose **Stop updating**; Atlas Manager stops after the current step and waits until you choose **Resume updates**.
 
-With **Restart automatically after installing and updating** turned off in **Settings**, nothing counts down: choose **Restart now** when you're ready.
-
 <Callout type="tip" title="Atlas Manager didn't open after the restart?">
   Open Atlas Manager yourself and choose **Continue setup** on Home.
   It carries on where it stopped.
   If updates failed, read the message under **Windows and Microsoft Store updates**, fix the cause, then choose **Try again**.
   See [What if Windows Update fails?](/docs/faq/installation/#what-if-windows-update-fails)
 </Callout>
+
+### Windows Update settings
+
+If Windows Update is turned off, paused or set to delay monthly updates, Atlas Manager turns it on while it updates Windows, and a bar names each setting it changes.
+Once Atlas is installed, those settings go back as they were, or as you chose them in Atlas.
+If you stop before then, Atlas Manager puts them back.
+
+If you close Atlas Manager while those settings are changed, it offers **Put back and close**.
+Until Atlas is installed, Home offers **Put back settings** to undo the change, and **Continue update** to carry on an update.
 
 ### Drivers
 
@@ -84,7 +97,9 @@ To change it, choose **Change**:
 Changing it after Windows has updated runs the updates again.
 You can switch later from the Atlas folder; see [driver updates](/docs/atlas-configuration/settings/#driver-updates).
 
-## 4. Your choices
+## 2. Your choices
+
+<span id="4-your-choices" />
 
 **Your choices** asks every question on one page.
 The recommended answers are already selected, and each other answer says what it changes.
@@ -119,7 +134,9 @@ These pages explain each choice and how to change it later:
 To get Microsoft Edge back, run `Install or Remove Edge.cmd` in the Atlas folder's `1. Software` folder.
 Snipping Tool can be installed again from Microsoft Store.
 
-## 5. Windows Security
+## 3. Windows Security
+
+<span id="5-windows-security" />
 
 Microsoft Defender can block the changes Atlas makes, so you turn off four protection switches for the installation.
 This is separate from your choice to keep or remove Microsoft Defender afterwards.
@@ -137,17 +154,20 @@ If you keep Microsoft Defender, turn the switches back on after installation fin
 If you stop before installing, turn them back on straight away.
 Home shows which switches are still off.
 
-## 6. Install and restart
+## 4. Install and restart
+
+<span id="6-install-and-restart" />
 
 The **Install** step shows **Ready to install**, with your choices, each with **Change**, and how long installing usually takes.
-**Show details** lists the Atlas package, your Windows version, activation, what Atlas turns off whichever Defender answer you chose, and the installation command.
+Whichever Defender answer you chose, Atlas turns off Smart App Control, Enhanced Phishing Protection and Find my device.
+**Show details** lists them with the Atlas package, your Windows version, activation and the installation command.
 
 Save your work and close your apps, then choose **Install Atlas**.
 Atlas Manager checks your PC and the protection switches one last time, then installs.
 Keep your PC on and plugged in.
 If you close the window, installation keeps running; open Atlas Manager again to see the result.
 
-When installation finishes, your PC restarts after a short countdown.
+When installation finishes, your PC restarts after 10 seconds, or 60 if Atlas Manager is in the background.
 To save your work first, choose **Restart later**, then **Restart now** when you're ready.
 To restart yourself after this installation, clear **Restart automatically when installation finishes** before you choose **Install Atlas**.
 
@@ -159,12 +179,10 @@ Continue with [First setup](/docs/install/setup/).
 Read the message on the **Install** step.
 It says what happened and offers the next step, such as **Try again** or **Go to Get ready**.
 
-- If the cause is unexpected, or it stops again, choose **Send a report**, or export diagnostics before you retry or reinstall Windows.
+- If the message offers no fix, or installation stops again, choose **Send a report** or **Export diagnostics** before you try again.
   See [Report a problem](/docs/faq/report-a-problem/).
-- If you stop here, turn the protection switches back on in Windows Security, if they're still available.
+- If you stop here and Microsoft Defender is still on the PC, turn the protection switches back on in Windows Security.
 
 If the app closed, open it again.
 Home offers to finish the installation that stopped, which continues with the same choices.
 Don't start a second installation alongside it.
-
-See [What if installation fails?](/docs/faq/installation/#what-if-installation-fails) for more help.

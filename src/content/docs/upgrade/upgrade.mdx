@@ -9,25 +9,30 @@ import Callout from '@/components/docs/Callout.astro';
 
 Before starting, [check whether you can update](/docs/upgrade/requirements/) and back up your files.
 
-## 1. Start the update
+## Start the update
 
-1. Open Atlas Manager and choose **Yes** when Windows asks for permission.
-2. On Home, read **What's new in Atlas** for the release on offer, or choose **View release notes on GitHub**.
+<span id="1-start-the-update" />
+
+1. Open Atlas Manager.
+2. On Home, read **What's new in Atlas &lt;version&gt;** for the release on offer, or choose **View release notes on GitHub**.
    If Atlas Manager couldn't check for updates, choose **Try again**.
-3. Choose the **Update to Atlas** button.
+3. Choose **Update to Atlas &lt;version&gt;**, then **Yes** when Windows asks whether to let Atlas make changes.
 
 If the update also moves Windows to a newer release, Home says the update has two parts: Windows first, then Atlas.
 See [Move Windows to a newer release](/docs/upgrade/windows-release/).
 
-## 2. Get ready
+## 1. Get ready
 
-**Get ready** works as it does for a first installation.
-It checks your PC, downloads the new release and updates Windows and Store apps by itself, restarting your PC when updates need it.
-Fix anything a check asks you to, and it moves on to **Your choices** when it's done.
+<span id="2-get-ready" />
 
-See [Get ready](/docs/install/manager/#3-get-ready) in the installation guide for details.
+**Get ready** works as it does for a [first installation](/docs/install/manager/#1-get-ready).
+It checks your PC, downloads the new release and updates Windows and Store apps, then moves on to **Your choices**.
+If you turned Windows Update off, paused it or delayed updates, Atlas Manager turns it on while it updates.
+Your settings go back once Atlas is installed; see [Windows Update settings](/docs/install/manager/#windows-update-settings).
 
-## 3. Keep my choices or Choose again
+## 2. Keep my choices or Choose again
+
+<span id="3-keep-my-choices-or-choose-again" />
 
 The first screen of **Your choices** asks how you want to update.
 Under **Your choices on this PC now**, check which settings Atlas Manager found.
@@ -43,18 +48,28 @@ With **Choose again**, your apps, files, Start menu, taskbar and theme stay as t
 Some answers are fixed, because an update can't undo them:
 
 - If Microsoft Edge is already removed, **Remove Microsoft Edge** stays selected.
-  To install Edge again, run `Install or Remove Edge.cmd` in the Atlas folder.
+  To install Edge again, run `Install or Remove Edge.cmd` in the Atlas folder's `1. Software` folder.
 - An app Atlas installed, such as Atlas Toolbox or a browser, stays selected.
   Atlas doesn't uninstall apps; remove them from **Installed apps** in Windows Settings.
   You can still choose another browser, which Atlas installs beside the first.
 
 If Atlas's record of your last installation doesn't match your PC, the screen says which choices differ and goes by what your PC has.
 
-## 4. Windows Security and Install
+<span id="if-windows-reinstalled-itself" />
 
-Turn off the four protection switches when Atlas Manager asks, as in the [installation guide](/docs/install/manager/#5-windows-security).
+If Windows reinstalled itself while it moved to a newer release, Atlas Manager skips this question and puts back the choices you made before.
+See [If Windows reinstalls itself](/docs/upgrade/windows-release/#if-windows-reinstalls-itself).
+
+## 3. Windows Security
+
+<span id="4-windows-security-and-install" />
+
+Turn off the four protection switches when Atlas Manager asks, as in the [installation guide](/docs/install/manager/#3-windows-security).
 Atlas Manager skips this step when there's nothing to turn off.
-On **Install**, the first row of **Ready to install**, **How Atlas updates**, shows your answer.
+
+## 4. Install and restart
+
+On **Install**, **How Atlas updates** at the top of **Ready to install** shows your answer.
 Choose **Install Atlas** and keep your PC on; it restarts when the update finishes.
 
 ## Check the result
@@ -62,39 +77,32 @@ Choose **Install Atlas** and keep your PC on; it restarts when the update finish
 After the restart:
 
 1. Check that Atlas Manager shows the new version, and read anything its completion window lists.
-2. Run `Check Atlas Health.cmd` from the Atlas folder's `9. Troubleshooting` folder.
+2. If you kept Microsoft Defender, turn the four protection switches back on in Windows Security.
+3. Run `Check Atlas Health.cmd` from the Atlas folder's `9. Troubleshooting` folder.
    See [Check Atlas health](/docs/atlas-configuration/troubleshooting/#check-atlas-health).
-3. Check Windows Security, Windows Update, Microsoft Store and the apps you use every day.
-4. Ask anyone else who uses the PC to sign in and check their settings.
+4. Check Windows Update, Microsoft Store and the apps you use every day.
+5. Ask anyone else who uses the PC to sign in and check their settings.
 
 If the completion window says **Microsoft Defender is still removed**, you chose to keep Defender but an earlier update didn't bring it back.
-Update or reinstall Atlas and select **Choose again**, or follow [Defender](/docs/atlas-configuration/security/#defender) to bring it back from the Atlas folder.
+Choose **Reinstall Atlas** on Home, then **Choose again**, or follow [Defender](/docs/atlas-configuration/security/#defender) to bring it back from the Atlas folder.
 
 ## Reinstall the same version
 
 To apply the installed release again, for example to get fixes in a newer build of the same version, choose **Reinstall Atlas** on Home.
-Your choices then asks **How do you want to reinstall Atlas**, with the same two answers.
+**Your choices** then asks **How do you want to reinstall Atlas &lt;version&gt;?**, with the same two answers.
 A reinstall applies Atlas's settings again, and other accounts get the changes at their next sign-in.
 
 ## Finish an installation that stopped
 
-If an update stopped before it finished, Home offers **Finish installing Atlas**.
-It continues the way it began, with the same choices, so you can't change them until it's done.
+If an update stopped before it finished, Home offers **Finish installing Atlas &lt;version&gt;**.
+It continues the way it began.
+You can still change your choices until its main steps start.
 If Atlas Manager asks for the Atlas package, choose **Open package file** and select the package for the same version.
-
-## If Windows reinstalled itself
-
-Sometimes Windows reinstalls itself while it moves to a newer release, which undoes some of Atlas's changes.
-The Windows card on **Get ready** then says the new release reset some of Atlas's changes, and Atlas puts them back with the choices you made before.
-**Your choices** asks only for a choice Atlas has no record of.
-To change your choices afterwards, choose **Reinstall Atlas**, then select **Choose again**.
 
 ## If the update fails
 
-<Callout type="warning" title="Collect diagnostics before you retry">
+<Callout type="warning" title="If it keeps failing, collect diagnostics first">
   Read the message Atlas Manager shows.
   It says whether changes may already have been made and what to do next.
   If it keeps failing, [send a report or export diagnostics](/docs/faq/report-a-problem/) before you try again or reinstall Windows.
 </Callout>
-
-See [What if installation fails?](/docs/faq/installation/#what-if-installation-fails) for more help.
