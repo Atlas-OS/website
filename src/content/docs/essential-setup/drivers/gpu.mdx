@@ -70,7 +70,8 @@ Most users should install the latest NVIDIA driver from NVIDIA. NVCleanstall is 
 
 ### NVIDIA Control Panel configuration
 
-Open the NVIDIA Control Panel by right-clicking on the desktop and configure:
+Open the NVIDIA Control Panel by right-clicking on the desktop and configure the settings below.
+If it's missing, see [NVIDIA Control Panel is missing](#nvidia-control-panel-is-missing).
 
 <Details summary="3D settings">
 - Anisotropic filtering - Off
@@ -231,6 +232,12 @@ Install Intel graphics drivers from one of these sources:
    - Visit [SDIO website](https://www.glenn.delahoy.com/snappy-driver-installer-origin)
 
 ## Troubleshooting
+
+### NVIDIA Control Panel is missing
+
+The NVIDIA Control Panel needs the NVIDIA Display Container LS service.
+If the Control Panel won't open, or isn't in the desktop's right-click menu, turn the service back on with <CodeInline text="Enable NVIDIA Display Container LS (default).cmd" />.
+[NVIDIA Display Container](/docs/atlas-configuration/advanced/#nvidia-display-container) explains where the file is and what the service does.
 
 ### Driver installation fails
 

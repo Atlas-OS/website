@@ -58,6 +58,25 @@ If it finds a problem, the message names it and offers the fix, such as **Downlo
   caption="Say which PC the ISO is for, then get Windows."
 />
 
+### If the Windows download fails
+
+If Atlas Manager can't download Windows, it says why and offers **Try again**.
+If trying again doesn't help, download the ISO from Microsoft yourself:
+
+1. Choose **Open Microsoft's download page** under the message.
+2. On Microsoft's page, download the Windows 11 disk image (ISO) in the language you want.
+3. In Atlas Manager, choose **Choose an ISO file** and open the ISO you downloaded.
+
+Atlas Manager then checks the ISO as usual.
+
+### If the ISO has been customised
+
+Atlas Manager adds its own answer file, which tells Windows Setup how to set up the PC.
+It doesn't use an ISO that already has setup files, such as `autounattend.xml`, and says **This ISO has been customised**.
+An Atlas ISO you created earlier gets **This ISO was created by Atlas** instead.
+
+To fix it, choose **Download from Microsoft**, or choose **Choose an ISO file** and open an unmodified ISO from Microsoft.
+
 ## 2. Setup
 
 The **Setup** step sets up Windows on the destination PC, and when you make your Atlas choices.
@@ -65,7 +84,7 @@ The **Setup** step sets up Windows on the destination PC, and when you make your
 - **Windows edition**: for **This PC**, the edition this PC has, if the ISO includes it; otherwise Windows Setup asks.
   Choose **Change** to pick another.
   Select **Accept the Windows licence terms, so Windows Setup doesn't ask** if you want to skip that screen.
-- **Local account name**: Windows creates a local account with this name, and you choose its password when you first sign in.
+- **Local account name**: Windows creates a local account with this name, and you [choose its password when you first sign in](#set-a-password-at-first-sign-in).
   Windows Setup skips the Microsoft account and privacy screens.
 - **Drivers**: for **This PC**, **Include this PC's Wi-Fi and Ethernet drivers** is selected, so Windows can go online straight after it's reinstalled.
   Your Wi-Fi password isn't copied, so you reconnect after reinstalling.
@@ -187,7 +206,7 @@ After Windows Setup finishes, [finish installing Atlas](#5-finish-installing-atl
 
 <span id="6-finish-installing-atlas" />
 
-After Windows Setup finishes, sign in and set a password if Windows asks you to.
+After Windows Setup finishes, sign in to the local account and [set its password](#set-a-password-at-first-sign-in).
 Connect to the internet.
 If Windows can't find your network adapter, install the network driver you saved.
 
@@ -195,6 +214,12 @@ When Atlas Manager opens, follow the [installation guide from Get ready](/docs/i
 If the app doesn't open on its own, [download and open Atlas Manager](/docs/install/manager/#2-open-atlas-manager) and make your choices during setup.
 With **Finish before the desktop opens**, Atlas Manager skips the **Your choices** step and uses the choices saved in the ISO.
 Restart when installation finishes, then follow [First setup](/docs/install/setup/).
+
+### Set a password at first sign-in
+
+The local account an Atlas ISO creates has no password yet, so Windows asks you to set one when you first sign in.
+If Windows asks for the current password, leave it blank.
+Then enter and confirm your new password.
 
 ## If media creation fails
 

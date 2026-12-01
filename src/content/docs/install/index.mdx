@@ -11,13 +11,19 @@ import QuickLinksGrid from '@/components/docs/QuickLinksGrid.astro';
 Atlas Manager is the only way to install Atlas.
 It checks your PC and installs Windows and Microsoft Store updates by itself, asks a few questions, then installs Atlas.
 
-Choose the route that matches your PC.
-
-- **You're reinstalling Windows.** Choose **Create an Atlas ISO** on Home to create installation media with Atlas added.
-- **You've just installed Windows 11.** Choose **Install Atlas** before adding apps or restoring files.
-- **You already use Atlas.** Follow [Update Atlas](/docs/upgrade/).
-
 ## Choose your route
+
+Find the row that matches your PC.
+
+| Your PC | What to do |
+| --- | --- |
+| **First install of Atlas** | [Create an Atlas ISO](/docs/install/iso/) and reinstall Windows, or choose **Install Atlas** on a fresh Windows 11 installation. |
+| **Atlas is already installed** | Follow [Update Atlas](/docs/upgrade/), which says whether your version can update without reinstalling Windows. |
+| **An older Windows 11 release, such as 24H2** | Atlas Manager [moves Windows to a supported release](/docs/upgrade/windows-release/) before it installs Atlas. |
+| **Windows 11 Home or LTSC** | [Change to a supported edition](/docs/faq/windows-home/), such as Pro, before you install. |
+
+The [supported releases table](https://github.com/Atlas-OS/Atlas/blob/main/docs/windows-release-policy.md#supported-releases) lists the Windows 11 releases Atlas installs on.
+The [latest release notes](https://github.com/Atlas-OS/Atlas/releases/latest) say what the newest Atlas release changes and needs.
 
 <QuickLinksGrid columns={{ md: 2 }}>
   <QuickLinkCard href="/docs/install/requirements/" icon="tabler:checklist" title="Before you install" description="Check your Windows release, edition and account, and back up." />

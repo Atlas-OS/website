@@ -33,6 +33,27 @@ Read the report before you change anything:
 
 If Atlas isn't installed, or the check can't run, the report says so.
 
+### Example: a Bluetooth service changed
+
+Suppose you ran <CodeInline text="Disable Bluetooth.cmd" />, and a driver installer later set the Bluetooth Support Service to start manually.
+Below the list of recorded toggles, the report shows:
+
+```text
+Warning: 1 recorded toggle state(s) no longer hold:
+  Bluetooth [Disable, Machine] Service 'bthserv': startup type differs (expected 4, found 3)
+```
+
+The line names the toggle, your recorded choice, the service that changed and how it changed.
+The numbers are Windows service startup types: 2 is automatic, 3 is manual and 4 is disabled.
+
+Run the file for the choice you want, in <CodeInline text="6. Advanced Configuration" /><IconArrow /><CodeInline text="Services" /><IconArrow /><CodeInline text="Bluetooth" />:
+
+- To keep Bluetooth off, run <CodeInline text="Disable Bluetooth.cmd" /> again.
+- To use Bluetooth, run <CodeInline text="Enable Bluetooth (default).cmd" />. Atlas records this as your new choice.
+
+Run the check again.
+When every recorded choice holds, the report says **No drift: every recorded toggle state and applicable tweak still holds.**
+
 ## Network
 
 <CodeInline text="9. Troubleshooting" /><IconArrow /><CodeInline text="Network" /> resets your network adapters:
