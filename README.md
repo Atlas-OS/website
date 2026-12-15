@@ -59,7 +59,7 @@ Required Cloudflare setup:
 - `BROWSER` Browser Run binding in `wrangler.jsonc`
 - `MS_ISO_LINKS` KV namespace binding in `wrangler.jsonc` (previews use a separate namespace under `previews`)
 
-Website analytics use self-hosted Plausible only. In [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/), disable automatic snippet injection for `atlasos.net` under **Manage site**. The site's Content Security Policy blocks the Cloudflare beacon. Avoid `Cache-Control: no-transform` here because it also prevents edge compression.
+Website analytics use self-hosted Plausible only.
 
 Pushes deploy through `deploy-workers.yml` after the CI workflow (lint, format, docs wording, check, test, build, Wrangler dry run) passes. Pull requests from this repository get a Workers Preview, deleted when the pull request closes.
 
