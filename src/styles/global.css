@@ -1,9 +1,6 @@
 @import 'tailwindcss' source('../');
-@import './docs.css';
 @import './summit.css';
 @import './daylight.css';
-
-@plugin '@tailwindcss/typography';
 
 /*
  * Tailwind's `hover:` wraps itself in `(hover: hover)` only. With the full query a tap on a touch

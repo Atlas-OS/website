@@ -1,4 +1,12 @@
+/* Astro can load this sheet before global.css. Keep Tailwind's layer order in either case. */
+@layer theme, base, components, utilities;
+@import './docs.css';
+@import 'tailwindcss/utilities' layer(utilities) source(none);
 @reference './global.css';
+
+/* Only the docs layout uses Tailwind Typography. */
+@plugin '@tailwindcss/typography';
+@source inline('prose md:prose-lg');
 
 .prose {
   color: color-mix(in oklch, var(--color-fg) 90%, transparent);

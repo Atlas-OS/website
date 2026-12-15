@@ -44,7 +44,7 @@ const isDocsPage = Astro.props.currentPath?.startsWith('/docs/') ?? false;
     </script>
     {isHomePage && <ManagerPreview preload />}
     <ClientRouter fallback="swap" />
-    <Font cssVariable="--font-sans-source" preload={[{ weight: 400, style: 'normal', subset: 'latin' }]} />
+    <Font cssVariable="--font-sans-source" preload />
     <Font cssVariable="--font-display-source" preload={[{ weight: 600, style: 'normal', subset: 'latin' }]} />
     <Font cssVariable="--font-mono-source" />
     <meta name="generator" content={Astro.generator} />

@@ -59,6 +59,8 @@ Required Cloudflare setup:
 - `BROWSER` Browser Run binding in `wrangler.jsonc`
 - `MS_ISO_LINKS` KV namespace binding in `wrangler.jsonc` (previews use a separate namespace under `previews`)
 
+Website analytics use self-hosted Plausible only. In [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/), disable automatic snippet injection for `atlasos.net` under **Manage site**. The site's Content Security Policy blocks the Cloudflare beacon. Avoid `Cache-Control: no-transform` here because it also prevents edge compression.
+
 Pushes deploy through `deploy-workers.yml` after the CI workflow (lint, format, docs wording, check, test, build, Wrangler dry run) passes. Pull requests from this repository get a Workers Preview, deleted when the pull request closes.
 
 ## Configuration
@@ -98,4 +100,4 @@ Components live in `src/components/` and follow a purpose-based organization:
 
 ## License
 
-This project uses the **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International** (CC BY-NC-ND 4.0) license. See `LICENSE` for details.
+This project uses the **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International** (CC BY-NC-ND 4.0) license. See `LICENSE` for details. The bundled [Inter font](src/assets/fonts/) is distributed under the [SIL Open Font License 1.1](public/licenses/inter.txt).

@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
 import { defineConfig, fontProviders, svgoOptimizer } from 'astro/config';
 import cloudflareRedirects from './src/integrations/cloudflare-redirects';
+import inlineHomeStyles from './src/integrations/inline-home-styles';
 import pagefind from './src/integrations/pagefind';
 import rehypeExternalLinks from './src/utils/rehype-external-links';
 
@@ -92,11 +93,13 @@ export default defineConfig({
     {
       name: 'Inter',
       cssVariable: '--font-sans-source',
-      provider: fontProviders.fontsource(),
-      // One variable file covers every weight the site uses (400–700), instead of four static files.
-      weights: ['400 700'],
-      styles: ['normal'],
-      subsets: ['latin'],
+      // Keep optical sizing, but ship only the weights we use (see src/assets/fonts).
+      provider: fontProviders.local(),
+      options: {
+        variants: [
+          { src: ['./src/assets/fonts/inter-latin.woff2'], weight: '400 700', style: 'normal' },
+        ],
+      },
       display: 'swap',
     },
     {
@@ -152,6 +155,7 @@ export default defineConfig({
   integrations: [
     icon(),
     mdx({ optimize: true }),
+    inlineHomeStyles(),
     sitemap({ changefreq: 'weekly', priority: 0.8 }),
     // Search covers the documentation only; the homepage and legal pages are never indexed.
     pagefind({ includeGlob: 'docs/**/*.html' }),
@@ -162,8 +166,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     build: {
-      // Inline the home-only CSS in the generated HTML. Keep the shared and docs stylesheets
-      // independently cacheable, and leave Vite's default threshold in place for other assets.
+      // Inline home-only CSS here. inlineHomeStyles handles the shared sheet on / alone.
       assetsInlineLimit(file, content) {
         if (file.endsWith('.css') && content.includes('.homepage-motion')) return true;
         return undefined;

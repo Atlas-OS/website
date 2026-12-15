@@ -1,5 +1,26 @@
 import { expect, test } from '@playwright/test';
 
+test('the homepage renders without a blocking stylesheet and reuses its font preloads', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('link[rel="stylesheet"]')).toHaveCount(0);
+  const fonts = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts].filter(face => face.status === 'loaded').map(face => face.weight);
+  });
+  expect(fonts).toContain('400 700');
+  const preloads = page.locator('link[rel="preload"][as="font"]');
+  await expect(preloads).toHaveCount(2);
+  expect(
+    await preloads.evaluateAll(links =>
+      links.every(
+        link => performance.getEntriesByName((link as HTMLLinkElement).href).length === 1,
+      ),
+    ),
+  ).toBe(true);
+});
+
 test('only the saved theme preview loads on entry and the image follows theme changes', async ({
   page,
 }) => {
