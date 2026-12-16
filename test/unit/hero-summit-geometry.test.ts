@@ -28,7 +28,7 @@ describe('hero summit geometry', () => {
     ]);
     // The higher cloud's body runs down to the lower cloud's base; the lowest needs no extension.
     expect(band).toContain('L100 30L0 30Z');
-    expect(band.split('M')[2]).not.toContain('L');
+    expect(band.split('M')[2]).toMatch(/L300 30Z$/);
   });
 
   it('keeps the near crest behind the window, so it never dips into view below the app', () => {

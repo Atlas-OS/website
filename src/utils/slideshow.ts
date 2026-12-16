@@ -1,5 +1,3 @@
-import { prefersReducedMotion } from './page-lifecycle';
-
 const SLIDE_DURATION_MS = 5000;
 const MIN_SWIPE_DISTANCE = 50;
 
@@ -10,31 +8,35 @@ const DOT_INACTIVE = 'bg-white/30';
 
 /**
  * Auto-advancing testimonial slideshow with dot navigation and touch swipe support.
- * Pauses while hovered, off screen, or in a hidden tab, and honours reduced-motion preferences by
+ * Pauses on hover or focus, off screen, or in a hidden tab, and honours reduced motion by
  * never auto-advancing. The current slide's control carries `aria-current`.
  */
 export function initSlideshow(signal: AbortSignal): void {
   const container = document.getElementById('player-slideshow-container');
   const slideshow = document.getElementById('player-slideshow');
   const dotsContainer = document.getElementById('slideshow-dots');
-  if (!container || !slideshow || !dotsContainer) return;
+  const controls = container?.querySelector<HTMLElement>('[data-player-controls]');
+  const rotate = controls?.querySelector<HTMLButtonElement>('[data-rotate]');
+  const status = container?.querySelector('[data-player-status]');
+  if (!container || !slideshow || !dotsContainer || !controls || !rotate) return;
 
   const slides = [...slideshow.querySelectorAll<HTMLElement>('.player-slide')];
   if (slides.length === 0) return;
 
-  const autoplay = !prefersReducedMotion();
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = false;
   let current = 0;
   let timer: number | undefined;
   let touchStart: { x: number; y: number } | null = null;
-  // Autoplay runs only while the slideshow is on screen, its tab is visible and it isn't hovered.
+  // Keep the current player's links in place during pointer and keyboard interaction.
   let onScreen = true;
   let hovered = false;
 
-  const dots = slides.map((_, index) => {
+  const dots = slides.map((slide, index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'nav-dot-button relative cursor-pointer p-1.5';
-    button.setAttribute('aria-label', `Go to slide ${index + 1}`);
+    button.setAttribute('aria-label', `Show ${slide.dataset.proName}`);
 
     const indicator = document.createElement('span');
     indicator.className = `line-indicator pointer-events-none block h-0.5 w-6 transition-colors duration-300 ${DOT_INACTIVE}`;
@@ -44,8 +46,7 @@ export function initSlideshow(signal: AbortSignal): void {
     button.addEventListener(
       'click',
       () => {
-        show(index);
-        restart();
+        select(index);
       },
       { signal },
     );
@@ -59,6 +60,7 @@ export function initSlideshow(signal: AbortSignal): void {
     current = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
       const isActive = i === current;
+      slide.inert = !isActive;
       slide.classList.toggle(SLIDE_ACTIVE, isActive);
       slide.classList.toggle(SLIDE_INACTIVE, !isActive);
       slide.style.zIndex = isActive ? '10' : '0';
@@ -74,7 +76,15 @@ export function initSlideshow(signal: AbortSignal): void {
   }
 
   function start(): void {
-    if (!autoplay || !onScreen || hovered || document.visibilityState === 'hidden') return;
+    if (
+      motion.matches ||
+      paused ||
+      touchStart ||
+      !onScreen ||
+      ((hovered || container?.matches(':focus-within')) && !rotate?.matches(':focus')) ||
+      document.visibilityState === 'hidden'
+    )
+      return;
     stop();
     timer = window.setInterval(() => show(current + 1), SLIDE_DURATION_MS);
   }
@@ -83,6 +93,59 @@ export function initSlideshow(signal: AbortSignal): void {
     stop();
     start();
   }
+
+  const select = (index: number) => {
+    show(index);
+    if (status) status.textContent = slides[current]?.dataset.proName ?? '';
+    restart();
+  };
+
+  controls.hidden = false;
+  controls
+    .querySelector('[data-prev]')
+    ?.addEventListener('click', () => select(current - 1), { signal });
+  controls
+    .querySelector('[data-next]')
+    ?.addEventListener('click', () => select(current + 1), { signal });
+  rotate.addEventListener(
+    'click',
+    () => {
+      paused = !paused;
+      rotate.toggleAttribute('data-paused', paused);
+      rotate.setAttribute('aria-label', paused ? 'Resume slideshow' : 'Pause slideshow');
+      restart();
+    },
+    { signal },
+  );
+  motion.addEventListener('change', restart, { signal });
+  dotsContainer.addEventListener(
+    'keydown',
+    event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const index = dots.findIndex(dot => dot.parentElement === event.target);
+      if (index < 0) return;
+      const target = new Map([
+        ['ArrowLeft', index - 1],
+        ['ArrowRight', index + 1],
+        ['Home', 0],
+        ['End', slides.length - 1],
+      ]).get(event.key);
+      if (target === undefined) return;
+      event.preventDefault();
+      select(target);
+      dots[current]?.parentElement?.focus({ preventScroll: true });
+    },
+    { signal },
+  );
+  container.addEventListener('focusin', stop, { signal });
+  container.addEventListener(
+    'focusout',
+    event => {
+      if (!(event.relatedTarget instanceof Node && container.contains(event.relatedTarget)))
+        start();
+    },
+    { signal },
+  );
 
   container.addEventListener(
     'mouseenter',
@@ -118,25 +181,25 @@ export function initSlideshow(signal: AbortSignal): void {
     'touchstart',
     event => {
       const touch = event.touches[0];
-      if (event.touches.length !== 1 || !touch) return;
+      if (event.touches.length !== 1 || !touch) {
+        touchStart = null;
+        return;
+      }
       touchStart = { x: touch.clientX, y: touch.clientY };
       stop();
     },
     { passive: true, signal },
   );
 
+  // CSS leaves vertical panning and pinch zoom to the browser. A cancelled swipe never changes players.
   container.addEventListener(
-    'touchmove',
-    event => {
-      const touch = event.touches[0];
-      if (!touchStart || !touch) return;
-      const deltaX = Math.abs(touch.clientX - touchStart.x);
-      const deltaY = Math.abs(touch.clientY - touchStart.y);
-      if (deltaX > deltaY && deltaX > 10) event.preventDefault();
+    'touchcancel',
+    () => {
+      touchStart = null;
+      start();
     },
-    { passive: false, signal },
+    { passive: true, signal },
   );
-
   container.addEventListener(
     'touchend',
     event => {
@@ -151,7 +214,8 @@ export function initSlideshow(signal: AbortSignal): void {
       const deltaX = touch.clientX - origin.x;
       const deltaY = touch.clientY - origin.y;
       if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > MIN_SWIPE_DISTANCE) {
-        show(deltaX < 0 ? current + 1 : current - 1);
+        select(deltaX < 0 ? current + 1 : current - 1);
+        return;
       }
       start();
     },

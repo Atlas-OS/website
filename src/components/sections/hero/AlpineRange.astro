@@ -1,0 +1,167 @@
+---
+/**
+ * A distant range behind the summit. The broad, shaded faces and their narrow sunlit
+ * edges share a silhouette. Keep a saddle in the middle for the Manager window.
+ */
+import { MOON } from '@/utils/hero-summit-geometry';
+---
+
+<div class="alpine" style={`--moon-x: ${MOON.cx}`}>
+  <svg class="alpine-east" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="alpine-face" x2="0" y2="1">
+        <stop stop-color="var(--rock)" />
+        <stop offset=".75" stop-color="var(--haze)" />
+      </linearGradient>
+      <linearGradient id="alpine-light" x2="0" y2="1">
+        <stop stop-color="var(--light)" />
+        <stop offset=".95" stop-color="var(--haze)" />
+      </linearGradient>
+      <linearGradient id="alpine-mist" x2="0" y2="1">
+        <stop stop-color="var(--mist)" stop-opacity="0" />
+        <stop offset=".67" stop-color="var(--mist)" stop-opacity=".62" />
+        <stop offset="1" stop-color="var(--mist)" stop-opacity="0" />
+      </linearGradient>
+      <radialGradient id="alpine-sun">
+        <stop stop-color="#FFE1A6" stop-opacity=".58" />
+        <stop offset="1" stop-color="#FFEDCD" stop-opacity="0" />
+      </radialGradient>
+      <path id="alpine-bird" d="M0 4Q5-1 11 3Q15-3 23-2Q16 0 12 6Q6 2 0 4" />
+    </defs>
+    <g class="morning">
+      <ellipse cx="182" cy="175" rx="566" ry="194" fill="url(#alpine-sun)" />
+      <g fill="#FFFCF0" opacity=".85">
+        <path d="M-60 48L78 55L132 64L376 78L222 78L256 84L60 74L-60 76Z" />
+        <path d="M167 114L316 118L364 125L565 133L301 130Z" />
+        <path d="M1010 127L1262 104L1305 92L1450 88L1640 52V84L1352 109L1374 110Z" />
+        <path d="M1183 51L1329 32L1494 28L1313 43Z" />
+      </g>
+      <g fill="#526E99">
+        <use href="#alpine-bird" transform="translate(1205 60) rotate(8) scale(.88)" />
+        <use href="#alpine-bird" transform="translate(1245 43) rotate(-7) scale(.62)" />
+        <use href="#alpine-bird" transform="translate(1178 78) rotate(-4) scale(.52)" />
+      </g>
+    </g>
+    <path
+      fill="var(--distance)"
+      d="M760 221L967 180L1018 188L1096 152L1124 160L1195 113L1295 166L1382 99L1487 151L1548 91L1600 82V390H760Z"
+    />
+    <!-- East: a pair of folded spurs running down from the high peak. -->
+    <path
+      fill="url(#alpine-face)"
+      d="M850 267L1005 210L1080 178L1138 135L1157 143L1184 126L1201 130L1246 89L1267 96L1326 39L1342 59L1355 63L1398 121L1412 117L1465 164L1514 127L1535 131L1580 102L1601 120V390H850Z"
+    />
+    <path
+      fill="url(#alpine-light)"
+      d="M1005 210L1080 178L1138 135L1157 143L1184 126L1201 130L1246 89L1267 96L1326 39L1304 111L1277 146L1266 169L1190 218L1241 161L1228 162L1251 130L1205 156L1178 181L1189 159L1112 207L1142 167Z"
+    />
+    <path
+      fill="url(#alpine-light)"
+      d="M1288 221L1355 137L1326 39L1342 59L1355 63L1363 116L1407 180L1368 152L1336 193L1345 166Z"
+    />
+    <path fill="url(#alpine-light)" d="M1396 213L1514 127L1535 131L1580 102L1555 151L1490 197L1514 167Z" />
+    <path
+      fill="var(--snow)"
+      d="M1098 165L1138 135L1157 143L1184 126L1201 130L1246 89L1267 96L1326 39L1342 59L1355 63L1398 121L1366 96L1353 91L1371 133L1330 79L1317 92L1307 86L1273 136L1274 116L1257 120L1244 105L1219 140L1187 143L1170 156L1135 149Z"
+    />
+    <path
+      fill="var(--ice)"
+      d="M1326 39L1342 59L1355 63L1398 121L1366 96L1353 91L1371 133L1330 79L1317 92Z M1246 89L1267 96L1257 120L1244 105Z"
+    />
+    <path
+      fill="var(--snow)"
+      d="M1480 153L1514 127L1535 131L1580 102L1601 120L1581 113L1551 142L1554 133L1528 147L1514 138Z"
+    />
+  </svg>
+  <svg class="alpine-west" viewBox="-1450 0 2230 400" preserveAspectRatio="none" overflow="visible">
+    <!-- The pass catches the bottom of the moon. It follows the flag on narrower screens. -->
+    <path
+      fill="var(--distance)"
+      d="M-1450 55L-1050 83L-612 100L-450 53L-325 128L-270 89L-181 137L-112 91L-47 125L62 107L180 177L221 190L271 177L306 152L323 155L431 128L575 209L645 207L762 233V435H-1450Z"
+    />
+    <path
+      fill="url(#alpine-face)"
+      d="M-1450 80L-845 129L-747 48L-664 138L-588 119L-405 165L-339 121L-279 142L-192 61L-175 72L-142 63L-79 141L-36 124L39 78L56 82L94 46L140 104L158 108L196 165L226 201L255 182L321 117L340 124L387 87L412 118L425 120L484 178L544 209L646 243L780 254V435H-1450Z"
+    />
+    <path
+      fill="url(#alpine-light)"
+      d="M-192 61L-175 72L-142 63L-79 141L-46 195L-141 135L-134 164L-166 115L-158 143Z M94 46L140 104L158 108L196 165L226 201L263 243L191 211L150 167L162 191L113 133L133 141L106 98L110 119L86 90Z"
+    />
+    <path
+      fill="url(#alpine-light)"
+      d="M226 201L255 182L321 117L340 124L387 87L372 129L375 132L321 194L338 165L284 201L308 176L247 215Z"
+    />
+    <path
+      fill="var(--snow)"
+      d="M-815 106L-747 48L-677 124L-724 90L-716 111L-754 72L-771 97L-769 85Z M-249 114L-192 61L-175 72L-142 63L-96 120L-144 86L-142 103L-184 81L-206 113L-203 93Z M39 78L56 82L94 46L140 104L158 108L180 141L139 114L125 110L108 89L115 105L96 82L91 67L81 91L69 87L35 123L46 100L11 112Z"
+    />
+    <path fill="var(--ice)" d="M94 46L91 67L81 91L69 87L35 123L46 100L11 112L39 78L56 82Z" />
+    <path
+      fill="var(--snow)"
+      d="M278 159L321 117L340 124L387 87L412 118L425 120L455 149L420 132L417 141L388 110L372 129L350 142L359 127L328 143L319 132Z"
+    />
+    <path fill="var(--ice)" d="M387 87L412 118L425 120L455 149L420 132L417 141L388 110L372 129Z" />
+  </svg>
+  <svg class="alpine-haze" viewBox="0 0 1600 400" preserveAspectRatio="none">
+    <path fill="url(#alpine-mist)" d="M0 158H1600V333H0Z" />
+  </svg>
+</div>
+<style>
+  .alpine {
+    --distance: light-dark(oklch(0.8934 0.0308 249.7), oklch(0.5175 0.0952 263.3));
+    --rock: light-dark(oklch(0.6927 0.0935 257.4), oklch(0.3668 0.1021 262.5));
+    --light: light-dark(oklch(0.9431 0.0183 269.1), oklch(0.5899 0.1167 259.5));
+    --haze: light-dark(oklch(0.8357 0.0478 251.3), oklch(0.4953 0.1016 258.3));
+    --mist: light-dark(oklch(0.944 0.0266 262.3), oklch(0.6554 0.1154 259.8));
+    --snow: light-dark(oklch(0.9892 0.0102 81.8), oklch(0.8217 0.0918 251.9));
+    --ice: light-dark(oklch(0.9137 0.0347 256.3), oklch(0.6426 0.1095 258));
+    /* The peaks can rise further on wide screens, where they flank the installation guide. */
+    --rise: clamp(5rem, 23vw - 7.5rem, calc(var(--u) * 200));
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(var(--u) * var(--stage-top) - var(--rise));
+    block-size: calc(var(--u) * 400);
+  }
+  .alpine-east,
+  .alpine-haze {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .alpine-west {
+    /* The pass at (226, 200) tracks the moon. Its height changes without moving the valley floor. */
+    --west-rise: min(var(--rise), var(--west-limit, 11rem));
+    position: absolute;
+    inset-inline-start: calc(50% + var(--u) * (var(--moon-x) + var(--shift-x) - 1676));
+    inset-block-start: calc(var(--rise) - var(--west-rise));
+    inline-size: calc(var(--u) * 2230);
+    block-size: calc((var(--west-rise) + var(--u) * 56 + var(--shift-y)) * 2);
+  }
+  @media (max-width: 767px) {
+    .alpine {
+      --rise: min(4.5rem, var(--u) * 168);
+    }
+    .alpine-west {
+      --west-rise: min(5.25rem, var(--u) * 222);
+    }
+    .alpine-east {
+      block-size: calc(var(--rise) * 2.45);
+    }
+  }
+  /* Match the shorter gap between the copy and Manager on short desktop screens in Hero. */
+  @media (min-width: 768px) and (max-height: 820px) {
+    .alpine {
+      --rise: clamp(3.625rem, 23vw - 10.5rem, calc(var(--u) * 200));
+      --west-limit: 6.75rem;
+    }
+  }
+  @media (min-width: 1440px) {
+    .alpine-west {
+      --west-rise: var(--rise);
+    }
+  }
+  :global(html:not([data-theme='light'])) .morning {
+    display: none;
+  }
+</style>

@@ -282,12 +282,6 @@
   body:has(#sidebar.open) {
     overflow: hidden;
   }
-
-  /* With the drawer open, the floating Ask AI button steps aside instead of covering it. */
-  body:has(#sidebar.open) #ask-ai-button {
-    visibility: hidden;
-    opacity: 0;
-  }
 }
 
 /* Phones: the drawer's footer carries the links the docs navbar has no room for. */

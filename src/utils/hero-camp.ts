@@ -1,23 +1,21 @@
-/**
- * The campfire easter egg: clicking the fire puts it out, and the tents fall asleep; clicking again
- * lights it. Everything visible is CSS keyed off `data-camp-out` (see SummitCamp.astro).
- *
- * The camp is decoration inside an `aria-hidden` stage, so this is a pointer-only toggle with no
- * focusable element. The fire is lit on every page load, and without JavaScript nothing is clickable:
- * the hit area only takes the pointer once `data-camp-ready` is set here.
- */
-
-const OUT_ATTRIBUTE = 'data-camp-out';
-const READY_ATTRIBUTE = 'data-camp-ready';
-
+/** The SVG stays decorative; the button above the fire exposes its lit state. */
 export function initCamp(signal: AbortSignal): void {
   for (const camp of document.querySelectorAll<HTMLElement>('[data-camp]')) {
-    const toggle = camp.querySelector<HTMLElement>('[data-camp-toggle]');
+    const toggle = camp.querySelector<HTMLButtonElement>('[data-camp-toggle]');
     if (!toggle) continue;
-
-    camp.removeAttribute(OUT_ATTRIBUTE);
-    camp.setAttribute(READY_ATTRIBUTE, '');
-    toggle.addEventListener('click', () => camp.toggleAttribute(OUT_ATTRIBUTE), { signal });
-    signal.addEventListener('abort', () => camp.removeAttribute(READY_ATTRIBUTE), { once: true });
+    const setLit = (lit: boolean) => {
+      camp.toggleAttribute('data-camp-out', !lit);
+      toggle.setAttribute('aria-pressed', String(lit));
+    };
+    setLit(true);
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => setLit(camp.hasAttribute('data-camp-out')), { signal });
+    signal.addEventListener(
+      'abort',
+      () => {
+        toggle.hidden = true;
+      },
+      { once: true },
+    );
   }
 }

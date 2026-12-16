@@ -1,6 +1,6 @@
 ---
 /**
- * The site footer, open on the page itself: no band and no ground, just the last of the home hero's
+ * The site footer, open on the page itself: the last of the home hero's
  * night drawn as a horizon line, like the section connectors grown wide. The Atlas summit stands
  * small and far off on it with its flag, the hero's camp sits on the knoll to the right, asleep at
  * the end of the page (FooterCamp.astro), a few last stars hang above, and the lines fade out
@@ -9,8 +9,11 @@
  * Used on every page with the default layout and on the 404 page, so it relies on nothing from
  * the homepage. Decorative SVG; the only script pauses the sleeping camp's loops off screen.
  */
+import DistantPeaks from '@/components/sections/common/DistantPeaks.astro';
+import SummitSnow from '@/components/sections/common/SummitSnow.astro';
 import FooterCamp from '@/components/layout/FooterCamp.astro';
 import { BACK, CAMP, FLAG, HORIZON, NEAR, STARS, SUMMIT } from '@/utils/footer-horizon';
+import { pinePath } from '@/utils/hero-summit-geometry';
 import { Icon } from 'astro-icon/components';
 
 const year = new Date().getFullYear();
@@ -37,6 +40,10 @@ const externalAttrs = { target: '_blank', rel: 'noopener noreferrer' };
 <footer class="site-footer relative mbs-24">
   <svg class="footer-horizon" viewBox={view} preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
     <defs>
+      <linearGradient id="footer-lowlands" x1="0" x2="0" y1="78" y2="122" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#4474B8" stop-opacity=".21" />
+        <stop offset="1" stop-color="#4474B8" stop-opacity="0" />
+      </linearGradient>
       <!-- The summit shows only above the back range's line, and thins as it nears it. -->
       <linearGradient id="footer-summit-fade" x1="0" x2="0" y1={SUMMIT.apex[1]} y2="96" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#FFFFFF"></stop>
@@ -80,12 +87,27 @@ const externalAttrs = { target: '_blank', rel: 'noopener noreferrer' };
       <circle cx={x} cy={y} r={r} fill="#DDEBFF" fill-opacity={o} />
     ))}
 
+    <!-- A continuous saddle behind the camp, with the distant peaks fading into the foothills. -->
+    <g mask="url(#footer-above-range)">
+      <path
+        d="M326 100L560 69L694 74L800 55L845 67L904 64L971 80L1045 65L1168 74L1208 63L1358 100L1518 74L1586 57L1631 60L1760 35L1850 70L1923 60L2160 100Z"
+        fill="#1D3363"
+        opacity=".55"
+      />
+      <path
+        d="M694 74L800 55L754 69L775 67L743 84Z M845 67L904 64L892 71L923 74L844 82Z M1168 74L1208 63L1277 80L1215 71L1233 79L1204 69Z M1518 74L1586 57L1572 69L1619 68L1583 77Z"
+        fill="#4B69A7"
+        opacity=".48"
+      />
+      <DistantPeaks transform="translate(369 33) scale(3.7 1.43)" opacity={0.64} />
+      <DistantPeaks transform="translate(1240 49) scale(-2.03 1.12)" opacity={0.82} />
+      <DistantPeaks transform="translate(1482 17) scale(3.45 1.72)" opacity={0.68} />
+    </g>
     <!-- The summit, far off: the Atlas mark rising from the range's line, its left face to the moon -->
     <g mask="url(#footer-above-range)">
       <path d={SUMMIT.shade} fill="#14264A"></path>
       <path d={SUMMIT.lit} fill="#1B3463"></path>
-      <path d={SUMMIT.capShade} fill="#3D5891"></path>
-      <path d={SUMMIT.capLit} fill="#5B78B2"></path>
+      <SummitSnow apex={SUMMIT.apex} />
       <path d={SUMMIT.notch} fill="#081530" fill-opacity="0.75"></path>
       <path d={SUMMIT.ledge} stroke="#B9D6FF" stroke-opacity="0.3" stroke-width="0.8"></path>
       <path d={SUMMIT.rim} stroke="url(#footer-summit-rim)" stroke-width="1.1" stroke-linecap="round"></path>
@@ -99,10 +121,10 @@ const externalAttrs = { target: '_blank', rel: 'noopener noreferrer' };
       fill="#A9CEFF"
       fill-opacity="0.55"
     ></rect>
-    <path d={FLAG.cloth} fill="#2B9BFF"></path>
+    <path class="footer-flag" d={FLAG.cloth} fill="#2B9BFF"></path>
     <path d={FLAG.fold} fill="#8CCBFF"></path>
 
-    <!-- The back range: a moonlit line, open below -->
+    <path d={`${BACK.edge}V140H-40Z`} fill="url(#footer-lowlands)" />
     <path
       d={BACK.edge}
       fill="none"
@@ -111,6 +133,18 @@ const externalAttrs = { target: '_blank', rel: 'noopener noreferrer' };
       vector-effect="non-scaling-stroke"
     ></path>
 
+    <path
+      d={
+        pinePath(1257, 114, 21) +
+        pinePath(1265, 114, 33) +
+        pinePath(1275, 114, 17) +
+        pinePath(1291, 114, 12) +
+        pinePath(1504, 114, 18) +
+        pinePath(1513, 114, 27) +
+        pinePath(1520, 114, 15)
+      }
+      fill="#1D3363"
+    />
     <!-- The near ridge: a fainter line, warming towards the camp -->
     <path
       d={NEAR.edge}
@@ -164,12 +198,13 @@ const externalAttrs = { target: '_blank', rel: 'noopener noreferrer' };
   /*
    * The horizon is sliced to the footer's width, keeping its bottom and centre (see
    * utils/footer-horizon.ts), so it grows with the screen but never crops the summit or the camp.
-   * Its height follows the width alone (no rem term) so the picture keeps its proportions.
+   * Once the height reaches its limit, cap the width at the viewBox ratio to keep the flag in frame.
    */
   .footer-horizon {
     display: block;
-    width: 100%;
-    height: clamp(5rem, 8.75vw, 9.375rem);
+    inline-size: min(100%, 160rem);
+    margin-inline: auto;
+    block-size: clamp(5rem, 8.75vw, 9.375rem);
     pointer-events: none;
     user-select: none;
     /* The lines fade out towards both edges instead of running off the page. */
@@ -190,8 +225,7 @@ const externalAttrs = { target: '_blank', rel: 'noopener noreferrer' };
     justify-items: center;
     gap: 1.5rem;
     padding-block-start: var(--footer-top);
-    /* Room at the very end of the page for the fixed Ask AI button. */
-    padding-block-end: 6.5rem;
+    padding-block-end: 3rem;
     text-align: center;
   }
   @media (min-width: 768px) {

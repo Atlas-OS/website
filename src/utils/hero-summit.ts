@@ -1,5 +1,4 @@
 import { initFlagFireworks } from './hero-fireworks';
-import { prefersReducedMotion } from './page-lifecycle';
 
 /**
  * Client-side extras for the home hero's "Summit" scene (see components/sections/hero).
@@ -31,9 +30,23 @@ const between = ([min, max]: Range) => min + Math.random() * (max - min);
 
 export function initSummit(signal: AbortSignal): void {
   const world = document.querySelector<HTMLElement>('[data-summit-world]');
-  if (!world || prefersReducedMotion()) return;
+  if (!world) return;
 
-  initFlagFireworks(world, signal);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activeScene: AbortController | undefined;
+  const sync = () => {
+    activeScene?.abort();
+    if (reduced.matches) return;
+    activeScene = new AbortController();
+    startScene(world, activeScene.signal);
+  };
+  reduced.addEventListener('change', sync, { signal });
+  signal.addEventListener('abort', () => activeScene?.abort(), { once: true });
+  sync();
+}
+
+function startScene(world: HTMLElement, signal: AbortSignal): void {
+  const resetFireworks = initFlagFireworks(world, signal);
 
   if (!('IntersectionObserver' in window)) {
     world.setAttribute(PLAY_ATTRIBUTE, '');
@@ -52,6 +65,7 @@ export function initSummit(signal: AbortSignal): void {
     world.toggleAttribute(PAUSED_ATTRIBUTE, !active);
     if (active === wasActive) return;
     wasActive = active;
+    if (!active) resetFireworks?.();
     for (const listener of listeners) listener(active);
   };
 

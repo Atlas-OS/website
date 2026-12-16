@@ -7,7 +7,7 @@
  * Camp units: the ground line sits at y = 80 and the fire at x = 128, as in the hero.
  */
 import { FIRE, SEAT } from './hero-camp-geometry';
-import { type Point, smoothPath } from './hero-summit-geometry';
+import { pinePath as pine, type Point, smoothPath } from './hero-summit-geometry';
 
 const r1 = (value: number) => Math.round(value * 10) / 10;
 const pt = ([x, y]: Point) => `${r1(x)} ${r1(y)}`;
@@ -39,19 +39,7 @@ function closeDown(edge: string, points: readonly Point[], bottom: number): stri
   return `${edge}L${pt([last[0], bottom])}L${pt([first[0], bottom])}Z`;
 }
 
-/** A small pine at 0.1 precision (the camp is drawn about twice as large as the hero's). */
-export function pine(x: number, baseY: number, height: number): string {
-  let d = '';
-  for (let tier = 0; tier < 3; tier++) {
-    const top = baseY - height + tier * height * 0.26;
-    const bottom = top + height * 0.46;
-    const half = height * (0.17 + tier * 0.07);
-    d += `M${pt([x, top])}L${pt([x + half, bottom])}L${pt([x - half, bottom])}Z`;
-  }
-  const trunk = Math.max(0.6, height * 0.05);
-  d += `M${pt([x - trunk, baseY - height * 0.2])}H${r1(x + trunk)}V${r1(baseY + 3)}H${r1(x - trunk)}Z`;
-  return d;
-}
+export { pine };
 
 /**
  * A low hill behind the tents, so they stand against the land like the hero's camp. It rises
@@ -73,10 +61,19 @@ export const HILL = (() => {
   ];
   const edge = smoothPath(points);
   const pines: Array<[x: number, height: number]> = [
-    [24, 14],
-    [34, 19],
-    [228, 16],
-    [238, 11],
+    [-4, 10],
+    [2, 16],
+    [15, 12],
+    [22, 21],
+    [28, 14],
+    [34, 26],
+    [41, 17],
+    [217, 12],
+    [227, 21],
+    [234, 14],
+    [240, 17],
+    [258, 22],
+    [264, 13],
   ];
   return {
     edge,

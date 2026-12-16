@@ -5,13 +5,68 @@ import { Icon } from 'astro-icon/components';
 <button
   id="ask-ai-button"
   type="button"
-  class="fixed inset-e-(--space-page-edge) inset-be-(--space-page-edge) z-20 inline-flex min-h-12 items-center gap-2 rounded-full [--ask-ai-bg:oklch(0.5328_0.1465_249.97)] bg-(--ask-ai-bg) px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-black/30 transition-[background-color,box-shadow] duration-200 hover:bg-[color-mix(in_oklch,var(--ask-ai-bg),black_13.5%)] hover:shadow-xl focus-visible:ring-2 focus-visible:ring-fg focus-visible:ring-offset-2 focus-visible:ring-offset-secondary active:scale-[0.97] disabled:cursor-wait disabled:opacity-80 motion-safe:transition-[background-color,box-shadow,scale]"
+  class="ask-ai inline-flex items-center justify-center gap-1.5 rounded-full text-sm font-semibold"
   aria-haspopup="dialog"
 >
   <Icon name="tabler:sparkles" class="h-5 w-5" aria-hidden="true" />
   <span data-ask-ai-label>Ask AI</span>
 </button>
 
+<style>
+  .ask-ai {
+    position: relative;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0.5rem;
+    color: var(--color-link);
+    cursor: pointer;
+    touch-action: manipulation;
+    white-space: nowrap;
+    transition: background-color 160ms var(--motion-ease-out);
+  }
+  .ask-ai:disabled {
+    cursor: wait;
+    opacity: 0.65;
+  }
+  .ask-ai:active {
+    opacity: 1;
+    scale: 0.97;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ask-ai:hover {
+      opacity: 1;
+      background-color: color-mix(in oklch, var(--color-link) 10%, transparent);
+    }
+  }
+  /* In compact navigation keep help in the header so it can't cover the text. */
+  @media (width >= 64rem) {
+    .ask-ai {
+      position: fixed;
+      inset-inline-end: var(--space-page-edge);
+      inset-block-end: var(--space-page-edge);
+      z-index: 20;
+      min-block-size: 3rem;
+      padding-inline: 1rem;
+      color: white;
+      background: oklch(0.5328 0.1465 249.97);
+      box-shadow: 0 5px 16px light-dark(oklch(0.32 0.09 255 / 0.18), oklch(0 0 none / 0.28));
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .ask-ai:hover {
+        background-color: oklch(0.47 0.14 250);
+      }
+    }
+  }
+  @media (width < 25rem) {
+    :global(.docs-page) .ask-ai [data-ask-ai-label] {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: clip;
+      clip-path: inset(50%);
+    }
+  }
+</style>
 <script>
   const KAPA_SCRIPT_URL = 'https://widget.kapa.ai/kapa-widget.bundle.js';
 
@@ -109,7 +164,8 @@ import { Icon } from 'astro-icon/components';
         return;
       }
 
-      setButtonState(button, true, 'Loading AI…');
+      button.removeAttribute('aria-label');
+      setButtonState(button, true, 'Loading');
       const scriptPromise = loadKapaScript();
       kapa('render', {
         onRender: () => {
@@ -120,7 +176,8 @@ import { Icon } from 'astro-icon/components';
       });
 
       void scriptPromise.catch(() => {
-        setButtonState(button, false, 'Try Ask AI again');
+        button.setAttribute('aria-label', 'Retry Ask AI');
+        setButtonState(button, false, 'Retry');
       });
     });
   }

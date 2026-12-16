@@ -1,8 +1,10 @@
 ---
 /**
- * A quiet echo of the home hero for the docs index: a static horizon on the title's baseline,
- * with the Atlas summit and its flag. Decorative only, and hidden on narrow screens.
+ * A quiet echo of the home hero for the docs index: a horizon on the title's baseline,
+ * with the Atlas summit and its flag. Decorative only, with a shorter skyline on narrow screens.
  */
+import DistantPeaks from '@/components/sections/common/DistantPeaks.astro';
+import SummitSnow from '@/components/sections/common/SummitSnow.astro';
 import { DOCS_RIDGE } from '@/utils/hero-summit-geometry';
 
 const { view, apex, hills, summit, summitEdge, litFace, notch } = DOCS_RIDGE;
@@ -22,32 +24,63 @@ const flagTop = apex[1] - 14;
       <stop offset="1" stop-color="#1A91FF" stop-opacity="0"></stop>
     </linearGradient>
   </defs>
+  <g fill="var(--disc)">
+    <circle cx="250" cy="30" r="12" />
+    <path d="M190 42L235 35L228 38L265 37L247 42Z" opacity=".48" />
+    <path d="M106 24h1.5M162 13h1M226 17h1M287 24h1M370 30h1.5" stroke="var(--disc)" stroke-linecap="round" />
+  </g>
+  <DistantPeaks transform="translate(44 27) scale(1.73 1.05)" opacity={0.88} />
+  <DistantPeaks transform="translate(281 28) scale(.87 .94)" opacity={0.74} />
   <path d={hills.shape} fill="url(#docs-summit-fade)"></path>
-  <path d={hills.edge} fill="none" stroke="#8DBEFF" stroke-opacity="0.22" vector-effect="non-scaling-stroke"></path>
+  <path d={hills.edge} fill="none" stroke="#8DBEFF" stroke-opacity="0.12" vector-effect="non-scaling-stroke"></path>
   <path d={summit} fill="#16294F"></path>
   <path d={litFace} fill="#1D3766"></path>
+  <SummitSnow {apex} />
   <path d={notch} fill="#0A1636" fill-opacity="0.7"></path>
   <path d={summitEdge} fill="none" stroke="#A9CEFF" stroke-opacity="0.5" vector-effect="non-scaling-stroke"></path>
   <rect x={apex[0] - 0.5} y={flagTop} width="1" height={apex[1] - flagTop} fill="#A9CEFF" fill-opacity="0.6"></rect>
-  <path d={`M${apex[0] + 0.5} ${flagTop}h9l-2.4 3 2.4 3h-9Z`} fill="#1A91FF"></path>
+  <path class="docs-pennant" d={`M${apex[0] + 0.5} ${flagTop}h9l-2.4 3 2.4 3h-9Z`} fill="#1A91FF"></path>
 </svg>
 
 <style>
   .docs-summit {
-    position: absolute;
-    inset-inline-end: 0;
-    inset-block-end: 0;
-    width: min(46%, 22rem);
-    height: auto;
+    --disc: light-dark(oklch(0.98 0.065 88), oklch(0.9 0.05 248));
+    flex: 1 1 0;
+    min-inline-size: 0;
+    max-inline-size: 25rem;
+    margin-inline-start: auto;
+    margin-block: -2rem -0.4rem;
+    block-size: auto;
     pointer-events: none;
     /* Fades in from the title side and settles into the page at its foot. */
     mask-image: linear-gradient(to right, transparent, black 35%), linear-gradient(to bottom, black 50%, transparent);
     mask-composite: intersect;
   }
 
-  @media (max-width: 767px) {
+  @media (prefers-reduced-motion: no-preference) {
+    .docs-pennant {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: breeze 2.8s ease-in-out 0.4s;
+    }
+  }
+  @keyframes breeze {
+    22%,
+    65% {
+      transform: scaleX(0.9) skewY(-6deg);
+    }
+    40% {
+      transform: scaleX(0.96) skewY(3deg);
+    }
+  }
+
+  @media (width < 40rem) {
     .docs-summit {
-      display: none;
+      order: -1;
+      inline-size: min(100%, 17rem);
+      flex: none;
+      margin-block: 0 0.6rem;
+      margin-inline: 0 auto;
     }
   }
 </style>

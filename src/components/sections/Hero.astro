@@ -28,7 +28,7 @@ const releaseLabel = await latestReleaseLabel();
         <span>
           Over{' '}
           <span id="hero-download-count" class="hero-stat__count">
-            2,000,000
+            4,000,000
           </span>{' '}
           AtlasOS downloads
         </span>
@@ -70,7 +70,7 @@ const releaseLabel = await latestReleaseLabel();
           Star on GitHub
         </Button>
       </div>
-      <p class="mbs-4 text-sm text-fg/60">
+      <p class="mbs-4 text-sm text-fg/70">
         For a clean install, choose Create an Atlas ISO in Atlas Manager.{' '}
         <a href="/docs/install/" class="text-[var(--color-link)] underline-offset-2 hover:text-fg hover:underline">
           Read the installation guide
@@ -177,6 +177,11 @@ const releaseLabel = await latestReleaseLabel();
    * The count: an open line, no capsule. The flag is the summit's own, in Atlas blue on a pole of
    * ink; the number stands out in full ink and tabular figures, so the live count doesn't jitter.
    */
+  [data-home-hero] :global(:is([data-camp-toggle], [data-summit-flag]):focus-visible) {
+    outline: 2px solid white;
+    outline-offset: 1px;
+    box-shadow: 0 0 0 5px var(--summit-abyss);
+  }
   .hero-stat {
     display: inline-flex;
     align-items: center;
@@ -218,8 +223,17 @@ const releaseLabel = await latestReleaseLabel();
   /* The copy sits in the sky above the stage. */
   .hero-copy {
     position: relative;
-    z-index: 1;
     padding-block-start: var(--hero-copy-top);
+  }
+  /* Let the headline sample the sky within the isolated hero, keeping the stage behind the copy. */
+  .manager-showcase {
+    z-index: -1;
+  }
+  @supports (mix-blend-mode: plus-lighter) {
+    :global(html[data-theme='dark']) .hero-title {
+      mix-blend-mode: plus-lighter;
+      background-image: linear-gradient(to bottom, oklch(0.962 0.014 258) 12%, oklch(0.806 0.057 260));
+    }
   }
   .hero-title {
     font-size: var(--hero-title-size);
@@ -243,6 +257,16 @@ const releaseLabel = await latestReleaseLabel();
     margin-block: 0;
     margin-inline: auto;
     container-type: inline-size;
+  }
+  /* Keep the reflection against the actual window edge as the screenshot and mountains resize independently. */
+  :global(html[data-theme='dark']) .manager-window::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    aspect-ratio: 11 / 1;
+    background: radial-gradient(ellipse 50% 100% at 50% 0%, oklch(0.797 0.103 259.9 / 0.18), transparent);
+    pointer-events: none;
   }
   /* The window's shadow, at rest and lifted (styles/daylight.css softens both by day). */
   .manager-preview {
@@ -456,8 +480,6 @@ const releaseLabel = await latestReleaseLabel();
   import { releaseLabel, type GitHubRelease } from '@/utils/latest-release';
   import { isLocalhost, onPageLoad } from '@/utils/page-lifecycle';
 
-  const FALLBACK_DOWNLOAD_COUNT = '2,000,000';
-
   async function updateLatestRelease(signal: AbortSignal): Promise<void> {
     try {
       const response = await fetch(ATLAS_GITHUB_LATEST_RELEASE_API_URL, { signal });
@@ -494,21 +516,16 @@ const releaseLabel = await latestReleaseLabel();
 
   async function updateDownloadCount(signal: AbortSignal): Promise<void> {
     const element = document.getElementById('hero-download-count');
-    if (!element) return;
-
-    if (isLocalhost()) {
-      element.textContent = FALLBACK_DOWNLOAD_COUNT;
-      return;
-    }
+    if (!element || isLocalhost()) return;
 
     try {
       const response = await fetch(ATLAS_API_URL, { signal });
       if (!response.ok) throw new Error(`API request failed with status ${response.status}`);
       const data = (await response.json()) as Array<{ version: string; count: number }>;
       const count = data.find((item) => item.version === 'atlas')?.count;
-      element.textContent = count == null ? 'N/A' : count.toLocaleString('en-US');
+      if (count != null) element.textContent = count.toLocaleString('en-US');
     } catch {
-      if (!signal.aborted) element.textContent = FALLBACK_DOWNLOAD_COUNT;
+      // Keep the download milestone rendered at build time.
     }
   }
 

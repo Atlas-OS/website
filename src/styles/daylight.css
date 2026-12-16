@@ -23,7 +23,77 @@
   /* ---- Hero sky (HeroBackdrop) ------------------------------------------------------------------ */
 
   .summit-sky {
-    --sky: oklch(0.89 0.052 236);
+    --sky: oklch(0.874 0.067 236);
+    --sky-glow: oklch(0.98 0.018 229 / 0.67);
+  }
+  /* High, windblown ribbons over the sunlit pass. Leave the text column clear. */
+  .summit-sky::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 30% 250px at 11% 390px, oklch(0.985 0.055 91 / 0.54), transparent),
+      radial-gradient(ellipse 35% 285px at 91% 280px, oklch(0.87 0.071 212 / 0.48), transparent);
+  }
+  .summit-sky::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: clamp(5rem, 14vw, 13rem);
+    block-size: 13rem;
+    background: linear-gradient(
+      105deg,
+      transparent,
+      oklch(1 0 none / 0.64) 18%,
+      transparent 31%,
+      transparent 72%,
+      oklch(1 0 none / 0.5),
+      transparent
+    );
+    clip-path: polygon(
+      0 32%,
+      15% 40%,
+      14% 38%,
+      29% 51%,
+      0 40%,
+      0 80%,
+      24% 84%,
+      8% 85%,
+      0 80%,
+      0 0,
+      100% 0,
+      100% 12%,
+      76% 33%,
+      89% 18%,
+      86% 22%,
+      100% 4%,
+      100% 0,
+      0 0
+    );
+  }
+  @media (width < 48rem) {
+    .summit-sky::after {
+      display: none;
+    }
+  }
+  .hero-copy,
+  .features,
+  .why,
+  .bench,
+  .reviews,
+  .pros,
+  .faq,
+  .join-community {
+    --summit-text-muted: color-mix(in oklch, var(--ink) 76%, transparent);
+  }
+  .features,
+  .why,
+  .bench {
+    --summit-haze: oklch(0.56 0.077 258);
+  }
+  .features .vignette::before,
+  .why-scene::before {
+    opacity: 0.92;
   }
   .summit-sky__stars,
   .summit-aurora-in,
@@ -56,11 +126,11 @@
     #stage-moon-halo stop:nth-child(3) {
       stop-color: oklch(0.885 0.118 82.9);
     }
-    [fill='#DDEBFF' i] {
-      fill: oklch(0.973 0.038 92.2);
+    #stage-moon-light stop {
+      stop-color: oklch(0.985 0.036 92.2);
     }
-    :is([fill='#C3D8F7' i], [fill='#B5CDF2' i], [fill='#B1C9EF' i], [fill='#A9C3EC' i]) {
-      fill: oklch(0.973 0.038 92.2);
+    .stage-maria {
+      display: none;
     }
 
     /* The far range: hazy blue with white snow and contours. */
@@ -103,7 +173,7 @@
       stop-color: white;
     }
     :is(#stage-fog-far-fill, #stage-fog-mid-fill) stop:nth-child(1) {
-      stop-opacity: 0.55;
+      stop-opacity: 0.42;
     }
 
     /* The back range, and the summit nearer and deeper in colour, its snowcap white. */
@@ -115,12 +185,6 @@
     }
     [fill='#193466' i] {
       fill: oklch(0.606 0.104 260.3);
-    }
-    [fill='#7393CF' i] {
-      fill: white;
-    }
-    [fill='#4B69A7' i] {
-      fill: oklch(0.905 0.03 256);
     }
     [fill='#081736' i] {
       fill: oklch(0.485 0.103 260.8);
@@ -153,8 +217,7 @@
       stop-color: oklch(0.924 0.022 254.4);
     }
 
-    .stage-lantern,
-    .stage-reflection {
+    .stage-lantern {
       display: none;
     }
   }
@@ -178,6 +241,10 @@
     );
   }
 
+  .hero-copy {
+    --color-link: oklch(0.445 0.16 254);
+  }
+
   /* The Atlas Manager window's shadow, at rest and lifted, falls softer in daylight. */
   .manager-preview {
     --window-shadow:
@@ -193,7 +260,7 @@
 
   .press-logo img {
     filter: brightness(0);
-    opacity: 0.38;
+    opacity: 0.48;
   }
   @media (hover: hover) and (pointer: fine) {
     .press-logo:hover img {
@@ -256,6 +323,7 @@
 
   .features {
     .features-stars,
+    .vignette-snow,
     .vignette-streak {
       display: none;
     }
@@ -331,6 +399,9 @@
     }
 
     /* The moon's phases: light shadow, warm lit side. */
+    .why-vignette g[clip-path] :is([fill='#C3D8F7' i], [fill='#B5CDF2' i], [fill='#B1C9EF' i]) {
+      fill: oklch(0.844 0.134 83);
+    }
     circle[fill='#1A2F5C' i] {
       fill: oklch(0.881 0.033 258.4);
     }
@@ -347,7 +418,7 @@
       fill-opacity: 0.45;
     }
   }
-  .why-vignette g[clip-path] circle[fill='#DDEBFF' i] {
+  .why .why-vignette g[clip-path] circle[fill='#DDEBFF' i] {
     fill: oklch(0.889 0.133 87.9);
   }
   .why-vignette g[clip-path] circle[fill='#1A2F5C' i] {
@@ -357,6 +428,9 @@
   /* ---- Benchmarks -------------------------------------------------------------------------------- */
 
   .bench {
+    .bench-freed-label {
+      fill: oklch(0.325 0.114 256);
+    }
     /* Stock Windows in the far haze; AtlasOS in a deeper, sunlit blue. */
     [fill='#1A2F5C' i] {
       fill: oklch(0.843 0.046 257.6);
@@ -394,9 +468,9 @@
       stroke: color-mix(in oklch, var(--color-fg) 16%, transparent);
     }
     .bench-label {
-      fill: color-mix(in oklch, var(--color-fg) 55%, transparent);
+      fill: var(--summit-text-faint);
     }
-    :is(.bench-label--atlas, .bench-label--atlas .bench-label__value, .bench-freed-label) {
+    :is(.bench-label--atlas, .bench-label--atlas .bench-label__value) {
       fill: var(--color-link);
     }
     .bench-measure {
@@ -675,12 +749,6 @@
     [fill='#1B3463' i] {
       fill: oklch(0.676 0.097 259.5);
     }
-    [fill='#3D5891' i] {
-      fill: oklch(0.905 0.03 256);
-    }
-    [fill='#5B78B2' i] {
-      fill: white;
-    }
     [fill='#081530' i] {
       fill: oklch(0.485 0.103 260.8);
     }
@@ -694,6 +762,9 @@
 
   /* ---- 404: the moon becomes the sun ---------------------------------------------------------------- */
 
+  .lost-scene [stroke='#8FB6EE' i] {
+    stroke: var(--ink);
+  }
   .lost-moon {
     :is([fill='#DDEBFF' i], [fill='#C3D8F7' i], [fill='#B5CDF2' i], [fill='#B1C9EF' i]) {
       fill: oklch(0.967 0.046 92.2);

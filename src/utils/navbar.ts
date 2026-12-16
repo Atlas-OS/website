@@ -18,6 +18,11 @@ function setupMobileMenu(signal: AbortSignal): void {
     { signal },
   );
 
+  // Don't reopen a stale menu when rotating back to a compact layout.
+  window
+    .matchMedia('(min-width: 64rem)')
+    .addEventListener('change', () => setMobileMenuOpen(menu, button, false), { signal });
+
   // A tap anywhere outside the open menu closes it.
   document.addEventListener(
     'click',

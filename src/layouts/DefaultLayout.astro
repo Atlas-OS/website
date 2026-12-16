@@ -24,6 +24,7 @@ const currentPath = Astro.url.pathname;
       title={title}
       description={description}
       image={DEFAULT_OG_IMAGE}
+      imageAlt="AtlasOS: Optimized Windows. Designed for enthusiasts. A blue flag flies above snow-covered peaks under the northern lights."
       canonicalURL={new URL(currentPath, Astro.site ?? SITE_URL).href}
       type="website"
       softwareApp={currentPath === '/'}

@@ -69,13 +69,13 @@ const fireOrigin = `${Math.round((FIRE.x / CAMP_VIEW.width) * 10000) / 100}% ${M
 
 <div class="summit-camp" style={`${placement}; --fire-origin: ${fireOrigin}`} data-camp>
   <!-- The ground the camp stands on, matching the near range -->
-  <svg class="camp-layer" viewBox={view}>
+  <svg aria-hidden="true" class="camp-layer" viewBox={view}>
     <path d={CAMP_GROUND_PATH} fill="#0B1428"></path>
   </svg>
 
   <!-- Firelight pooled on the ground: a warm core falling off into the blue night -->
   <div class="camp-light">
-    <svg class="camp-layer camp-pool summit-loop" viewBox={view}>
+    <svg aria-hidden="true" class="camp-layer camp-pool summit-loop" viewBox={view}>
       <defs>
         <radialGradient
           id="camp-pool"
@@ -105,7 +105,7 @@ const fireOrigin = `${Math.round((FIRE.x / CAMP_VIEW.width) * 10000) / 100}% ${M
     the rim light facing the fire) sits in a `camp-warm` group over a night-toned base, so dousing
     the fire only has to fade those groups out and the cool `camp-night` tint in.
   -->
-  <svg class="camp-layer" viewBox={view}>
+  <svg aria-hidden="true" class="camp-layer" viewBox={view}>
     <defs>
       <linearGradient id="camp-doorway" x1="0" x2="0" y1="0" y2="1">
         <stop offset="0" stop-color="#FFF3D2"></stop>
@@ -205,7 +205,7 @@ const fireOrigin = `${Math.round((FIRE.x / CAMP_VIEW.width) * 10000) / 100}% ${M
   </div>
 
   <!-- Stones in front of the fire, and the log seat -->
-  <svg class="camp-layer" viewBox={view}>
+  <svg aria-hidden="true" class="camp-layer" viewBox={view}>
     {stonesFront.map((stone) => (
       <ellipse cx={stone.x} cy={stone.y} rx={stone.rx} ry={stone.ry} fill="#222A40" />
     ))}
@@ -258,25 +258,30 @@ const fireOrigin = `${Math.round((FIRE.x / CAMP_VIEW.width) * 10000) / 100}% ${M
 
   <div class="camp-smokes">
     {[0, 1].map((index) => (
-      <svg class="camp-layer camp-smoke summit-loop" style={`--delay: ${index * -3.6}s`} viewBox={view}>
+      <svg
+        aria-hidden="true"
+        class="camp-layer camp-smoke summit-loop"
+        style={`--delay: ${index * -3.6}s`}
+        viewBox={view}
+      >
         <path d={SMOKE} fill="none" stroke="#B7C3DC" stroke-opacity="0.22" stroke-width="1.6" stroke-linecap="round" />
       </svg>
     ))}
   </div>
 
   <!-- Doused: a puff of grey smoke, then a thin wisp that lingers while the fire is out -->
-  <svg class="camp-layer camp-douse" viewBox={view}>
+  <svg aria-hidden="true" class="camp-layer camp-douse" viewBox={view}>
     {DOUSE_PUFF.map(({ cx, cy, r }) => (
       <circle cx={cx} cy={cy} r={r} fill="#9AA6BD" fill-opacity="0.5" />
     ))}
   </svg>
-  <svg class="camp-layer camp-wisp summit-loop" viewBox={view}>
+  <svg aria-hidden="true" class="camp-layer camp-wisp summit-loop" viewBox={view}>
     <path d={SMOKE} fill="none" stroke="#AEB9CF" stroke-opacity="0.3" stroke-width="1" stroke-linecap="round"></path>
   </svg>
 
   <!-- Asleep: "zzZ" rising from each tent's ridge while the fire is out -->
   {SLEEP.origins.map((origin, t) => (
-    <span class="camp-zs" style={pct(origin.at[0], origin.at[1])}>
+    <span aria-hidden="true" class="camp-zs" style={pct(origin.at[0], origin.at[1])}>
       {SLEEP.letters.map((letter, i) => (
         <span
           class="camp-z summit-loop"
@@ -289,7 +294,14 @@ const fireOrigin = `${Math.round((FIRE.x / CAMP_VIEW.width) * 10000) / 100}% ${M
   ))}
 
   <!-- The fire's hit area: invisible, at least 44px, and only live once JavaScript has bound it -->
-  <span class="camp-hit" style={pct(FIRE.x, FIRE.y - 10)} data-camp-toggle></span>
+  <button
+    type="button"
+    class="camp-hit"
+    style={pct(FIRE.x, FIRE.y - 10)}
+    data-camp-toggle
+    aria-label="Campfire"
+    hidden
+  ></button>
 </div>
 
 <style>
@@ -389,7 +401,7 @@ const fireOrigin = `${Math.round((FIRE.x / CAMP_VIEW.width) * 10000) / 100}% ${M
   }
 
   /* Pressing the fire tamps it down a touch, on top of whatever it is doing (by `scale`). */
-  .summit-camp[data-camp-ready]:has(.camp-hit:active) .camp-fire {
+  .summit-camp:has(.camp-hit:active) .camp-fire {
     scale: 0.96;
   }
 
@@ -462,7 +474,7 @@ const fireOrigin = `${Math.round((FIRE.x / CAMP_VIEW.width) * 10000) / 100}% ${M
     translate: -50% -50%;
     -webkit-tap-highlight-color: transparent;
   }
-  .summit-camp[data-camp-ready] .camp-hit {
+  .camp-hit:not([hidden]) {
     pointer-events: auto;
     cursor: pointer;
   }

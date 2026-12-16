@@ -55,15 +55,61 @@
   max-width: none;
 }
 
+.docs-shell--landing .docs-main {
+  background:
+    radial-gradient(
+      ellipse 46rem 16rem at 78% 0%,
+      light-dark(oklch(0.83 0.08 240 / 0.42), oklch(0.43 0.13 254 / 0.22)),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 28rem 10rem at 88% 0%,
+      light-dark(oklch(0.96 0.06 91 / 0.44), oklch(0.64 0.12 187 / 0.13)),
+      transparent
+    );
+}
 .docs-shell--landing .quick-link-card {
   --quick-link-icon-color: var(--color-link);
-  padding: 1.5rem;
+  padding: clamp(1rem, 2vw, 1.375rem);
+  background-color: light-dark(oklch(1 0 none / 0.82), var(--docs-surface-bg));
+  background-image: linear-gradient(
+    125deg,
+    color-mix(in oklch, var(--color-link) 4%, transparent),
+    transparent 65%
+  );
+  border-color: color-mix(in oklch, var(--color-link) 14%, transparent);
+  box-shadow: 0 2px 6px light-dark(oklch(0.3 0.06 258 / 0.035), transparent);
 }
-
+.docs-shell--landing .docs-link-icon {
+  background: color-mix(in oklch, var(--color-link) 10%, transparent);
+}
 .docs-shell--landing .quick-link-card > div {
-  margin-block-end: 1rem;
+  margin-block-end: 0.75rem;
 }
-
+.docs-shell--landing .quick-link-card:has(.docs-card-link:focus-visible) {
+  outline-color: var(--color-link);
+}
+@media (hover: hover) and (pointer: fine) {
+  .docs-shell--landing .quick-link-card:hover {
+    opacity: 1;
+    background-color: light-dark(white, var(--docs-surface-hover));
+    border-color: color-mix(in oklch, var(--color-link) 45%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .quick-link-card .quick-link-arrow {
+      transition:
+        translate 180ms var(--motion-ease-out),
+        color 180ms var(--motion-ease-out);
+    }
+    .quick-link-card:hover .quick-link-arrow {
+      translate: 2px 0;
+    }
+  }
+}
+.docs-shell--landing .quick-link-card:active {
+  opacity: 1;
+  scale: 0.97;
+}
 .docs-shell--landing .quick-link-card p {
   line-height: 1.6;
   text-wrap: pretty;

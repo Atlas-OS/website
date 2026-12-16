@@ -1,6 +1,5 @@
 ---
 import ManagerPreview from '@/components/sections/hero/ManagerPreview.astro';
-import KapaWidget from '@/components/ui/KapaWidget.astro';
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
@@ -75,7 +74,6 @@ const isDocsPage = Astro.props.currentPath?.startsWith('/docs/') ?? false;
   <body class:list={['overflow-x-clip', { 'docs-page': isDocsPage }]}>
     <slot name="body" />
     <slot />
-    <KapaWidget />
   </body>
 </html>
 

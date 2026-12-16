@@ -10,6 +10,7 @@
  * CSS; the script only sets the attribute. Without JavaScript, or with reduced motion, the fire is
  * simply lit. Ambient loops (the flicker, the embers) are CSS and pause off screen.
  */
+import DistantPeaks from '@/components/sections/common/DistantPeaks.astro';
 import { FIRE, FLAME_FRAMES, LOGS, SEAT, STONES, TENTS } from '@/utils/hero-camp-geometry';
 import {
   EMBER_ORIGIN,
@@ -112,6 +113,14 @@ const embers = EMBERS.map(({ dx, rise, drift, duration, delay, size }) => {
           <stop offset="1" stop-color="#9DBDF2" stop-opacity="0.1"></stop>
         </radialGradient>
       </defs>
+      <DistantPeaks transform="translate(-45 16) scale(.84 1.17)" opacity={0.76} />
+      <DistantPeaks transform="translate(137 33) scale(.97 .83)" opacity={0.64} />
+      <path
+        class="cf-mist cf-loop"
+        fill="#A9CEFF"
+        opacity=".18"
+        d="M-16 56L30 52L18 54L69 53L46 57L57 57L15 60Z M190 55L247 51L230 54L274 53L243 57Z"
+      />
       <!-- The pines stand just behind the hill's crest: drawn first, so the hill hides their feet. -->
       <path d={HILL.pines} fill="#0F1F42"></path>
       <path d={HILL.shape} fill="#13264D"></path>
@@ -190,6 +199,7 @@ const embers = EMBERS.map(({ dx, rise, drift, duration, delay, size }) => {
           <path d={tent.guys} fill="none" stroke="#9FB4D8" stroke-opacity="0.38" stroke-width="0.5" />
           <path d={tent.pegs} fill="none" stroke="#C3CFE6" stroke-opacity="0.55" stroke-width="0.6" />
           <path d={tent.side} fill={side} />
+          <path d={tent.folds} fill="#AACFFF" fill-opacity=".13" />
           <path d={tent.front} fill={front} />
           <path d={tent.doorway} fill="#131D38" />
           <path d={tent.flap} fill={liningNight} />
@@ -474,8 +484,18 @@ const embers = EMBERS.map(({ dx, rise, drift, duration, delay, size }) => {
       animation: cf-ember var(--duration) cubic-bezier(0.33, 1, 0.68, 1) var(--delay) infinite;
     }
 
+    .cf-mist {
+      animation: camp-drift 12s ease-in-out infinite alternate;
+    }
     .campfire[data-paused] .cf-loop {
       animation-play-state: paused;
+    }
+  }
+
+  @keyframes camp-drift {
+    to {
+      transform: translateX(9px);
+      opacity: 0.08;
     }
   }
 

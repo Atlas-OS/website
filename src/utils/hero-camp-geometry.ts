@@ -29,6 +29,8 @@ export interface TentSpec {
 export interface Tent {
   /** The roof panel seen from the side, in shadow. */
   side: string;
+  /** Creases in the canvas where the ridge pulls it taut. */
+  folds: string;
   /** The door gable, lit by the fire. */
   front: string;
   /** The open doorway, glowing from inside. */
@@ -85,6 +87,9 @@ export function tent({ apex, half, ground, ridge, facing }: TentSpec): Tent {
 
   return {
     side: poly([apex, back, backFoot, farFoot]),
+    folds:
+      poly([back, backFoot, [backFoot[0] + half * 0.45 * facing, ground - 2]]) +
+      poly([apex, [farFoot[0] - half * 0.52 * facing, ground - 1], farFoot]),
     front: poly([apex, nearFoot, farFoot]),
     doorway: poly([doorTop, doorNear, doorFar]),
     flap: poly([doorTop, doorNear, flapOuter, flapFold]),

@@ -1,0 +1,20 @@
+---
+/** Snow and fractures for the small Atlas marks. The origin is the tip, with the logo's 48.5:85 slope. */
+import type { Point } from '@/utils/hero-summit-geometry';
+
+interface Props {
+  apex: Point;
+}
+
+const {
+  apex: [x, y],
+} = Astro.props;
+---
+
+<g transform={`translate(${x} ${y})`}>
+  <path fill="#93C4FF" opacity=".32" d="M0 0L-2 14L-10 26L-7 18L-19 34Z M0 0L10 18L8 19L14 29L5 20L6 24Z" />
+  <path fill="#081530" opacity=".32" d="M0 10L-3 26L-12 38L-8 29L-18 42L-11 28Z M4 17L19 39L14 35L22 48L9 36Z" />
+  <path fill="#7393CF" d="M0 0L0 12L-2 10L-4 17L-4 12L-9 19L-6 13L-12 21Z" />
+  <path fill="#4B69A7" d="M0 0L11 19L6 15L7 19L2 10L3 15L0 12Z" />
+  <path fill="#F0FAFF" opacity=".76" d="M0 0L-2 8L-3 7L-8 14Z M0 0L7 12L4 9Z" />
+</g>

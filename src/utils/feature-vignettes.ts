@@ -1,13 +1,13 @@
 /**
  * Geometry for the homepage's section connector and the Features vignettes, drawn once at build
- * time in the Summit hero's flat cartoon language: the Atlas mark's slope, the camp's tent and
+ * time in the Summit hero's faceted language: the Atlas mark's slope, the camp's tent and
  * flames, the scene's clouds, moonlight from the top left.
  *
  * Vignettes share one view box with a horizon line near the bottom, like the hero's ranges.
  */
 import { type FlameFrame, flameFrames, tent } from './hero-camp-geometry';
 import {
-  cloudPath,
+  type Cloud,
   linePath,
   MARK_SLOPE,
   type Point,
@@ -67,26 +67,15 @@ export const PERFORMANCE = (() => {
   const half = (H - apex[1]) * MARK_SLOPE;
   const left: Point = [apex[0] - half, H];
   const right: Point = [apex[0] + half, H];
-  const cap = 15;
-  const capHalf = cap * MARK_SLOPE;
-  const hem: Point[] = [
-    [apex[0] - capHalf, apex[1] + cap],
-    [apex[0] - capHalf * 0.5, apex[1] + cap * 1.35],
-    [apex[0] - capHalf * 0.05, apex[1] + cap * 0.95],
-    [apex[0] + capHalf * 0.4, apex[1] + cap * 1.3],
-    [apex[0] + capHalf, apex[1] + cap],
-  ];
   // The streak: its head, the direction it flies (down and to the left), and its length.
   const head: Point = [126, 16];
   const dir: Point = [-0.92, 0.39];
   const length = 30;
   const travel = 50;
   return {
-    backHill: hill(74, 156, 56),
+    apex,
     peak: polygon([left, apex, right]),
     litFace: polygon([left, apex, [apex[0], H]]),
-    capLit: polygon([apex, ...hem.slice(0, 3)]),
-    capShade: polygon([apex, ...hem.slice(2)]),
     /** Moonlight along the upper left face. */
     rim: linePath([apex, [apex[0] - half * 0.55, apex[1] + (H - apex[1]) * 0.55]]),
     stars: [
@@ -134,19 +123,21 @@ export const USABILITY = (() => {
   };
 })();
 
-/**
- * A soft cloud in the hero's fog language: the scene's row of arcs on top, closed by a rounded
- * underside instead of a flat base, so its foot can fade out (see Features.astro) rather than stop.
- */
-export function softCloud(cloud: { x: number; y: number; width: number; height: number }) {
-  const { x, y, width: w, height: h } = cloud;
-  const top = cloudPath(cloud).replace(/Z$/, '');
+/** A bank of windblown cloud. Its leading edge crosses the moon, the trailing wisps fall away. */
+export function softCloud({ x, y, width: w, height: h }: Cloud) {
+  const at = (u: number, v: number) => pt([x + w * u, y - h * v]);
+  const rim = [
+    `M${at(0, 0)}Q${at(0.09, 0.19)} ${at(0.26, 0.2)}`,
+    `L${at(0.13, 0.25)}Q${at(0.29, 0.29)} ${at(0.32, 0.44)}`,
+    `Q${at(0.36, 0.57)} ${at(0.47, 0.55)}`,
+    `C${at(0.52, 0.8)} ${at(0.65, 0.77)} ${at(0.7, 0.52)}`,
+    `Q${at(0.8, 0.55)} ${at(0.84, 0.32)}L${at(0.95, 0.29)}`,
+    `Q${at(0.88, 0.25)} ${at(0.77, 0.25)}Q${at(0.95, 0.21)} ${at(1, 0)}`,
+  ].join('');
   const belly = y + h * 0.34;
   return {
-    /** The arcs alone, for the moonlit rim along the cloud's top. */
-    rim: top,
-    shape: `${top}C${pt([x + w * 0.84, belly])} ${pt([x + w * 0.16, belly])} ${pt([x, y])}Z`,
-    /** The lowest point of the underside (a symmetric cubic reaches ¾ of the way to its handles). */
+    rim,
+    shape: `${rim}C${pt([x + w * 0.84, belly])} ${pt([x + w * 0.16, belly])} ${pt([x, y])}Z`,
     foot: r1(y + (belly - y) * 0.75),
   };
 }
@@ -154,7 +145,7 @@ export function softCloud(cloud: { x: number; y: number; width: number; height: 
 /** Privacy: the moon slipping behind a cloud, out of sight. */
 export const PRIVACY = (() => {
   const moon = { cx: 104, cy: 32, r: 15 };
-  const cloud = { x: 64, y: 58, width: 84, height: 48 };
+  const cloud = { x: 48, y: 52, width: 99, height: 34 };
   const soft = softCloud(cloud);
   return {
     moon,
@@ -164,8 +155,14 @@ export const PRIVACY = (() => {
     cloudRim: soft.rim,
     cloudFoot: soft.foot,
     /** The drift: the cloud's offset as a percentage of the box, from moon in view to moon hidden. */
-    drift: { open: -24, hidden: 2 },
-    ground: hill(-6, 128, 70),
-    pines: [pinePath(30, H + 2, 16), pinePath(42, H + 2, 12)].join(''),
+    drift: { open: -27, hidden: 0 },
+    ground: 'M0 84L22 78L42 74L49 75L67 72L93 77L112 76L141 84Z',
+    pines: [
+      pinePath(21, 80, 13),
+      pinePath(29, 78, 24),
+      pinePath(35, 78, 16),
+      pinePath(47, 77, 12),
+      pinePath(52, 77, 17),
+    ].join(''),
   };
 })();

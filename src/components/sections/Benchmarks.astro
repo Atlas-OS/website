@@ -10,6 +10,7 @@
  * into view the AtlasOS shapes rise into place (CSS on the reveal's `.animate-in`); without
  * JavaScript, or with reduced motion, they are simply drawn.
  */
+import SummitSnow from '@/components/sections/common/SummitSnow.astro';
 import SectionHeading from '@/components/sections/common/SectionHeading.astro';
 import Button from '@/components/ui/Button.astro';
 import { MARK_SLOPE, polygon, type Point } from '@/utils/hero-summit-geometry';
@@ -58,6 +59,14 @@ const cpuCaps = [...cpuSamples, [CPU_CALM, BASE] as Point].flatMap((apex, i, all
   if (!left || !right || apex[1] > cpuY(8)) return [];
   return [poly([apex, lerp(apex, left, 0.3), lerp(apex, right, 0.3)])];
 });
+/* Facets share the plotted vertices so the fill stays below the measured edge. */
+const cpuFaces = cpuSamples.flatMap((apex, i) => {
+  const left = cpuSamples[i - 1];
+  const right = cpuSamples[i + 1];
+  if (!left || !right || apex[1] >= left[1] || apex[1] >= right[1]) return [];
+  const [x, y] = apex;
+  return [poly([left, apex, [x - 1, y + (BASE - y) * 0.56], [x - 3, y + (BASE - y) * 0.42], [x - 7, BASE]])];
+});
 /** AtlasOS's calm line, a hair above the horizon so it reads as its own. */
 const cpuCalm = `M${CPU_CALM} ${BASE - 1}H236`;
 
@@ -101,14 +110,11 @@ const peak = (cx: number, top: number) => {
   const apex: Point = [cx, top];
   const left: Point = [cx - half, BASE];
   const right: Point = [cx + half, BASE];
-  const cap = (BASE - top) * 0.2;
-  const capHalf = cap * MARK_SLOPE;
   return {
     apex,
     shape: poly([left, apex, right]),
+    snow: `translate(${cx} ${r1(top)}) scale(${r1((BASE - top) / 60)})`,
     litFace: poly([left, apex, [cx, BASE]]),
-    capLit: poly([apex, [cx - capHalf, top + cap], [cx - capHalf * 0.45, top + cap * 1.3], [cx, top + cap * 0.95]]),
-    capShade: poly([apex, [cx, top + cap * 0.95], [cx + capHalf * 0.45, top + cap * 1.28], [cx + capHalf, top + cap]]),
     rim: `M${r1(cx)} ${r1(top)}L${r1(cx - half * 0.55)} ${r1(top + (BASE - top) * 0.55)}`,
   };
 };
@@ -165,10 +171,10 @@ const metrics: Metric[] = [
   },
   {
     id: 'fps',
-    title: 'Average FPS in games',
+    title: 'Better 0.1% lows',
     result: '365.91',
     baseline: 'up from 217.5 FPS',
-    description: 'Higher average framerates observed in competitive titles like Valorant on Windows 11.',
+    description: 'We tested Valorant on Haven with Atlas 0.3.1 and stock Windows 11 in November 2023.',
     note: 'Ryzen 7 5800X3D, 16GB 3600MHz, RTX 2070 Super',
     labels: [
       { x: FPS_WINDOWS_X - 6, name: 'Stock Windows', value: '217.5 FPS' },
@@ -221,6 +227,7 @@ const metrics: Metric[] = [
               </linearGradient>
               <g mask="url(#bench-cpu-fade)">
                 <path d={cpuRidge} fill="#1A2F5C"></path>
+                <path d={cpuFaces.join('')} fill="#4B69A7" opacity=".48" />
                 {cpuCaps.map((cap) => (
                   <path d={cap} fill="#4B69A7" fill-opacity="0.75" />
                 ))}
@@ -233,13 +240,18 @@ const metrics: Metric[] = [
                   stroke-linejoin="round"
                 ></path>
               </g>
-              <path class="bench-draw bench-calm" d={cpuCalm} pathLength="1"></path>
+              <path class="bench-draw bench-calm" d={cpuCalm} pathLength="1" />
+              <circle class="bench-open" cx="233" cy={BASE - 1} r="2.4" fill="var(--color-link)" />
             </>
           )}
 
           {metric.id === 'ram' && (
             <>
-              <path d={ramWindows.shape} fill="#1A2F5C"></path>
+              <linearGradient id="bench-memory" x1="0" x2="0" y1="0" y2="1">
+                <stop stop-color="var(--memory-crest)" />
+                <stop offset="1" stop-color="var(--memory-foot)" />
+              </linearGradient>
+              <path d={ramWindows.shape} fill="#1A2F5C" />
               <path
                 d={ramWindows.edge}
                 fill="none"
@@ -252,7 +264,7 @@ const metrics: Metric[] = [
                 <circle class="bench-open" cx={x} cy={y} r={r} fill="#DDEBFF" fill-opacity="0.6" />
               ))}
               <g class="bench-rise" style={riseOrigin}>
-                <path d={ramAtlas.shape} fill="#24467F"></path>
+                <path d={ramAtlas.shape} fill="url(#bench-memory)" />
                 <path
                   d={ramAtlas.edge}
                   fill="none"
@@ -280,13 +292,15 @@ const metrics: Metric[] = [
             <>
               <path d={fpsWindows.shape} fill="#1A2F5C"></path>
               <path d={fpsWindows.litFace} fill="#22396B"></path>
-              <path d={fpsWindows.capLit} fill="#4B69A7" fill-opacity="0.8"></path>
-              <path d={fpsWindows.capShade} fill="#3A5690" fill-opacity="0.8"></path>
+              <g transform={fpsWindows.snow} opacity=".75">
+                <SummitSnow apex={[0, 0]} />
+              </g>
               <g class="bench-rise" style={riseOrigin}>
                 <path d={fpsAtlas.shape} fill="#1F3D75"></path>
                 <path d={fpsAtlas.litFace} fill="#2A5296"></path>
-                <path d={fpsAtlas.capLit} fill="#A9C6F2"></path>
-                <path d={fpsAtlas.capShade} fill="#6F8FCB"></path>
+                <g transform={fpsAtlas.snow}>
+                  <SummitSnow apex={[0, 0]} />
+                </g>
                 <path
                   d={fpsAtlas.rim}
                   fill="none"
@@ -296,7 +310,7 @@ const metrics: Metric[] = [
                   stroke-linecap="round"
                 ></path>
                 <rect x={pole.x - 0.5} y={pole.top} width="1" height={pole.bottom - pole.top} fill="#C9DCF7"></rect>
-                <path class="bench-flag" d={flagCloth} fill="#2B9BFF"></path>
+                <path class="bench-open bench-flag" d={flagCloth} fill="#2B9BFF"></path>
               </g>
             </>
           )}
@@ -378,6 +392,8 @@ const metrics: Metric[] = [
   /* ---- Charts --------------------------------------------------------------------------------- */
 
   .bench-chart {
+    --memory-crest: light-dark(oklch(0.6 0.162 257), oklch(0.55 0.127 259));
+    --memory-foot: light-dark(oklch(0.72 0.119 251), oklch(0.31 0.085 262));
     display: block;
     width: 100%;
     height: auto;
@@ -390,16 +406,16 @@ const metrics: Metric[] = [
     stroke-dasharray: 2 3;
   }
   .bench-axis {
-    fill: color-mix(in oklch, var(--color-fg) 40%, transparent);
-    font-size: 8px;
+    fill: var(--summit-text-faint);
+    font-size: 9px;
   }
   .bench-label {
-    fill: oklch(0.713 0.059 262.6);
-    font-size: 9px;
+    fill: var(--summit-text-muted);
+    font-size: 10px;
   }
   .bench-label__value {
     fill: color-mix(in oklch, var(--color-fg) 75%, transparent);
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
@@ -429,34 +445,31 @@ const metrics: Metric[] = [
     font-weight: 600;
   }
 
-  /*
-   * The arrival moment: when a column scrolls into view, the AtlasOS shapes rise from the baseline,
-   * the measure of what it frees appears above them, and the calm 0% line draws across. Only while
-   * reveals run (html[data-motion]); otherwise everything is simply drawn.
-   */
-  .bench-open {
-    transition: opacity 500ms var(--motion-ease-out) 1100ms;
-  }
-  :global(html[data-motion]) .bench-metric:not(.animate-in) .bench-open {
-    opacity: 0;
-  }
-  .bench-rise {
-    transform-box: view-box;
-  }
-  .bench-draw {
-    stroke-dasharray: 1;
-  }
-  :global(html[data-motion]) .bench-rise {
-    transition: transform 1100ms var(--motion-ease-out) 250ms;
-  }
-  :global(html[data-motion]) .bench-draw {
-    transition: stroke-dashoffset 1200ms var(--motion-ease-out) 250ms;
-  }
-  :global(html[data-motion]) .bench-metric:not(.animate-in) .bench-rise {
-    transform: scaleY(0);
-  }
-  :global(html[data-motion]) .bench-metric:not(.animate-in) .bench-draw {
-    stroke-dashoffset: 1;
+  /* Reveal the comparison once, timed to the column's scroll entrance. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-motion]) .bench-metric {
+      --bench-delay: calc(120ms + var(--animate-delay, 0) * var(--motion-reveal-step, 100ms));
+    }
+    :global(html[data-motion]) .bench-open {
+      transition: opacity 320ms var(--motion-ease-out) calc(var(--bench-delay) + 430ms);
+    }
+    :global(html[data-motion]) .bench-rise {
+      transform-box: view-box;
+      transition: transform 680ms var(--motion-ease-out) var(--bench-delay);
+    }
+    :global(html[data-motion]) .bench-draw {
+      stroke-dasharray: 1;
+      transition: stroke-dashoffset 630ms var(--motion-ease-out) var(--bench-delay);
+    }
+    :global(html[data-motion]) .bench-metric:not(.animate-in) .bench-open {
+      opacity: 0;
+    }
+    :global(html[data-motion]) .bench-metric:not(.animate-in) .bench-rise {
+      transform: scaleY(0.72);
+    }
+    :global(html[data-motion]) .bench-metric:not(.animate-in) .bench-draw {
+      stroke-dashoffset: 1;
+    }
   }
 
   /* ---- Text ----------------------------------------------------------------------------------- */
@@ -487,7 +500,7 @@ const metrics: Metric[] = [
     font-variant-numeric: tabular-nums;
   }
   .bench-baseline {
-    color: var(--summit-text-faint);
+    color: var(--summit-text-muted);
   }
   .bench-description {
     margin-block-start: 1rem;

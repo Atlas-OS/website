@@ -7,8 +7,11 @@
  * Vignettes are decorative. Their slow loops are CSS, paused off screen by utils/in-view.ts, and
  * still under reduced motion; without JavaScript everything renders complete.
  */
+import DistantPeaks from '@/components/sections/common/DistantPeaks.astro';
+import SummitSnow from '@/components/sections/common/SummitSnow.astro';
 import SectionHeading from '@/components/sections/common/SectionHeading.astro';
 import { PERFORMANCE, PRIVACY, USABILITY, VIGNETTE } from '@/utils/feature-vignettes';
+import { pinePath } from '@/utils/hero-summit-geometry';
 import { cssGlow, DAY_PATCH, glowStops, NIGHT_PATCH } from '@/utils/glow';
 
 const view = `0 0 ${VIGNETTE.width} ${VIGNETTE.height}`;
@@ -23,7 +26,7 @@ const { tent } = USABILITY;
 const streakMotion = `--travel-x: ${PERFORMANCE.streak.travel.x}%; --travel-y: ${PERFORMANCE.streak.travel.y}%`;
 const cloudMotion = `--drift-open: ${PRIVACY.drift.open}%; --drift-hidden: ${PRIVACY.drift.hidden}%`;
 /**
- * The cloud's fill runs solid through its arcs, then eases out (a smoothstep) through its rounded
+ * The cloud's fill runs solid through the crest, then eases out (a smoothstep) through its rounded
  * foot, so it thins into the night like the hero's fog instead of stopping at a line.
  */
 const cloudTop = PRIVACY.cloud.y - PRIVACY.cloud.height * 0.72;
@@ -103,11 +106,10 @@ const stars = [
           {PERFORMANCE.stars.map(([x, y, r]) => (
             <circle cx={x} cy={y} r={r} fill="#DDEBFF" fill-opacity="0.7" />
           ))}
-          <path d={PERFORMANCE.backHill} fill="#1D3363"></path>
+          <DistantPeaks transform="translate(45 41) scale(.7 .79)" opacity={0.88} />
           <path d={PERFORMANCE.peak} fill="#193466"></path>
           <path d={PERFORMANCE.litFace} fill="#22427F"></path>
-          <path d={PERFORMANCE.capLit} fill="#7393CF"></path>
-          <path d={PERFORMANCE.capShade} fill="#4B69A7"></path>
+          <SummitSnow apex={PERFORMANCE.apex} />
           <path
             d={PERFORMANCE.rim}
             fill="none"
@@ -115,6 +117,17 @@ const stars = [
             stroke-width="1"
             stroke-linecap="round"
           ></path>
+          <path class="vignette-snow vignette-loop" d="M56 30L53 40L51 39L42 55ZM56 30L63 42L60 40Z" fill="#F4FCFF" />
+          <path d="M6 84L25 75L31 76L42 73L59 81L88 69L98 72L124 67L156 84Z" fill="#13264D" />
+          <path
+            d="M31 76L42 73L60 81L44 77L47 80Z M88 69L98 72L124 67L108 74L115 73L91 81L94 76L74 80Z"
+            fill="#4B69A7"
+            opacity=".45"
+          />
+          <path
+            d={pinePath(92, 82.8, 14) + pinePath(98, 82.8, 21) + pinePath(105, 82.8, 11) + pinePath(121, 82.8, 10)}
+            fill="#0B1428"
+          />
           <path d={`M0 ${VIGNETTE.horizon}H${VIGNETTE.width}`} stroke="url(#vignette-horizon)" stroke-width="1"></path>
         </svg>
         <svg class="vignette-layer vignette-streak vignette-loop" style={streakMotion} viewBox={view}>
@@ -192,11 +205,19 @@ const stars = [
               <stop offset="1" stop-color="#FF9A4F" stop-opacity="0"></stop>
             </radialGradient>
           </defs>
+          <circle cx="86" cy="24" r=".85" fill="#DDEBFF" fill-opacity=".6" />
+          <circle cx="119" cy="34" r=".65" fill="#DDEBFF" fill-opacity=".7" />
+          <DistantPeaks transform="translate(20 49) scale(.79 .64)" opacity={0.74} />
+          <path
+            d={pinePath(119, 82, 19) + pinePath(125, 82, 30) + pinePath(133, 82, 22) + pinePath(140, 82, 12)}
+            fill="#0F1F42"
+          />
           <path d={USABILITY.mound} fill="#13264D"></path>
           <path d={tent.groundsheet} fill="#08101E"></path>
           <path d={tent.guys} fill="none" stroke="#9FB4D8" stroke-opacity="0.38" stroke-width="0.5"></path>
           <path d={tent.pegs} fill="none" stroke="#C3CFE6" stroke-opacity="0.55" stroke-width="0.6"></path>
           <path d={tent.side} fill="#1C3361"></path>
+          <path d={tent.folds} fill="#AACFFF" fill-opacity=".13" />
           <path d={tent.front} fill="#33528F"></path>
           <path d={tent.front} fill="url(#vignette-tent-glow)"></path>
           <path d={tent.doorway} fill="url(#vignette-doorway)"></path>
@@ -263,8 +284,10 @@ const stars = [
             <circle cx={PRIVACY.moon.cx + 4} cy={PRIVACY.moon.cy - 5} r="2.6" fill="#B5CDF2"></circle>
             <circle cx={PRIVACY.moon.cx - 3} cy={PRIVACY.moon.cy + 5} r="1.8" fill="#B1C9EF"></circle>
           </g>
-          <path d={PRIVACY.ground} fill="#13264D"></path>
-          <path d={PRIVACY.pines} fill="#0B1428"></path>
+          <DistantPeaks transform="translate(2 55) scale(.89 .53)" opacity={0.8} />
+          <path d={PRIVACY.pines} fill="#0B1428" />
+          <path d={PRIVACY.ground} fill="#13264D" />
+          <path d="M22 78L42 74L49 75L67 72L93 77L65 74L71 76L52 77L63 76L43 78Z" fill="#7393CF" opacity=".52" />
           <path d={`M0 ${VIGNETTE.horizon}H${VIGNETTE.width}`} stroke="url(#vignette-horizon)" stroke-width="1"></path>
         </svg>
         <svg class="vignette-layer vignette-cloud vignette-loop" style={cloudMotion} viewBox={view}>
@@ -295,6 +318,7 @@ const stars = [
             </linearGradient>
           </defs>
           <path d={PRIVACY.cloudShape} fill="url(#vignette-cloud-fill)"></path>
+          <path d="M63 45Q82 41 91 39L79 43L108 41Q88 46 63 45Z M110 36L136 38L123 39Z" fill="#7393CF" opacity=".3" />
           <path d={PRIVACY.cloudRim} fill="none" stroke="url(#vignette-cloud-rim)" stroke-width="1"></path>
         </svg>
       </div>
@@ -415,7 +439,7 @@ const stars = [
     transform: translate(calc(var(--travel-x) * 0.3), calc(var(--travel-y) * 0.3));
   }
   .vignette-cloud {
-    transform: translateX(calc(var(--drift-hidden) - 8%));
+    transform: translateX(calc(var(--drift-hidden) - 12%));
   }
   .vignette-flame {
     opacity: 0;
@@ -436,6 +460,9 @@ const stars = [
     .vignette-glow {
       animation: vignette-glow 0.44s step-end infinite;
     }
+    .vignette-snow {
+      animation: snow-light 7s ease-in-out 1.2s infinite backwards;
+    }
     /* The cloud drifts across the moon and back, slowly. */
     .vignette-cloud {
       animation: vignette-cloud 14s ease-in-out infinite alternate;
@@ -443,6 +470,19 @@ const stars = [
 
     .features[data-paused] .vignette-loop {
       animation-play-state: paused;
+    }
+  }
+
+  .vignette-snow {
+    opacity: 0;
+  }
+  @keyframes snow-light {
+    4%,
+    24% {
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.72;
     }
   }
 

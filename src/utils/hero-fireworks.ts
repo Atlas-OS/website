@@ -2,12 +2,11 @@
  * Easter egg for the home hero's summit: clicking the flag lowers it and sends up a short fireworks
  * show from the peak (one or two shells), then raises the flag again.
  *
- * Pointer-only and decorative (the stage is aria-hidden), and skipped entirely under reduced motion.
+ * The native button is hidden until the scene starts and whenever reduced motion is enabled.
  * The canvas is created on the first click, sits between the mountains and the Atlas Manager window
  * so no spark draws over the app, and its loop only runs while a show is in the air.
  */
 
-const READY_ATTRIBUTE = 'data-flag-ready';
 const LOWERED_ATTRIBUTE = 'data-flag-lowered';
 
 /** Keep in sync with the `.stage-flag__cloth` transitions in SummitStage.astro. */
@@ -88,11 +87,16 @@ function pickPalettes(): [Palette, Palette] {
   return [first, second];
 }
 
-export function initFlagFireworks(world: HTMLElement, signal: AbortSignal): void {
-  const flag = world.querySelector<HTMLElement>('[data-summit-flag]');
+/** Return a reset function so the summit can end a burst when it leaves the screen. */
+export function initFlagFireworks(
+  world: HTMLElement,
+  signal: AbortSignal,
+): (() => void) | undefined {
+  const flag = world.querySelector<HTMLButtonElement>('[data-summit-flag]');
+  const pole = flag?.closest<HTMLElement>('.stage-flag');
   const stage = world.querySelector<HTMLElement>('.manager-window');
   const scene = stage?.querySelector<HTMLElement>('.summit-stage');
-  if (!flag || !stage || !scene) return;
+  if (!flag || !pole || !stage || !scene) return;
 
   let canvas: HTMLCanvasElement | null = null;
   let context: CanvasRenderingContext2D | null = null;
@@ -116,7 +120,7 @@ export function initFlagFireworks(world: HTMLElement, signal: AbortSignal): void
 
   /** Size the canvas around the flag: room above for the rise and bursts, a little below for falling sparks. */
   const prepareCanvas = () => {
-    const flagRect = flag.getBoundingClientRect();
+    const flagRect = pole.getBoundingClientRect();
     const stageRect = stage.getBoundingClientRect();
     scale = Math.min(1, Math.max(0.55, stageRect.width / 800));
     const width = Math.round(760 * scale);
@@ -324,20 +328,32 @@ export function initFlagFireworks(world: HTMLElement, signal: AbortSignal): void
   };
 
   flag.addEventListener('click', show, { signal });
-  world.setAttribute(READY_ATTRIBUTE, '');
+  flag.hidden = false;
+
+  const reset = () => {
+    if (frame) cancelAnimationFrame(frame);
+    for (const id of timers) window.clearTimeout(id);
+    timers.clear();
+    frame = 0;
+    running = false;
+    shells = [];
+    sparks = [];
+    flashes = [];
+    canvas?.remove();
+    canvas = null;
+    context = null;
+    world.removeAttribute(LOWERED_ATTRIBUTE);
+  };
 
   signal.addEventListener(
     'abort',
     () => {
-      if (frame) cancelAnimationFrame(frame);
-      for (const id of timers) window.clearTimeout(id);
-      timers.clear();
-      canvas?.remove();
-      world.removeAttribute(READY_ATTRIBUTE);
-      world.removeAttribute(LOWERED_ATTRIBUTE);
+      reset();
+      flag.hidden = true;
     },
     { once: true },
   );
+  return reset;
 }
 
 /** `#RRGGBB` plus alpha as a CSS colour. */

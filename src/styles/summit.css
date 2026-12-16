@@ -27,7 +27,10 @@
   /* Text on the night. */
   --summit-text: color-mix(in oklch, var(--color-fg) 92%, transparent);
   --summit-text-muted: color-mix(in oklch, var(--color-fg) 70%, transparent);
-  --summit-text-faint: color-mix(in oklch, var(--color-fg) 50%, transparent);
+  --summit-text-faint: light-dark(
+    color-mix(in oklch, var(--color-fg) 66%, transparent),
+    color-mix(in oklch, var(--color-fg) 50%, transparent)
+  );
   /* Headlines and figures lit from above: moonlight by night, deep ink to Atlas navy by day. */
   --summit-lit: light-dark(oklch(0.22 0.046 263), oklch(1 0 none));
   --summit-lit-end: light-dark(oklch(0.425 0.111 261.3), oklch(0.904 0.046 262.5));

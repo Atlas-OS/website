@@ -179,7 +179,7 @@
   }
 }
 .nav-icon:active {
-  scale: 0.94;
+  scale: 0.97;
 }
 .nav-icon__glyph {
   width: 1.2rem;
@@ -216,7 +216,7 @@
   padding-inline: 0.9rem 0.5rem;
   border-radius: 999px;
   background-color: color-mix(in oklch, var(--color-fg) 5%, transparent);
-  color: color-mix(in oklch, var(--color-fg) 55%, transparent);
+  color: light-dark(var(--docs-text-muted), color-mix(in oklch, var(--color-fg) 55%, transparent));
   font-size: 0.875rem;
   text-align: start;
   cursor: pointer;
@@ -250,7 +250,7 @@
   padding-inline: 0.5rem;
   border-radius: 999px;
   background-color: color-mix(in oklch, var(--color-fg) 6%, transparent);
-  color: color-mix(in oklch, var(--color-fg) 50%, transparent);
+  color: light-dark(var(--docs-text-muted), color-mix(in oklch, var(--color-fg) 50%, transparent));
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
@@ -275,7 +275,7 @@ header a:focus-visible {
   outline-offset: 2px;
 }
 
-@media (max-width: 767px) {
+@media (width < 64rem) {
   /*
    * The menu is shown and hidden with the `hidden` attribute (utils/navbar.ts). `display` transitions
    * discretely, so closing keeps it visible until the fade ends, and `@starting-style` gives opening
@@ -305,7 +305,7 @@ header a:focus-visible {
   }
 }
 
-@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+@media (width < 64rem) and (prefers-reduced-motion: no-preference) {
   .mobile-menu {
     transition:
       max-height var(--motion-duration-normal, 250ms)

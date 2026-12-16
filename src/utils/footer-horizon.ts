@@ -104,22 +104,11 @@ export const SUMMIT = (() => {
   const half = (foot - apex[1]) * MARK_SLOPE;
   const footLeft: Point = [apex[0] - half, foot];
   const footRight: Point = [apex[0] + half, foot];
-  const cap = 13;
-  const capHalf = cap * MARK_SLOPE;
-  const hem: Point[] = [
-    [apex[0] - capHalf, apex[1] + cap],
-    [apex[0] - capHalf * 0.45, apex[1] + cap * 1.3],
-    [apex[0], apex[1] + cap * 0.95],
-    [apex[0] + capHalf * 0.45, apex[1] + cap * 1.25],
-    [apex[0] + capHalf, apex[1] + cap],
-  ];
   return {
     apex,
     scale,
     lit: polygon([footLeft, apex, [apex[0], foot]]),
     shade: polygon([apex, footRight, [apex[0], foot]]),
-    capLit: polygon([apex, ...hem.slice(0, 3)]),
-    capShade: polygon([apex, ...hem.slice(2)]),
     notch: polygon(
       [MARK.upperLeft, MARK.upperRight, MARK.innerApex, MARK.lowerRight, MARK.lowerLeft].map(at),
     ),

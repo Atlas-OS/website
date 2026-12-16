@@ -1,6 +1,7 @@
 ---
 import AtlasLogomarkInk from '@/assets/atlas-logomark-ink.svg';
 import AtlasLogomark from '@/assets/atlas-logomark.svg';
+import KapaWidget from '@/components/ui/KapaWidget.astro';
 import NavLink from '@/components/ui/NavLink.astro';
 import IconButton from '@/components/ui/IconButton.astro';
 import SearchButton from '@/components/ui/SearchButton.astro';
@@ -63,7 +64,7 @@ const isDocumentationActive = isOnDocsPage && !hasActiveDocsSubItem;
             alt="AtlasOS"
             width={100}
             height={32}
-            class="site-logo site-logo--night relative z-10 block h-5 w-auto"
+            class="site-logo site-logo--night relative z-10 block h-5 w-auto max-[22rem]:h-4"
             loading="eager"
             decoding="sync"
           />
@@ -72,7 +73,7 @@ const isDocumentationActive = isOnDocsPage && !hasActiveDocsSubItem;
             alt="AtlasOS"
             width={100}
             height={32}
-            class="site-logo site-logo--day relative z-10 h-5 w-auto"
+            class="site-logo site-logo--day relative z-10 h-5 w-auto max-[22rem]:h-4"
             loading="eager"
             decoding="sync"
           />
@@ -101,12 +102,13 @@ const isDocumentationActive = isOnDocsPage && !hasActiveDocsSubItem;
         </>
       )}
 
-      <div class="nav-social-links hidden items-center gap-1 sm:flex">
+      <div class="nav-social-links hidden items-center gap-1 md:flex">
         <SocialIconLink href="https://github.com/Atlas-OS/Atlas" icon="tabler:brand-github" label="GitHub" />
         <SocialIconLink href="https://atlasos.net/discord" icon="tabler:brand-discord" label="Discord" />
         <SocialIconLink href="https://x.com/atlasos" icon="tabler:brand-x" label="X (Twitter)" />
       </div>
-      <span class="nav-divider hidden sm:block" aria-hidden="true"></span>
+      <span class="nav-divider hidden md:block" aria-hidden="true"></span>
+      <KapaWidget />
       <ThemeToggle />
 
       {isOnDocsPage ? (
@@ -125,14 +127,14 @@ const isDocumentationActive = isOnDocsPage && !hasActiveDocsSubItem;
           label="Toggle mobile menu"
           controls="mobile-menu"
           expanded={false}
-          class="relative md:hidden"
+          class="relative lg:hidden"
         />
       )}
     </div>
   </div>
 
   {!isOnDocsPage && (
-    <div id="mobile-menu" class="mobile-menu md:hidden" hidden inert>
+    <div id="mobile-menu" class="mobile-menu lg:hidden" hidden inert>
       <div id="mobile-menu-content" class="mobile-menu-content">
         <nav class="mobile-menu__links" aria-label="Main">
           {mainNavItems.map((item) => {

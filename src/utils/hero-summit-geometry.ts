@@ -2,7 +2,7 @@
  * Geometry for the home hero's "Summit" scene, rendered once at build time.
  *
  * The landscape is the stage the Atlas Manager window stands on. Its units are the window's own:
- * the window spans x −400…400 and y 0…604 (800 units wide, at the screenshot's 902×681 aspect),
+ * the window spans x −400…400 and follows the screenshot's 1054×752 aspect ratio,
  * so the scene scales with the window and the summit and camp always sit beside it.
  *
  * The summit is the Atlas mark: its exact slopes carried down into the hills, with its notch carved in.
@@ -10,17 +10,17 @@
 
 export type Point = readonly [x: number, y: number];
 
-export const WINDOW = { width: 800, height: 604 };
+export const WINDOW = { width: 800, height: (800 * 752) / 1054 };
 
 /**
- * The stage reaches well past the window on every side; only the sides and edges show. Below the
- * window it runs on for 280 units, long enough to fade into the page without a step.
+ * The 4800-unit view keeps the flag and peak aligned even on ultrawide screens; only the sides and edges show. Below the
+ * window it runs on long enough to fade into the page without a step.
  */
-export const STAGE_VIEW = { x: -1600, y: -260, width: 3200, height: 1144 };
+export const STAGE_VIEW = { x: -2400, y: -260, width: 4800, height: 1144 };
 
 /**
- * The stage fades in from its top edge until this height (above the highest ridge at −32 and the
- * moon's disc at −20), so no layer that reaches the top, like the horizon glow, shows the box's edge.
+ * The stage fades in from its top edge until this height (above the moon's disc and
+ * the main ridges), so no layer that reaches the top, like the horizon glow, shows the box's edge.
  */
 export const STAGE_FADE_IN_TO = -100;
 
@@ -73,7 +73,7 @@ export const MARK = {
 export const PEAK = { apex: [-560, 44] as Point, scale: 3.4 };
 
 /** The moon sits just behind the apex, so the peak and its flag stand in silhouette against it. */
-export const MOON = { cx: -534, cy: 28, r: 48 };
+export const MOON = { cx: -534, cy: 6, r: 62 };
 
 /** Whole units are well under a pixel at any size, and keep the inline SVG lean. */
 const round = (value: number) => Math.round(value);
@@ -254,7 +254,7 @@ const HILLS: Point[] = [
 ];
 
 /**
- * The near range. Its valley stays behind the window (whose bottom edge is at 604), so the crest
+ * The near range. Its valley stays behind the window, so the crest
  * never dips into view below the app as a bowl; only the ground's own fade shows there.
  */
 const NEAR: Point[] = [
@@ -283,6 +283,31 @@ export const RIDGES = {
   hills: ridge(HILLS, true),
   near: ridge(NEAR, true),
 };
+
+/** Creases descending from the high points on the middle slopes, facing the moon. */
+function ridgeFacets(points: readonly Point[]) {
+  return points
+    .map(([x, y], i) => {
+      const left = points[i - 1];
+      const right = points[i + 1];
+      if (!left || !right || left[1] <= y || right[1] <= y) return '';
+      const [nextX, nextY] = x > MOON.cx ? left : right;
+      const dx = nextX - x;
+      const dy = nextY - y;
+      const face: Point[] = [
+        [x, y],
+        [nextX, nextY],
+        [x + dx * 0.53, y + dy * 0.8],
+        [x + dx * 0.62, y + dy + 26],
+        [x + dx * 0.23, y + dy * 0.61],
+        [x + dx * 0.38, y + dy + 45],
+      ];
+      return polygon(face);
+    })
+    .join('');
+}
+
+export const FACETS = { far: ridgeFacets(FAR), back: ridgeFacets(BACK) };
 
 /**
  * Where the camp stands on the near range, so the tents meet the ground. From 1440px wide it sits right
@@ -343,24 +368,11 @@ function summitGeometry() {
     MARK.lowerLeft,
   ].map(fromMark) as [Point, Point, Point, Point, Point];
 
-  // A snowcap with an uneven hem, inside the mark's faces and split down the same line.
-  const k = PEAK.scale / 5;
-  const capDepth = 82 * k;
-  const capY = apex[1] + capDepth;
-  const capHalf = capDepth * slope;
-  const hem = [16, -2, 24, 4, 26, 0, 12].map((dip, i, all): Point => {
-    const t = (i + 1) / (all.length + 1);
-    return [apex[0] - capHalf + capHalf * 2 * t, capY + dip * k];
-  });
-  const middle = Math.floor(hem.length / 2);
-
   return {
     apex,
     /** The mountain's two faces, split on the mark's axis, which runs through the notch's peak. */
     markLit: polygon([apex, footLeft, [apex[0], bottom]]),
     markShade: polygon([apex, [apex[0], bottom], footRight]),
-    capLit: polygon([apex, [apex[0] - capHalf, capY], ...hem.slice(0, middle + 1)]),
-    capShade: polygon([apex, ...hem.slice(middle), [apex[0] + capHalf, capY]]),
     notch: polygon([upperLeft, upperRight, innerApex, lowerRight, lowerLeft]),
     /** The notch's floor faces up at the moon and catches its light; its ceiling falls in shadow. */
     notchFloor: linePath([lowerLeft, lowerRight]),
@@ -438,55 +450,109 @@ export function contourPaths(count = 8, top = 4, gap = 28): string[] {
 
 /* Pines on the near range, either side of the window. */
 
+/** Irregular boughs, with a short trunk to tuck into the ground. Keep subpixels for the smallest trees. */
 export function pinePath(x: number, baseY: number, height: number): string {
-  const tiers = 3;
-  let d = '';
-  for (let t = 0; t < tiers; t++) {
-    const top = baseY - height + t * height * 0.26;
-    const bottom = top + height * 0.46;
-    const half = height * (0.17 + t * 0.07);
-    d += `M${pt([x, top])}L${pt([x + half, bottom])}L${pt([x - half, bottom])}Z`;
-  }
-  const trunk = height * 0.05;
-  d += `M${pt([x - trunk, baseY - height * 0.2])}h${round(trunk * 2)}V${round(baseY + 6)}h${round(-trunk * 2)}Z`;
-  return d;
+  const outline: Point[] = [
+    [0, -100],
+    [10, -65],
+    [5, -68],
+    [17, -44],
+    [10, -48],
+    [21, -26],
+    [14, -30],
+    [25, -10],
+    [4, -14],
+    [3, 5],
+    [-3, 5],
+    [-4, -13],
+    [-23, -9],
+    [-15, -26],
+    [-21, -23],
+    [-10, -48],
+    [-16, -44],
+    [-5, -72],
+    [-9, -68],
+  ];
+  const scale = height / 100;
+  return (
+    'M' +
+    outline.map(([dx, dy]) => `${round1(x + dx * scale)} ${round1(baseY + dy * scale)}`).join('L') +
+    'Z'
+  );
 }
 
-const PINE_SPOTS: readonly Point[] = [
-  [1060, 48],
-  [1000, 64],
-  [940, 80],
-  [880, 54],
-  [820, 66],
-  [740, 42],
-  [-470, 40],
-  [-516, 56],
-  [-566, 36],
-  [-640, 48],
-  [-900, 52],
-  [-962, 70],
-  [-1024, 46],
-  [-1120, 60],
-];
+/** Clusters of firs, spaced to leave clearings for the camp on either side of the window. */
+function grove(ridge: readonly Point[], spots: readonly Point[]) {
+  return spots.map(([x, height]) => {
+    const base = round(ridgeY(ridge, x)) + 4;
+    return `translate(${x} ${base}) scale(${height / 100})`;
+  });
+}
 
-export const PINES = PINE_SPOTS.map(([x, height]) => pinePath(x, ridgeY(NEAR, x) + 8, height));
+export const PINES = grove(NEAR, [
+  [-1130, 60],
+  [-1036, 41],
+  [-1009, 72],
+  [-982, 52],
+  [-899, 36],
+  [-765, 57],
+  [-733, 84],
+  [-704, 48],
+  [-688, 32],
+  [-651, 54],
+  [-486, 28],
+  [-461, 43],
+  [-440, 24],
+  [652, 29],
+  [685, 43],
+  [708, 66],
+  [747, 90],
+  [777, 43],
+  [836, 58],
+  [925, 31],
+  [944, 54],
+  [961, 40],
+  [1014, 79],
+  [1080, 48],
+]);
 
-/** Smaller, hazier pines on the hills behind the camp, for depth. */
-const HILL_PINE_SPOTS: readonly Point[] = [
-  [700, 22],
-  [668, 30],
-  [610, 20],
-  [560, 26],
-  [520, 18],
-  [1120, 26],
-  [1080, 20],
-];
+export const HILL_PINES = grove(HILLS, [
+  [-1020, 21],
+  [-991, 38],
+  [-972, 26],
+  [-916, 24],
+  [-888, 34],
+  [-762, 21],
+  [-738, 29],
+  [-725, 19],
+  [-706, 39],
+  [-684, 28],
+  [-663, 19],
+  [-511, 20],
+  [-494, 27],
+  [-457, 16],
+  [-444, 22],
+  [449, 22],
+  [468, 37],
+  [481, 25],
+  [512, 18],
+  [566, 27],
+  [582, 18],
+  [622, 19],
+  [636, 29],
+  [649, 20],
+  [664, 38],
+  [679, 31],
+  [711, 22],
+  [810, 26],
+  [842, 33],
+  [853, 22],
+  [877, 42],
+  [906, 26],
+  [920, 35],
+]);
 
-export const HILL_PINES = HILL_PINE_SPOTS.map(([x, height]) =>
-  pinePath(x, ridgeY(HILLS, x) + 5, height),
-).join('');
-
-/* Low clouds. Each band repeats a 1600-unit tile three times, so drifting by one tile loops. */
+/* Low clouds. Each band repeats a 1600-unit tile four times, so drifting by one tile loops. */
 
 export const FOG_TILE = 1600;
 
@@ -497,25 +563,24 @@ export interface Cloud {
   height: number;
 }
 
-/** A cartoon cloud: a row of arcs over a body that reaches straight down to `base`. */
-export function cloudPath({ x, y, width, height }: Cloud, base = y): string {
-  const tops: Point[] = [
-    [x, y],
-    [x + width * 0.16, y - height * 0.42],
-    [x + width * 0.4, y - height * 0.72],
-    [x + width * 0.66, y - height * 0.5],
-    [x + width * 0.86, y - height * 0.28],
-    [x + width, y],
+/** Low streamers of mist taper to points, with all their tails fading at the same height. */
+function mistPath({ x, y, width, height }: Cloud, base: number): string {
+  const points: Point[] = [
+    [0, 0],
+    [0.28, 0.19],
+    [0.18, 0.24],
+    [0.49, 0.45],
+    [0.38, 0.52],
+    [0.6, 0.68],
+    [0.89, 0.8],
+    [0.74, 0.65],
+    [0.96, 0.63],
+    [0.55, 0.39],
+    [1, 0],
   ];
-  let d = `M${pt(at(tops, 0))}`;
-  for (let i = 1; i < tops.length; i++) {
-    const [x0, y0] = at(tops, i - 1);
-    const [x1, y1] = at(tops, i);
-    const r = (Math.hypot(x1 - x0, y1 - y0) / 2) * 1.08;
-    d += `A${round(r)} ${round(r)} 0 0 1 ${pt([x1, y1])}`;
-  }
-  if (base > y) d += `L${pt([x + width, base])}L${pt([x, base])}`;
-  return `${d}Z`;
+  const outline = points.map(([u, v]): Point => [x + width * u, y - height * v]);
+  if (base > y) outline.push([x + width, base], [x, base]);
+  return polygon(outline);
 }
 
 /**
@@ -525,7 +590,7 @@ export function cloudPath({ x, y, width, height }: Cloud, base = y): string {
  */
 export function cloudBand(clouds: readonly Cloud[]): string {
   const base = Math.max(...clouds.map(cloud => cloud.y));
-  return clouds.map(cloud => cloudPath(cloud, base)).join('');
+  return clouds.map(cloud => mistPath(cloud, base)).join('');
 }
 
 /** Cloud tiles, in tile-local x (0…1600) and stage y. */

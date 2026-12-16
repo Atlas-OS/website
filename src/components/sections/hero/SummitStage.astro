@@ -3,7 +3,7 @@
  * The Atlas range at night, as the stage the Atlas Manager window stands on.
  *
  * It sits behind the window inside `.manager-window`, a size container, and is measured in the
- * window's own units (`--u` px per unit; the window spans x −400…400, y 0…604). The ranges run
+ * window's own units (`--u` px per unit; the window spans x −400…400). The ranges run
  * the full width of the page behind the window; the summit, moon and flag stand to its left (clear of
  * the page's fixed Ask AI button), the camp to its right, and the near ground turns into the page's colour as the stage dissolves.
  *
@@ -11,9 +11,11 @@
  * (ranges settle, the moon rises behind the summit) starts when utils/hero-summit.ts sees the
  * summit come into view; loops pause off screen.
  */
+import AlpineRange from '@/components/sections/hero/AlpineRange.astro';
 import SummitCamp from '@/components/sections/hero/SummitCamp.astro';
 import {
   contourPaths,
+  FACETS,
   FOG,
   FOG_TILE,
   HILL_PINES,
@@ -26,7 +28,6 @@ import {
   STAGE_VIEW,
   STAGE_VIEWBOX,
   SUMMIT,
-  WINDOW,
 } from '@/utils/hero-summit-geometry';
 
 const contours = contourPaths();
@@ -47,24 +48,21 @@ const FLAG_POLE = 46;
 const flagBox = place(SUMMIT.apex[0] - 2, SUMMIT.apex[1] - FLAG_POLE, 40, FLAG_POLE + 2);
 const lanternBox = place(LANTERN_TRACK.x, LANTERN_TRACK.y, LANTERN_TRACK.width, LANTERN_TRACK.height);
 
-/** Fog bands: three copies of a tile, so drifting left by one tile loops seamlessly. */
+/** Fog bands: four copies of a tile, so drifting left by one tile loops seamlessly. */
 const fogBands = {
-  far: { ...FOG.far, fill: '#7090C8', opacity: 0.1, drift: '300s' },
-  mid: { ...FOG.mid, fill: '#8FB0E6', opacity: 0.13, drift: '220s' },
+  far: { ...FOG.far, fill: '#7090C8', opacity: 0.15, drift: '300s' },
+  mid: { ...FOG.mid, fill: '#8FB0E6', opacity: 0.19, drift: '220s' },
 };
-const fogBox = (band: { top: number; height: number }) => place(STAGE_VIEW.x, band.top, FOG_TILE * 3, band.height);
-
-/** The window's own light, falling faintly on the fog just below it. */
-const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.width * 1.1, 120);
+const fogBox = (band: { top: number; height: number }) => place(-FOG_TILE * 2, band.top, FOG_TILE * 4, band.height);
 ---
 
-<div class="summit-stage" style={stageStyle} aria-hidden="true">
+<div class="summit-stage" style={stageStyle}>
   <!--
     Two depths that rise into place on arrival (see the styles). Everything behind the summit is in
     the back; the summit moves with everything in front of it, so the hills that hide its base never
     uncover it.
   -->
-  <div class="stage-depth stage-depth--back">
+  <div class="stage-depth stage-depth--back" aria-hidden="true">
     <!-- Horizon glow: the sky's own light, behind the moon and every range -->
     <svg class="stage-layer" viewBox={STAGE_VIEWBOX} preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -84,31 +82,47 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
       <ellipse cx="0" cy="70" rx="1600" ry="400" fill="url(#stage-horizon)"></ellipse>
     </svg>
 
-    <!-- The moon: behind every range, so it rises from behind the far mountains -->
+    <!-- The moon rises behind the pass in AlpineRange. Keep both the halo and the disc under its silhouette. -->
     <div class="stage-shift">
       <div class="stage-place stage-moon-rise" style={moonBox} data-summit-cue>
         <svg class="stage-fill" viewBox={moonView}>
           <defs>
             <radialGradient id="stage-moon-halo" cx={MOON.cx} cy={MOON.cy} r={MOON_HALO} gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#A9CBFF" stop-opacity="0.4"></stop>
-              <stop offset="0.32" stop-color="#5E94F0" stop-opacity="0.14"></stop>
+              <stop offset="0" stop-color="#C9ECFF" stop-opacity="0.8"></stop>
+              <stop offset="0.32" stop-color="#76B0FF" stop-opacity="0.34"></stop>
               <stop offset="1" stop-color="#3A6FD0" stop-opacity="0"></stop>
             </radialGradient>
-            <clipPath id="stage-moon-disc">
-              <circle cx={MOON.cx} cy={MOON.cy} r={MOON.r}></circle>
-            </clipPath>
+            <radialGradient id="stage-moon-light" cx=".32" cy=".17" r=".85">
+              <stop stop-color="#FFFFFF" />
+              <stop offset=".68" stop-color="#D9EEFF" />
+              <stop offset="1" stop-color="#B5D6FC" />
+            </radialGradient>
           </defs>
-          <circle cx={MOON.cx} cy={MOON.cy} r={MOON_HALO} fill="url(#stage-moon-halo)"></circle>
-          <circle cx={MOON.cx} cy={MOON.cy} r={MOON.r} fill="#DDEBFF"></circle>
-          <g clip-path="url(#stage-moon-disc)">
-            <circle cx={MOON.cx + 18} cy={MOON.cy + 13} r={MOON.r} fill="#C3D8F7"></circle>
-            <circle cx={MOON.cx + 12} cy={MOON.cy - 15} r="7.5" fill="#B5CDF2"></circle>
-            <circle cx={MOON.cx - 5} cy={MOON.cy + 17} r="5" fill="#B1C9EF"></circle>
-            <circle cx={MOON.cx + 25} cy={MOON.cy + 7} r="4" fill="#A9C3EC"></circle>
+          <circle cx={MOON.cx} cy={MOON.cy} r={MOON_HALO} fill="url(#stage-moon-halo)" />
+          <g transform={`translate(${MOON.cx} ${MOON.cy})`}>
+            <circle class="stage-moon-disc" r={MOON.r} fill="url(#stage-moon-light)" />
+            <!-- Lunar seas and a few small bright rims. -->
+            <g class="stage-maria">
+              <path
+                fill="#89B9EE"
+                opacity=".22"
+                d="M-56-10L-51-24L-40-36L-28-41L-18-37L-22-28L-13-20L-18-11L-26-13L-28-5L-37-2L-42 11L-50 6Z M3-29L10-41L26-39L33-28L45-24L48-15L38-9L30-14L22-9L13-13L14-21Z M20-3L28-8L42 0L35 10L20 8L17 3Z"
+              />
+              <g fill="#96BCED" opacity=".26">
+                <circle cx="3" cy="-12" r="6" />
+                <circle cx="18" cy="16" r="3" />
+                <circle cx="-6" cy="14" r="8" />
+                <circle cx="-16" cy="3" r="2.4" />
+                <circle cx="3" cy="-48" r="3" />
+              </g>
+              <path d="M-12 13Q-6 23 0 14Q-5 26-12 13M22-32Q28-29 30-35Q29-26 22-32" fill="white" />
+            </g>
           </g>
         </svg>
       </div>
     </div>
+
+    <AlpineRange />
 
     <!-- The far range: hazy, low contrast, etched with faint contours -->
     <svg class="stage-layer" viewBox={STAGE_VIEWBOX} preserveAspectRatio="xMidYMid slice">
@@ -131,6 +145,7 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
         </clipPath>
       </defs>
       <path d={RIDGES.far.shape} fill="url(#stage-far-fill)"></path>
+      <path d={FACETS.far} fill="var(--face-glow)" opacity=".21" />
       {SNOWCAPS.map((d) => (
         <path d={d} fill="#7392C8" fill-opacity="0.4" />
       ))}
@@ -153,7 +168,7 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
       <svg
         class="stage-fill stage-fog summit-loop"
         style={`--drift: ${fogBands.far.drift}`}
-        viewBox={`0 ${fogBands.far.top} ${FOG_TILE * 3} ${fogBands.far.height}`}
+        viewBox={`0 ${fogBands.far.top} ${FOG_TILE * 4} ${fogBands.far.height}`}
         preserveAspectRatio="none"
       >
         <defs>
@@ -165,6 +180,7 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
         <path id="stage-fog-far" d={fogBands.far.d} fill="url(#stage-fog-far-fill)"></path>
         <use href="#stage-fog-far" x={FOG_TILE}></use>
         <use href="#stage-fog-far" x={FOG_TILE * 2}></use>
+        <use href="#stage-fog-far" x={FOG_TILE * 3}></use>
       </svg>
     </div>
 
@@ -178,6 +194,7 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
         </radialGradient>
       </defs>
       <path d={RIDGES.back.shape} fill="#1D3363"></path>
+      <path d={FACETS.back} fill="var(--face-glow)" opacity=".17" />
       <path
         d={RIDGES.back.edge}
         fill="none"
@@ -193,7 +210,7 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
     <!-- The summit: the Atlas mark, its slopes carried down into the hills, beside the window -->
     <div class="stage-shift">
       <div class="stage-fill">
-        <svg class="stage-layer" viewBox={STAGE_VIEWBOX} preserveAspectRatio="xMidYMid slice">
+        <svg aria-hidden="true" class="stage-layer" viewBox={STAGE_VIEWBOX} preserveAspectRatio="xMidYMid slice">
           <defs>
             <radialGradient id="stage-rim-peak" cx={MOON.cx} cy={MOON.cy} r="300" gradientUnits="userSpaceOnUse">
               <stop offset="0" stop-color="#F2F8FF"></stop>
@@ -204,8 +221,27 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
           <!-- The mark's slopes run down into the hills: two faces, a snowcap, and the notch carved into them -->
           <path d={SUMMIT.markLit} fill="#22427F"></path>
           <path d={SUMMIT.markShade} fill="#193466"></path>
-          <path d={SUMMIT.capLit} fill="#7393CF"></path>
-          <path d={SUMMIT.capShade} fill="#4B69A7"></path>
+          <!-- The same split rock and wind-scoured snow as the distant range. The notch stays clear. -->
+          <g transform={`translate(${SUMMIT.apex[0]} ${SUMMIT.apex[1]})`}>
+            <path
+              fill="#93C4FF"
+              opacity=".28"
+              d="M0 0L-12 62L-33 104L-26 77L-55 113L-68 128L-49 86Z M-69 121L-51 101L-72 153L-64 125L-83 146Z M0 0L42 74L43 91L17 58L29 102L12 67Z"
+            />
+            <path
+              fill="#0B2450"
+              opacity=".27"
+              d="M0 37L-12 102L-39 144L-31 137L-52 186L-7 134Z M11 92L48 154L45 136L92 213L82 208L105 263L52 201L30 141L41 151Z M-98 265L-78 257L-103 312L-111 302L-144 325Z"
+            />
+            <path
+              fill="#9EC8FF"
+              opacity=".18"
+              d="M48 85L82 144L91 173L71 146L80 171L51 133L62 142Z M95 167L148 260L114 225L122 245L94 206L106 214Z M-136 239L-116 241L-168 301L-151 262Z"
+            />
+            <path fill="var(--cap-lit)" d="M0 0L0 51L-7 40L-16 69L-16 48L-29 75L-25 57L-44 77Z" />
+            <path fill="var(--cap-shade)" d="M0 0L38 67L23 52L28 73L9 40L14 63L0 51Z" />
+            <path fill="#F0FAFF" opacity=".62" d="M0 0L-5 27L-10 25L-28 49Z M0 0L22 39L13 29Z" />
+          </g>
           <path d={SUMMIT.notch} fill="#081736" fill-opacity="0.7"></path>
           <path
             d={SUMMIT.notchCeiling}
@@ -228,21 +264,23 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
             d={SUMMIT.markEdge}
             fill="none"
             stroke="url(#stage-rim-peak)"
-            stroke-width="1.5"
+            stroke-width="1.15"
             stroke-linejoin="round"
             vector-effect="non-scaling-stroke"
           ></path>
         </svg>
 
-        <div class="stage-place stage-flag" style={flagBox} data-summit-flag>
-          <svg class="stage-fill" viewBox={`0 0 40 ${FLAG_POLE + 2}`}>
+        <div class="stage-place stage-flag" style={flagBox}>
+          <button type="button" class="flag-hit" data-summit-flag aria-label="Launch fireworks" hidden></button>
+          <svg aria-hidden="true" class="stage-fill" viewBox={`0 0 40 ${FLAG_POLE + 2}`}>
             <rect x="0.7" y="0" width="2.6" height={FLAG_POLE + 2} rx="1.3" fill="#0B1630"></rect>
             <circle cx="2" cy="1.5" r="2.2" fill="#0B1630"></circle>
           </svg>
-          <div class="stage-flag__cloth">
+          <div class="stage-flag__cloth" aria-hidden="true">
             <svg class="stage-flag__wave summit-loop" viewBox="0 0 30 18" preserveAspectRatio="none">
               <path d="M0 0H30L23 9L30 18H0Z" fill="#2B9BFF"></path>
               <path d="M0 0H30L27.9 2.7H0Z" fill="#8CCBFF"></path>
+              <path d="M0 3L10 11L30 18H0Z" fill="#0763DB" opacity=".45" />
             </svg>
           </div>
         </div>
@@ -253,33 +291,38 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
       </div>
     </div>
 
-    <div class="stage-place" style={fogBox(fogBands.mid)}>
+    <div class="stage-place" aria-hidden="true" style={fogBox(fogBands.mid)}>
       <svg
         class="stage-fill stage-fog stage-fog--reverse summit-loop"
         style={`--drift: ${fogBands.mid.drift}`}
-        viewBox={`0 ${fogBands.mid.top} ${FOG_TILE * 3} ${fogBands.mid.height}`}
+        viewBox={`0 ${fogBands.mid.top} ${FOG_TILE * 4} ${fogBands.mid.height}`}
         preserveAspectRatio="none"
       >
         <defs>
           <linearGradient id="stage-fog-mid-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0.35" stop-color={fogBands.mid.fill} stop-opacity={fogBands.mid.opacity} />
+            <stop offset="0.22" stop-color={fogBands.mid.fill} stop-opacity={fogBands.mid.opacity} />
             <stop offset="1" stop-color={fogBands.mid.fill} stop-opacity="0" />
           </linearGradient>
         </defs>
         <path id="stage-fog-mid" d={fogBands.mid.d} fill="url(#stage-fog-mid-fill)"></path>
         <use href="#stage-fog-mid" x={FOG_TILE}></use>
         <use href="#stage-fog-mid" x={FOG_TILE * 2}></use>
+        <use href="#stage-fog-mid" x={FOG_TILE * 3}></use>
       </svg>
     </div>
 
     <!-- Hills, and the near range with pines -->
-    <svg class="stage-layer" viewBox={STAGE_VIEWBOX} preserveAspectRatio="xMidYMid slice">
+    <svg aria-hidden="true" class="stage-layer" viewBox={STAGE_VIEWBOX} preserveAspectRatio="xMidYMid slice">
       <defs>
         <radialGradient id="stage-rim-near" cx={MOON.cx} cy={MOON.cy} r="1500" gradientUnits="userSpaceOnUse">
           <stop offset="0" stop-color="#C9DFFF" stop-opacity="0.4"></stop>
           <stop offset="0.5" stop-color="#7FAAF0" stop-opacity="0.16"></stop>
           <stop offset="1" stop-color="#5F8BD8" stop-opacity="0.06"></stop>
         </radialGradient>
+        <path
+          id="stage-fir"
+          d="M0-100L6-76L3-78L10-64L6-66L15-49L8-52L17-38L12-40L22-23L14-26L24-10L4-14L3 6H-3L-4-13L-23-9L-17-21L-23-19L-11-40L-17-35L-10-54L-14-51L-5-71L-8-69Z"
+        />
         <!--
           The near ground turns into the page's own colour on its way down, so by the time the stage
           fades out there is nothing left to tint the page: the land simply becomes the page.
@@ -290,7 +333,11 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
         </linearGradient>
       </defs>
       <!-- Each row of pines stands just behind its ridge: drawn first, so the ridge hides their feet. -->
-      <path d={HILL_PINES} fill="#0F1F42"></path>
+      <g fill="#0F1F42">
+        {HILL_PINES.map((transform) => (
+          <use href="#stage-fir" transform={transform} />
+        ))}
+      </g>
       <path d={RIDGES.hills.shape} fill="#13264D"></path>
       <path
         d={RIDGES.hills.edge}
@@ -299,9 +346,11 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
         stroke-width="1"
         vector-effect="non-scaling-stroke"
       ></path>
-      {PINES.map((d) => (
-        <path d={d} fill="#0B1428" />
-      ))}
+      <g fill="#0B1428">
+        {PINES.map((transform) => (
+          <use href="#stage-fir" transform={transform} />
+        ))}
+      </g>
       <path d={RIDGES.near.shape} fill="url(#stage-near-fill)"></path>
       <path
         d={RIDGES.near.edge}
@@ -315,8 +364,6 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
     <div class="stage-camp">
       <SummitCamp />
     </div>
-
-    <div class="stage-place stage-reflection" style={reflectionBox}></div>
   </div>
 </div>
 
@@ -324,10 +371,15 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
   /*
    * `100cqw` is the window's width (`.manager-window` is the container), so one unit tracks the
    * window at every size. The box is full-bleed, centred on the window, and reaches 260 units
-   * above its top edge and 280 below its bottom edge.
+   * above its top edge and well below its bottom edge.
    */
   .summit-stage {
     --u: calc(100cqw / 800);
+    --cap-lit: light-dark(white, oklch(0.81 0.092 253));
+    --cap-shade: light-dark(oklch(0.905 0.03 256), oklch(0.65 0.115 258));
+    --face-glow: light-dark(white, oklch(0.67 0.116 256));
+    --shift-x: 0;
+    --shift-y: 0px;
     position: absolute;
     inset-inline-start: 50%;
     inset-block-start: calc(var(--u) * var(--stage-top) * -1);
@@ -369,6 +421,10 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
     inset: 0;
   }
 
+  .stage-shift {
+    translate: calc(var(--u) * var(--shift-x)) var(--shift-y);
+  }
+
   .stage-fog {
     overflow: visible;
   }
@@ -394,18 +450,19 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
    * fights the unfurl and flutter transforms) for the fireworks, then raises it again. Pressing the
    * flag gathers the cloth in a little towards the pole (by `scale`, for the same reason).
    */
-  :global([data-flag-ready]) .stage-flag {
+  .flag-hit {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+    inline-size: max(2.75rem, 100% + 12px);
+    block-size: max(2.75rem, 100% + 10px);
+    border-radius: 0.45rem;
     pointer-events: auto;
     cursor: pointer;
   }
-  :global([data-flag-ready]) .stage-flag::before {
-    content: '';
-    position: absolute;
-    inset-block: -10px -4px;
-    inset-inline: -6px;
-  }
-  :global([data-flag-ready]) .stage-flag:active .stage-flag__cloth {
-    scale: 0.96;
+  .flag-hit:active ~ .stage-flag__cloth {
+    scale: 0.97;
   }
   :global([data-flag-lowered]) .stage-flag__cloth {
     translate: 0 150%;
@@ -447,21 +504,24 @@ const reflectionBox = place(-WINDOW.width * 0.55, WINDOW.height - 8, WINDOW.widt
       0 0 14px 4px oklch(0.805 0.144 64.5 / 0.2);
   }
 
-  .stage-reflection {
-    background: radial-gradient(ellipse 50% 60% at 50% 0%, oklch(0.797 0.103 259.9 / 0.18), transparent 100%);
-  }
-
   /* Narrower desktops: the summit slides towards the window, partly behind its edge, leaving room for the camp. */
   @media (max-width: 1439px) {
-    .stage-shift {
-      translate: calc(var(--u) * 90) 0;
+    .summit-stage {
+      --shift-x: 90;
     }
   }
 
   /* Phones: the window fills the width, so the summit peeks over its top-left corner. */
   @media (max-width: 767px) {
-    .stage-shift {
-      translate: calc(var(--u) * 250) calc(var(--u) * -64);
+    .summit-stage {
+      --shift-x: 250;
+      --shift-y: max(-2.5rem, var(--u) * -64);
+    }
+    /* Keep the rising moon below the last line of copy when the phone is turned sideways. */
+    .stage-moon-rise .stage-fill {
+      inline-size: min(100%, 18.5rem);
+      block-size: auto;
+      margin: auto;
     }
     .stage-lantern,
     .stage-fog-band--far {
