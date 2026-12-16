@@ -119,6 +119,9 @@ export default defineConfig({
       styles: ['normal'],
       subsets: ['latin'],
       display: 'swap',
+      // Keep inline code at a fixed character width while Fira Code loads.
+      fallbacks: ['Courier New', 'monospace'],
+      optimizedFallbacks: false,
     },
   ],
 

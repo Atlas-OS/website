@@ -18,7 +18,7 @@ const { screen, alt, caption } = Astro.props;
       data-shot-theme={theme}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Enlarge screenshot: ${alt}`}
+      aria-label={`${caption} Enlarge screenshot`}
     >
       <Figure {src} {alt} {caption} width={994} height={727} />
     </a>

@@ -1,6 +1,5 @@
-import { getContainerRenderer } from '@astrojs/mdx/container-renderer';
+import mdxRenderer from '@astrojs/mdx/server.js';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { loadRenderers } from 'astro:container';
 import { render } from 'astro:content';
 import { fromHtml } from 'hast-util-from-html';
 import { toMdast } from 'hast-util-to-mdast';
@@ -16,8 +15,10 @@ export async function docsEntryToMarkdown(
 ): Promise<string> {
   const url = new URL(docsEntryPath(entry), site);
   const { Content } = await render(entry);
-  const renderers = await loadRenderers([getContainerRenderer()]);
-  const container = await AstroContainer.create({ renderers });
+  // A static import keeps the renderer and compiled MDX on the same Astro runtime.
+  // With loadRenderers(), the JSX renderer can escape another runtime's HTMLString.
+  const container = await AstroContainer.create();
+  container.addServerRenderer({ renderer: mdxRenderer });
   const html = await container.renderToString(Content, { request: new Request(url) });
   const tree = fromHtml(html, { fragment: true });
 

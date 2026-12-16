@@ -55,11 +55,12 @@ const listId = (href: string) => `sidebar-list-${href.replace(/[^a-z0-9]+/gi, '-
         </div>
 
         <div id="sidebar-scroll" class="flex-1 overflow-y-auto px-3 py-4">
+          {/* Cloudflare rejects speculative requests on the Worker-backed docs routes. */}
           <nav class="space-y-1" aria-label="Documentation navigation">
             {home && (
               <a
                 href={home.href}
-                data-astro-prefetch="viewport"
+                data-astro-prefetch="false"
                 aria-current={isCurrent(home.href) ? 'page' : undefined}
                 class="sidebar-primary-link flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm font-semibold"
               >
@@ -94,7 +95,7 @@ const listId = (href: string) => `sidebar-list-${href.replace(/[^a-z0-9]+/gi, '-
                   <div class="group flex items-center gap-1 rounded-md transition-colors duration-200 hover:bg-fg/5">
                     <a
                       href={section.href}
-                      data-astro-prefetch="viewport"
+                      data-astro-prefetch="false"
                       aria-current={isCurrent(section.href) ? 'page' : undefined}
                       class="sidebar-primary-link flex min-w-0 flex-1 items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm font-semibold"
                     >
@@ -146,7 +147,7 @@ const listId = (href: string) => `sidebar-list-${href.replace(/[^a-z0-9]+/gi, '-
                                 <div class="group flex items-center gap-1 rounded-md transition-colors duration-200 hover:bg-fg/5">
                                   <a
                                     href={item.href}
-                                    data-astro-prefetch="viewport"
+                                    data-astro-prefetch="false"
                                     aria-current={isCurrent(item.href) ? 'page' : undefined}
                                     class="sidebar-link flex flex-1 items-center rounded-md px-2 py-1.5 text-sm"
                                   >
@@ -183,7 +184,7 @@ const listId = (href: string) => `sidebar-list-${href.replace(/[^a-z0-9]+/gi, '-
                                           <li>
                                             <a
                                               href={child.href}
-                                              data-astro-prefetch="viewport"
+                                              data-astro-prefetch="false"
                                               aria-current={isCurrent(child.href) ? 'page' : undefined}
                                               class="sidebar-link sidebar-link-nested flex items-center rounded-md px-2 py-1.5 text-sm"
                                             >

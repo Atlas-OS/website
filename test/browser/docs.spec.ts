@@ -68,6 +68,55 @@ test('the article and its Markdown rendition share a negotiated URL', async ({ r
   );
 });
 
+test('Markdown exports preserve article structure, links and inline code', async ({ request }) => {
+  const response = await request.get('/docs/install.md');
+  expect(response.ok()).toBe(true);
+  const article = await response.text();
+  expect(article).toContain('## Choose your route');
+  expect(article).toMatch(/^\| Your PC\s+\| What to do\s+\|$/m);
+  expect(article).toContain('[Create an Atlas ISO](/docs/install/iso/)');
+  expect(article).toContain('`AtlasManager.exe`');
+  expect(article).not.toContain('\\<p>');
+});
+
+test('the docs sidebar navigates without prefetching visible articles', async ({ page }) => {
+  await page.goto('/docs/');
+  const install = page.locator('#sidebar a[href="/docs/install/"]');
+  await expect(install).toBeVisible();
+  await expect(
+    page.locator('#sidebar a[href^="/docs/"]:not([data-astro-prefetch="false"])'),
+  ).toHaveCount(0);
+  await install.press('Enter');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Install Atlas');
+});
+
+test('inline code stays monospaced when web fonts are unavailable', async ({ page }) => {
+  await page.route('**/*.woff2', route => route.abort());
+  await page.goto('/docs/faq/post-install/');
+  const widths = await page
+    .locator('.docs-content code')
+    .first()
+    .evaluate(element => {
+      const { fontSize, fontFamily } = getComputedStyle(element);
+      const context = document.createElement('canvas').getContext('2d')!;
+      context.font = `${fontSize} ${fontFamily}`;
+      return ['iiii', 'WWWW'].map(text => context.measureText(text).width);
+    });
+  expect(widths[0]).toBe(widths[1]);
+});
+
+test('screenshot links include the visible caption in their accessible name', async ({ page }) => {
+  for (const path of ['/docs/install/iso/', '/docs/install/manager/']) {
+    await page.goto(path);
+    const links = page.locator('a[data-shot-theme]:visible');
+    await expect(links).toHaveCount(2);
+    for (const link of await links.all()) {
+      const caption = await link.locator('figcaption').innerText();
+      await expect(link).toHaveAccessibleName(`${caption} Enlarge screenshot`);
+    }
+  }
+});
+
 test('the homepage and missing pages negotiate HTML and Markdown', async ({ request }) => {
   for (const path of ['/', '/this-page-does-not-exist', '/docs/this-page-does-not-exist/']) {
     const status = path === '/' ? 200 : 404;
