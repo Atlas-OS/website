@@ -65,7 +65,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@cloudflare/vitest-plugin": "^1.11.3",
+    "@cloudflare/vitest-plugin": "^1.12.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/typography": "^0.5.20",
@@ -86,6 +86,6 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2",
-    "wrangler": "^4.173.1"
+    "wrangler": "^4.175.0"
   }
 }
