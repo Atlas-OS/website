@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640">
+  <!-- Source for aurora.webp, which the home hero shows (HeroBackdrop.astro). After editing, render
+       this in Chromium at 2x on a transparent background and replace the WebP. -->
+  <defs>
+    <linearGradient id="polar-west">
+      <stop stop-color="#6960FF" />
+      <stop offset=".25" stop-color="#3D8AFF" />
+      <stop offset=".36" stop-color="#38EAFF" />
+      <stop offset=".6" stop-color="#4C95FF" stop-opacity=".55" />
+      <stop offset="1" stop-color="#5155EF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="polar-east" x1="1" x2="0">
+      <stop stop-color="#2569FF" />
+      <stop offset=".24" stop-color="#2CDDF7" />
+      <stop offset=".355" stop-color="#70FFCD" />
+      <stop offset=".56" stop-color="#39C0FA" stop-opacity=".91" />
+      <stop offset=".85" stop-color="#485EFF" stop-opacity=".3" />
+      <stop offset="1" stop-color="#655FFF" stop-opacity="0" />
+    </linearGradient>
+    <!-- The folds widen at the turns and trail away at different heights. -->
+    <g id="polar-folds">
+      <path
+        fill="url(#polar-west)"
+        d="M-36 55C82 267 322 196 237 282S95 300 143 345C199 402 425 392 641 619C368 385 7 417 106 323C129 302 195 304 225 274C271 222 65 297-36 130Z"
+      />
+      <path
+        fill="url(#polar-west)"
+        opacity=".53"
+        d="M-50 251C55 371 208 173 292 319C197 219 78 320 136 365C195 411 306 405 449 551C209 388 133 485-50 320Z"
+      />
+      <path
+        fill="url(#polar-east)"
+        d="M1701 3C1562 168 1422 157 1308 259C1240 319 1499 263 1445 341C1376 440 1040 381 954 636C1050 358 1430 422 1432 325C1434 293 1236 349 1284 266C1348 155 1543 197 1701 3Z"
+      />
+      <path
+        fill="url(#polar-east)"
+        opacity=".74"
+        d="M1660 104C1518 248 1380 155 1311 271C1289 308 1510 238 1459 319C1479 260 1246 361 1283 266C1323 170 1468 268 1660 42Z"
+      />
+      <path
+        fill="url(#polar-east)"
+        opacity=".83"
+        d="M1670 134C1617 429 1294 336 1103 521C1273 356 1553 463 1670 248Z"
+      />
+    </g>
+    <filter id="polar-halo" x="-5%" y="-55%" width="110%" height="210%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="17 80" />
+    </filter>
+    <filter id="polar-veil" x="-5%" y="-25%" width="110%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4 29" />
+    </filter>
+    <filter id="polar-edge" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2 6" />
+    </filter>
+    <pattern id="polar-rays" width="143" height="6" patternUnits="userSpaceOnUse" patternTransform="skewX(-7)">
+      <path
+        d="M1 0v6m6 0V0m5 0v6m23 0V0m18 0v6m3 0V0m10 0v6m24 0V0m5 0v6m11 0V0m14 0v6m2 0V0m8 0v6"
+        stroke="#AAFAFF"
+        stroke-opacity=".36"
+      />
+      <path
+        d="M15 0v6m12 0V0m19 0v6m16 0V0m34 0v6m18 0V0m21 0v6"
+        stroke="#79ECFF"
+        stroke-width="4"
+        stroke-opacity=".21"
+      />
+      <path d="M19 0v6m53 0V0m43 0v6" stroke="#79ECFF" stroke-width="9" stroke-opacity=".11" />
+    </pattern>
+    <mask id="polar-texture">
+      <use href="#polar-folds" filter="url(#polar-veil)" transform="translate(0 -51)" />
+    </mask>
+    <!-- Fades the top and bottom edges into the sky. -->
+    <linearGradient id="polar-fade-fill" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity="0" />
+      <stop offset=".24" stop-color="#fff" />
+      <stop offset=".76" stop-color="#fff" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <mask id="polar-fade" x="0" y="0" width="1600" height="640" maskUnits="userSpaceOnUse" style="mask-type: alpha">
+      <path d="M0 0H1600V640H0Z" fill="url(#polar-fade-fill)" />
+    </mask>
+  </defs>
+  <g mask="url(#polar-fade)">
+  <use href="#polar-folds" transform="translate(0 -126)" filter="url(#polar-halo)" />
+  <use href="#polar-folds" transform="translate(0 -40)" filter="url(#polar-veil)" opacity=".84" />
+  <path d="M0 0H1600V580H0Z" mask="url(#polar-texture)" fill="url(#polar-rays)" opacity=".96" />
+  <use href="#polar-folds" filter="url(#polar-edge)" opacity=".26" />
+  </g>
+</svg>
